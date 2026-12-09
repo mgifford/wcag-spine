@@ -1,10 +1,30 @@
 # Relationship Graph — Implementation Report
 
-> **Scope:** This report describes the implementation in the working tree based on
-> `mgifford/wcag-spine` revision `609481fc4e710125131be5c3e7f1c2d20336e597`.
-> It separates what was implemented from what is proposed or blocked by an
-> upstream dependency. It does not claim WCAG conformance for any product, and
-> it does not claim that automated rules establish conformance.
+> **Scope:** This report describes the relationship graph as merged into `main`
+> through PR #65 (graph and dashboard) and PR #66 (source validation and
+> learnings). The implementation began from revision
+> `609481fc4e710125131be5c3e7f1c2d20336e597`; the final validation was run at
+> revision `c9abbe0`. It separates what was implemented from what is proposed or
+> blocked by an upstream dependency. It does not claim WCAG conformance for any
+> product, and it does not claim that automated rules establish conformance.
+
+## 0. Handoff status
+
+| Item | Status |
+|---|---|
+| Relationship graph and dashboard | Merged in PR #65 |
+| Source validation and learnings | Merged in PR #66 |
+| Relationship schema | `1.1.0` |
+| Graph | 1,031 entities, 2,985 relationships, 732 provenance records |
+| Review queue | 206 candidate/unreviewed edges (down from 1,350) |
+| Python tests | 225 passed |
+| Playwright + axe-core | 35 passed; 0 violations |
+| Manual screen reader testing | Not performed |
+| Open Scans / MCP | Not integrated; outside this phase |
+
+The remaining work is human review of the documented gaps, not unfinished build
+work. The open decisions are listed in
+[`RELATIONSHIP-LEARNINGS.md`](RELATIONSHIP-LEARNINGS.md#13-open-decisions-for-the-maintainer).
 
 ## 1. Architecture before and after
 

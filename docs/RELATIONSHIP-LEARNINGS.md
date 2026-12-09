@@ -195,7 +195,22 @@ steps:
 6. **Keep generated data out of review comments.** The large JSON files are
    machine artifacts; the report and manifest are what a human should read.
 
-## 12. Open decisions for the maintainer
+## 12. Final state
+
+The graph and dashboard landed in PR #65. The source-validation pass and this
+learnings record landed in PR #66. The merged `main` branch includes:
+
+- the relationship graph and Explore view;
+- the canonical repair-catalogue integration;
+- `data/sources/source-validation.json` and the ARRM parser fix;
+- 225 Python tests and 35 Playwright tests;
+- 0 axe-core violations across the tested views and states.
+
+Local cleanup removed the merged feature branches and generated test artifacts.
+The remaining gaps are recorded in `data/manifest.json` and in the open
+decisions below. They are review tasks, not hidden implementation work.
+
+## 13. Open decisions for the maintainer
 
 - Should the graph add the 70 upstream ARRM roles that are missing from
   `master_spine.json`, or wait for `sync_data.py` to refresh the spine?
