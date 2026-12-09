@@ -123,6 +123,7 @@ Transparency about AI use is a core commitment of this project. When contributin
 
 - **Data sync:** Run `python scripts/sync_data.py` locally to validate data changes
 - **Relationships:** `python scripts/sync_relationships.py`, then `python scripts/validate_relationships.py`, then `python scripts/build_relationship_index.py --check`
+- **Sources:** `python scripts/validate_sources.py` compares ARRM, Trusted Tester, skills and repair-catalogue records with current upstream data and writes `data/sources/source-validation.json`
 - **Python tests:** `python -m pytest` (no network; includes negative and determinism tests)
 - **Dashboard:** Open `index.html` in a browser; verify all six views (Cards, Spine, Table, ACT Rules, Coverage, Explore)
 - **Keyboard:** Tab through all interactive elements; confirm no keyboard traps

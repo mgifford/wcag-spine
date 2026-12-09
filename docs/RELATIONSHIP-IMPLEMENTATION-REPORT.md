@@ -78,7 +78,7 @@ Key properties:
 | README and ACCESSIBILITY.md said Lighthouse CI ran in CI | Corrected: `npm run test:lhci` is local only; it is not a deployment gate | Workflow inspection |
 | “Automated tests run on every commit” | Corrected: checks run in the daily sync workflow and on manual dispatch; there is no per-commit CI workflow | Workflow inspection |
 | `check_updates.py` used the removed ACT `rules.json` endpoint | Switched to `wcag-mapping.json` with support for the `act-rules` shape and deprecation filtering | `tests/test_check_updates.py::test_wcag_mapping_format_is_supported` |
-| 22 stale Mermaid tests failed on every run | Removed tests for functions deleted when Mermaid was removed | `pytest`: 222 passed |
+| 22 stale Mermaid tests failed on every run | Removed tests for functions deleted when Mermaid was removed | `pytest`: 225 passed |
 | Cards markup emitted a literal `: ""` and a `<summary>` outside `<details>` | Rebuilt the ARRM task block as a real `<details>`; Playwright asserts the literal no longer renders | `tests/relationships.spec.js` |
 | No duplicate detection | The builder collapses duplicate triples; 890 duplicate mappings were collapsed in the final build | `manifest.counts.duplicate_mappings_collapsed` |
 | Role spelling drift (`UX Design` vs `User Experience (UX) Design`) | Normalised to stable role IDs; labels remain human-readable | `relationship_schema.role_id()` |
@@ -172,26 +172,31 @@ navigation uses reverse lookup instead of duplicating the edge.
 | `scripts/relationship_schema.py` | Controlled vocabulary, ID rules, validation |
 | `scripts/sync_relationships.py` | Snapshot refresh, graph build, index, manifest |
 | `scripts/validate_relationships.py` | Deterministic validation CLI |
+| `scripts/validate_sources.py` | Current-source comparison for ARRM, Trusted Tester, skills and repair records |
 | `scripts/build_relationship_index.py` | Index rebuild and `--check` |
 | `data/relationships.json` | Generated graph |
 | `data/relationship-index.json` | Generated reverse index |
 | `data/manifest.json` | Generated dataset manifest |
 | `data/sources/*.json` | Committed snapshots and curated registries |
 | `data/sources/README.md` | Snapshot ownership and rules |
-| `tests/test_relationships.py` | 34 Python tests incl. negative and determinism cases |
+| `data/sources/source-validation.json` | Source-comparison snapshot with matches, gaps and limitations |
+| `tests/test_relationships.py` | 36 Python tests incl. negative, source-validation and determinism cases |
 | `tests/relationships.spec.js` | 12 Playwright behavior tests |
 | `tests/qa.spec.js` | 3 QA scope/accessibility tests |
 | `assets/js/tt-map.js` | Shared Trusted Tester URL map for `index.html` and `qa.html` |
 | `docs/RELATIONSHIP-AUDIT.md` | Pre-change audit |
 | `docs/RELATIONSHIP-SCHEMA.md` | Schema documentation |
 | `docs/RELATIONSHIP-IMPLEMENTATION-REPORT.md` | This report |
+| `docs/RELATIONSHIP-LEARNINGS.md` | Reflective learnings and open decisions |
 
 ### Modified
 
 `README.md`, `AGENTS.md`, `ACCESSIBILITY.md`, `DEFINITION_OF_DONE.md`,
 `testing-methods.md`, `index.html`, `qa.html`, `sources.html`,
 `assets/js/app.js`, `assets/js/qa.js`, `assets/css/style.css`,
-`scripts/check_updates.py`, `.github/workflows/sync_accessibility.yml`,
+`scripts/check_updates.py`, `scripts/sync_data.py`,
+`scripts/relationship_schema.py`, `scripts/sync_relationships.py`,
+`data/sources/README.md`, `.github/workflows/sync_accessibility.yml`,
 `package.json`, `playwright.config.js`, `.gitignore`,
 `tests/accessibility.spec.js`, `tests/test_sync_data.py`,
 `tests/test_check_updates.py`.
@@ -204,7 +209,7 @@ navigation uses reverse lookup instead of duplicating the edge.
 * `master_spine.json` shape is unchanged. No top-level key was removed or renamed.
 * Public routes remain: `#2.4.11`, `#checklist/2411`, `#cards`, `#spine`,
   `#table`, `#act`, `#coverage`. `#explore` and `#explore/<id>` are additive.
-* Provenance is interned: 2,985 relationships share 727 provenance records.
+* Provenance is interned: 2,985 relationships share 732 provenance records.
   Relationships carry `provenance_id`; the records live in the top-level
   `provenance` object. This is the one deliberate deviation from an inline
   `provenance` object, made to avoid repeating the same source metadata.
@@ -220,7 +225,7 @@ navigation uses reverse lookup instead of duplicating the edge.
 
 ```text
 python -m pytest -q
-222 passed in 0.32s
+225 passed in 0.33s
 ```
 
 Coverage includes:
@@ -239,7 +244,9 @@ Coverage includes:
 * unsorted output fails;
 * two builds are byte-identical;
 * committed dataset and index are up to date;
-* network failure returns `None` and does not fabricate data.
+* network failure returns `None` and does not fabricate data;
+* source-validation matches for ARRM roles/tasks, Trusted Tester steps, skill
+  text and repair-record presence.
 
 ### Playwright + axe-core
 
@@ -254,6 +261,7 @@ Includes:
   in light and dark modes;
 * axe-core: 0 violations with a criterion relationship disclosure open;
 * axe-core: 0 violations on an Explore detail;
+* axe-core: 0 violations on a repair-pattern detail;
 * axe-core: 0 violations on the QA checklist in light and dark modes;
 * `#2.4.11` still focuses the matching card;
 * `#explore/...` deep link focuses the entity heading;
@@ -272,6 +280,30 @@ python scripts/build_relationship_index.py --check
 relationship-index.json is up to date.
 ```
 
+### Source-validation results
+
+A separate pass (`scripts/validate_sources.py`) compares the committed graph with
+current upstream data and writes `data/sources/source-validation.json`. It found
+and fixed a real parser bug: the ARRM role CSV changed from a long role-per-row
+format to a wide SC-per-row format, and `fetch_arrm_roles()` had silently returned
+zero mappings.
+
+| Source | Result | Remaining gap |
+|---|---|---|
+| ARRM roles | 110 role-to-criterion matches | 70 upstream role pairs are absent from the graph; 32 graph role pairs do not match the current CSV |
+| ARRM tasks | 262 task-to-criterion matches; 417 ownership matches | 2 graph task pairs do not match upstream |
+| Trusted Tester | 44 step-to-criterion matches | 57 graph steps were not found in the current published pages and remain `unreviewed` |
+| accessibility-skills | 86 of 87 mappings have the criterion number explicitly in `SKILL.md` | 1 remains `candidate` (`skill:forms` → 1.3.6) |
+| Repair catalogue | All 10 patterns, 62 barriers, 55 techniques, 49 options, 9 technology references and 16 upstream opportunities are present | Presence does not re-execute the catalogue's verification evidence |
+| Verification registry | 7 curated methods and 3 tools remain candidate | Not independently re-reviewed in this pass |
+
+Validation promotes an edge to `documented` only when the subject/object pair
+matches current upstream data. It does not treat a successful HTTP fetch as
+validation. The review queue fell from **1,350** to **206** candidate/unreviewed
+edges. Textual support in a skill file is not proof that the skill implements the
+criterion, and a missing Trusted Tester step may be a scraper gap rather than a
+invalid procedure.
+
 ## 9. Test failures and unresolved issues
 
 | Issue | Status | Note |
@@ -279,9 +311,10 @@ relationship-index.json is up to date.
 | Matching Playwright Chromium revision could not be downloaded in this sandbox | Worked around locally | Tests ran against an existing Chromium build via `PLAYWRIGHT_BROWSERS_PATH`. In CI, `npx playwright install --with-deps chromium` is the normal path |
 | Repair catalogue not re-tested | Upstream dependency | The 10 patterns are imported at schema `1.0` with their `source-reviewed` provenance. WCAG Spine does not re-execute the catalogue's verification evidence or re-review its claims |
 | Partial W3C technique index | Known gap | 55 techniques/failures are cited by repair patterns; this is not a complete W3C index and `documented-failure` remains reserved |
-| ARRM/TT seed data may be AI-assisted | Unresolved data-quality item | Imported edges are `unreviewed`; a human must compare them to the upstream CSV/HTML |
-| Skill-to-criterion mappings are candidates | Awaiting review | Imported from a planning record, not from skill metadata |
-| Verification-method associations are candidates | Awaiting review | Curated registry, marked candidate |
+| ARRM source coverage gaps | Partly validated | 110 role matches and 262 task matches; 70 upstream role pairs are absent from the graph and 32 graph role pairs plus 2 task pairs do not match the current CSV |
+| Trusted Tester source coverage | Partly validated | 44 steps matched; 57 graph steps were not found in the current scrape and remain `unreviewed` |
+| Skill-to-criterion mappings | Mostly validated | 86 of 87 mappings are explicitly named in the skill text; `skill:forms` → 1.3.6 remains a candidate |
+| Verification-method associations are candidates | Awaiting review | Curated registry, marked candidate; not independently re-reviewed in this pass |
 | ACT rule `6cfa84` has no implementation data in the spine | Data gap | The graph shows no engine implementation for it; this is honest but incomplete |
 | No manual screen reader test | Not performed | Only automated axe-core and keyboard/reflow checks were run. No NVDA/VoiceOver claim is made |
 
@@ -331,9 +364,10 @@ styles. The relationship data is **not** in the initial payload.
 
 | Resource | Raw | Gzip | Token estimate |
 |---|---:|---:|---:|
-| `data/relationships.json` | 1,366,557 | 136,544 | ~286,000 (full graph) |
-| `data/relationship-index.json` | 652,709 | 163,680 | ~163,000 |
-| `data/manifest.json` | 20,660 | 4,398 | ~5,200 |
+| `data/relationships.json` | 1,368,822 | 137,489 | ~287,000 (full graph) |
+| `data/relationship-index.json` | 507,668 | 158,395 | ~127,000 |
+| `data/manifest.json` | 22,058 | 4,794 | ~5,500 |
+| `data/sources/source-validation.json` | 55,479 | 6,735 | ~13,900 |
 
 ### Task-relevant retrieval
 
@@ -345,7 +379,7 @@ styles. The relationship data is **not** in the initial payload.
 | `axe:aria-dialog-name` | 4 edges | 672 | ~168 |
 | `repair:dialogs` neighbourhood | 38 edges | 6,426 | ~1,606 |
 
-A consumer does not need the full 286k-token graph for a single criterion. The
+A consumer does not need the full 287k-token graph for a single criterion. The
 index provides bounded lookup; a typical criterion or repair-pattern
 neighbourhood is under 4,000 estimated tokens. Full-graph loading remains an
 option for tools that need to traverse many entities.
@@ -364,9 +398,9 @@ serialized matching edges, not the whole graph.
 | 4. Who reviews a complex form error (3.3.1) | ARRM tasks and UX/front-end roles; 7 edges | 1–2 | 1,092 B (~273 tokens) | Ownership is `unreviewed` |
 | 5. Drupal-specific repair pattern | `technology:drupal` links 4 edges to repair options and upstream fixes; `upstream:drupal-dialog-upstream` links to `repair:dialogs` and the Drupal dialog API option. | 1–2 | 711 B (~177 tokens) | Upstream opportunity is not a local patch guarantee |
 | 6. Does an ACT rule have a verified engine implementation? | `act:23a2a8` → 3 implementations (axe, Alfa, QualWeb). `act:6cfa84` → no implementation data. | 1–2 | 789 B (~197 tokens) | Implementation data is not test execution |
-| 7. Criteria with no verified automated rule relationship | 30 criteria have no authoritative/documented rule edge | 1 (index + graph) | 652,709 B index (~163k tokens) | Full-graph scan needed; no transitive inference |
+| 7. Criteria with no verified automated rule relationship | 30 criteria have no authoritative/documented rule edge | 1 (index + graph) | 507,668 B index (~127k tokens) | Full-graph scan needed; no transitive inference |
 | 8. Is a rule’s coverage partial? | No `partially-tests` or `tests` edges. Engine mappings are `related-to`; ACT mappings are `addresses`. | 1 | rule neighbourhood | Coverage cannot be concluded from a mapping |
-| 9. Records needing human validation | 1,211 `unreviewed` + 139 `candidate` edges | 1 | `by_verification_status` | Large queue is visible, not hidden |
+| 9. Records needing human validation | 153 `unreviewed` + 53 `candidate` edges | 1 | `by_verification_status` | Large queue is visible; down from 1,350 before source validation |
 | 10. Minimal neighbourhood for an AI agent | 2.4.11: 18 edges, 2,888 B, ~722 tokens | 1–2 | 2,888 B | Bounded depth; no LLM needed |
 
 ### Other measurements
@@ -379,8 +413,8 @@ serialized matching edges, not the whole graph.
 | Duplicate triples collapsed | 890 |
 | Provenance records after interning | 727 for 2,985 edges |
 | Relationship file before interning | 1,552,970 bytes |
-| Relationship file after interning | 1,366,557 bytes (with repair catalogue and later additions) |
-| Python tests | 222 passed |
+| Relationship file after interning | 1,368,822 bytes (with repair catalogue and source-validation notes) |
+| Python tests | 225 passed |
 | Playwright tests | 35 passed |
 
 ### Token-efficiency caveat
@@ -405,29 +439,42 @@ claim.
 
 ## 13. Remaining source-validation work
 
-1. **ARRM and Trusted Tester seed data.** Compare `manual.roles`,
-   `manual.arrm_tasks`, and `manual.tt_steps` against the current ARRM CSV and
-   Trusted Tester HTML. Record `reviewed_at` and `reviewer` only after a real
-   review.
-2. **Skill-to-criterion candidates.** Review the 87 `applies-to` edges imported
-   from the Beyond AA inventory. Promote to `documented` only with explicit skill
-   metadata or a reviewed decision.
-3. **Verification-method registry.** Review the 7 curated methods and 3 tools,
-   their `related_sc` lists, and their “does not establish” text. The 42
-   catalogue behavioural and assistive-technology checks are upstream-reviewed
-   records, not executions.
-4. **ACT primary/secondary mappings.** The snapshot distinguishes primary and
-   secondary requirements; the legacy spine arrays still flatten them. Consider
-   exposing this in the criterion card without changing the master spine.
-5. **Repair catalogue drift.** Re-run `--refresh-sources` when the catalogue
-   schema or catalogue version changes, and review the new records. Do not
-   re-review or restate the upstream repair prose.
-6. **W3C techniques.** 55 techniques and failures are currently cited by repair
-   patterns. Look for a stable complete machine-readable technique/failure index;
-   do not derive one from axe rules or treat the current subset as complete.
-7. **Upstream drift.** Run
+The automated source-validation pass is complete and its output is committed in
+`data/sources/source-validation.json`. It does not close every gap.
+
+1. **ARRM role coverage.** 70 upstream role pairs are absent from the graph and
+   32 graph role pairs do not match the current CSV. Re-run `sync_data.py` or
+   decide explicitly whether the graph should add those upstream roles. Do not
+   add them silently from the validation file.
+2. **ARRM task coverage.** 2 graph task pairs did not match the current CSV.
+   Confirm whether they were removed upstream or are parsing artifacts.
+3. **Trusted Tester coverage.** 57 graph steps were not found in the current
+   scrape. Determine whether they are AI-summarised, removed, or missed by the
+   scraper. Keep them `unreviewed` until resolved.
+4. **Skill-to-criterion mappings.** 86 of 87 are supported by an explicit
+   criterion number in the skill text; `skill:forms` → 1.3.6 remains a
+   candidate. Textual support is not proof of implementation.
+5. **Verification-method registry.** Review the 7 curated methods and 3 tools,
+   their `related_sc` lists and their “does not establish” text.
+6. **Repair catalogue drift.** Re-run `--refresh-sources` when the catalogue
+   schema or catalogue version changes. Do not re-review or restate the
+   upstream repair prose.
+7. **W3C techniques.** 55 techniques and failures are cited by repair patterns.
+   Look for a stable complete machine-readable technique/failure index; do not
+   derive one from axe rules or treat the current subset as complete.
+8. **Upstream drift.** Run
    `python scripts/sync_relationships.py --check-upstream` weekly and surface
    `manifest.upstream_check.stale` in the dashboard or an issue.
+
+## 13A. Learnings
+
+A separate reflective record covers the dependency re-check, the ARRM CSV format
+bug, the limits of automated validation, provenance interning, the index
+compression tradeoff, the global CSS contrast regression, the accidental
+`qa.js` deletion, test-infrastructure tuning, and the decisions still open for
+the maintainer:
+
+[`RELATIONSHIP-LEARNINGS.md`](RELATIONSHIP-LEARNINGS.md).
 
 ## 14. Future integration with Open Scans
 
@@ -470,6 +517,8 @@ relationships or turn mappings into coverage claims.
 * committed snapshots and refresh failure handling;
 * ACT/axe/Alfa/Equal Access/QualWeb, ARRM, Trusted Tester entities;
 * skills, guidance, verification methods, tools, sources;
+* current-source validation for ARRM, Trusted Tester, skills and repair-record
+  presence, with a committed validation snapshot and a reduced review queue;
 * canonical ACCESSIBILITY.md repair patterns, barriers, techniques, components,
   technologies, verification checks and upstream opportunities, linked by id;
 * six AA/AAA opportunity pairs plus repair-pattern AAA opportunities with

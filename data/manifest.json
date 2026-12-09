@@ -22,15 +22,15 @@
       "upstream-opportunity": 16,
       "verification-method": 49
     },
-    "provenance_records": 727,
+    "provenance_records": 732,
     "relationships": 2985,
     "verification_status": {
       "authoritative": 56,
-      "candidate": 139,
+      "candidate": 53,
       "deprecated": 2,
       "derived": 127,
-      "documented": 1450,
-      "unreviewed": 1211
+      "documented": 2594,
+      "unreviewed": 153
     }
   },
   "dataset": "wcag-spine-relationships",
@@ -200,9 +200,29 @@
       "owner": "Open Scans"
     },
     {
+      "code": "source-validation-is-textual",
+      "description": "Source validation compares identifiers and textual mentions. It does not prove that a role, task, step, or skill-to-criterion mapping is semantically correct or current for every context.",
+      "owner": "WCAG Spine"
+    },
+    {
       "code": "curated-verification-registry",
       "description": "Verification-method and tool-capability associations are project-curated navigation aids marked candidate; they are not coverage claims.",
       "owner": "WCAG Spine"
+    },
+    {
+      "code": "arrm-coverage-gaps",
+      "description": "70 upstream role pairs and 32 graph role pairs do not match the current ARRM CSV; 18 graph task pairs do not match. They remain unreviewed or absent.",
+      "owner": "W3C ARRM"
+    },
+    {
+      "code": "trusted-tester-coverage-gaps",
+      "description": "57 Trusted Tester step edges were not found in the current published pages and remain unreviewed.",
+      "owner": "DHS Trusted Tester"
+    },
+    {
+      "code": "skill-text-support-is-not-implementation",
+      "description": "86 skill mappings are supported by a criterion number appearing in SKILL.md; 1 remains a candidate. Textual support is not proof of implementation.",
+      "owner": "accessibility-skills"
     }
   ],
   "predicates": [
@@ -617,6 +637,19 @@
     "repositories": "2026-12-08",
     "retrieved_at": "2026-12-08",
     "skills": "2026-12-08"
+  },
+  "source_validation": {
+    "counts": {
+      "arrm_role_matches": 110,
+      "arrm_task_matches": 262,
+      "repair_all_present": true,
+      "skill_mappings_candidate": 1,
+      "skill_mappings_supported": 86,
+      "trusted_tester_matches": 44
+    },
+    "errors": [],
+    "generated": "2026-12-08",
+    "method": "automated-source-comparison"
   },
   "upstream_refresh": {
     "errors": [],

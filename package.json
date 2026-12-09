@@ -14,7 +14,8 @@
     "serve": "http-server . -p 8080",
     "build:relationships": "python3 scripts/sync_relationships.py",
     "validate:relationships": "python3 scripts/validate_relationships.py",
-    "test:python": "python3 -m pytest"
+    "test:python": "python3 -m pytest",
+    "validate:sources": "python3 scripts/validate_sources.py"
   },
   "repository": {
     "type": "git",

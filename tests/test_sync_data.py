@@ -813,6 +813,21 @@ class TestFetchArrmRoles(unittest.TestCase):
     """fetch_arrm_roles builds SC-to-roles map from arrm-wcag-sc.csv."""
 
     _CSV = "sc_num,role\n1.1.1,Front-End Development\n1.1.1,Content Authoring\n2.4.6,UX Design\n"
+    _WIDE_CSV = (
+        '"ID","WCAG SC","Level","Business","Content Authoring","Visual Design",'
+        '"User Experience (UX) Design","Front-End Development"\n'
+        '1,1.1.1,A,C,"P, S, C","P, S, C","P, S, C","P, C"\n'
+        '2,2.4.6,AA,,"P",,,"P, S"\n'
+    )
+
+    def test_parses_wide_format(self):
+        with patch.object(sync_data, "fetch_text", return_value=self._WIDE_CSV):
+            result = sync_data.fetch_arrm_roles()
+        self.assertIn("Content Authoring", result.get("1.1.1", []))
+        self.assertIn("Front-End Development", result.get("1.1.1", []))
+        self.assertIn("Content Authoring", result.get("2.4.6", []))
+        self.assertNotIn("Business", result.get("2.4.6", []))
+        self.assertNotIn("Visual Design", result.get("2.4.6", []))
 
     def test_parses_roles(self):
         with patch.object(sync_data, "fetch_text", return_value=self._CSV):

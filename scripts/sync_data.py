@@ -1128,10 +1128,26 @@ def fetch_arrm_roles() -> dict[str, list[str]]:
     if raw is None:
         return sc_to_roles
     reader = csv.DictReader(StringIO(raw))
+    fieldnames = reader.fieldnames or []
+
+    # Current ARRM format is wide: one row per SC, one column per role, with
+    # ownership codes (P/S/C) in the cells.  Older/alternate exports use a long
+    # format with one role per row.  Support both so a source-format change does
+    # not silently produce an empty role map.
+    long_format = any(
+        name in fieldnames for name in ("role", "Role", "responsibility")
+    )
+    role_columns = [
+        name
+        for name in fieldnames
+        if name not in {"ID", "WCAG SC", "sc_num", "scNum", "sc-num", "sc", "successCriterion", "Level", "level"}
+    ]
+
     for row in reader:
         # Common column names for the SC number
         sc_raw = (
-            row.get("sc_num")
+            row.get("WCAG SC")
+            or row.get("sc_num")
             or row.get("scNum")
             or row.get("sc-num")
             or row.get("sc")
@@ -1141,16 +1157,27 @@ def fetch_arrm_roles() -> dict[str, list[str]]:
         sc = normalise_sc(sc_raw)
         if not sc:
             continue
-        role = (
-            row.get("role")
-            or row.get("Role")
-            or row.get("responsibility")
-            or ""
-        ).strip()
-        if role:
-            sc_to_roles.setdefault(sc, [])
-            if role not in sc_to_roles[sc]:
-                sc_to_roles[sc].append(role)
+
+        if long_format:
+            role = (
+                row.get("role")
+                or row.get("Role")
+                or row.get("responsibility")
+                or ""
+            ).strip()
+            roles = [role] if role else []
+        else:
+            roles = [
+                column
+                for column in role_columns
+                if (row.get(column) or "").strip()
+            ]
+
+        for role in roles:
+            if role:
+                sc_to_roles.setdefault(sc, [])
+                if role not in sc_to_roles[sc]:
+                    sc_to_roles[sc].append(role)
     return sc_to_roles
 
 
