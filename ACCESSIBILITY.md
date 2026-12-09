@@ -151,7 +151,10 @@ We regularly review and update:
 - WCAG conformance as standards evolve (targeting 2.2 AA, monitoring 3.0)
 - Visualisation components as accessibility patterns mature
 - Tool recommendations and automation examples
-- inclusive language and terminology
+- Inclusive language and terminology
+
+Lessons from the user-preference and automation-gap review are recorded in
+[docs/ACCESSIBILITY-REVIEW-LEARNINGS.md](docs/ACCESSIBILITY-REVIEW-LEARNINGS.md).
 
 ---
 
