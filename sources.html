@@ -282,6 +282,40 @@
       </section>
 
       <!-- ============================================================ -->
+      <!-- Relationship dataset provenance                              -->
+      <!-- ============================================================ -->
+      <section aria-labelledby="relationship-provenance-heading">
+        <h2 id="relationship-provenance-heading">🔗 Relationship Graph Provenance</h2>
+        <p>
+          <code>data/relationships.json</code> is additive. It does not replace
+          <code>master_spine.json</code>. Every edge points at a provenance record with a
+          source, source revision (where known), retrieval date, method, and verification
+          status. Repeated provenance is stored once and referenced by id.
+        </p>
+        <dl class="sources-dl">
+          <dt>Authoritative</dt><dd>Published by the owning standards body as a direct mapping, with a recorded revision.</dd>
+          <dt>Documented</dt><dd>Explicitly stated by a citable upstream document, not re-tested here.</dd>
+          <dt>Derived</dt><dd>Computed by a documented rule in this repository; requires a basis.</dd>
+          <dt>Candidate</dt><dd>Proposed association awaiting human review. Never presented as verified.</dd>
+          <dt>Unreviewed</dt><dd>Imported but not reviewed. Includes ARRM/TT data flagged as initially AI-assisted.</dd>
+          <dt>Unresolved / Deprecated</dt><dd>Known gap, or retained for history but no longer current.</dd>
+        </dl>
+        <p>
+          Repair patterns come from the canonical ACCESSIBILITY.md repair catalogue
+          (schema <code>1.0</code>). WCAG Spine imports stable pattern, barrier,
+          technique, component, verification and upstream identifiers and links back
+          to each canonical record. It does not copy repair guidance or re-execute the
+          catalogue's verification evidence. Known gaps are listed in
+          <code>data/manifest.json</code>.
+        </p>
+        <p>
+          <a href="docs/RELATIONSHIP-SCHEMA.md">Relationship schema and sample queries</a> ·
+          <a href="data/manifest.json">Dataset manifest</a> ·
+          <a href="docs/RELATIONSHIP-AUDIT.md">Implementation audit</a>
+        </p>
+      </section>
+
+      <!-- ============================================================ -->
       <!-- Source interconnection diagram                               -->
       <!-- ============================================================ -->
       <section aria-labelledby="interconnection-heading">
@@ -293,10 +327,13 @@
             <span id="interconnect-diagram-title" class="visually-hidden">Data flow diagram</span>
             <span id="interconnect-diagram-desc" class="visually-hidden">
               Upstream sources (W3C ACT Rules, Deque axe-core, Siteimprove Alfa, W3C ARRM,
-              DHS Trusted Tester, CivicActions FPC, W3C WCAG 2.2) feed into sync_data.py.
-              sync_data.py writes master_spine.json. master_spine.json feeds app.js,
-              which powers the WCAG Spine dashboard views (Cards, Table, Diagram, ACT Rules,
-              Coverage, Checklist).
+              DHS Trusted Tester, CivicActions FPC, W3C WCAG 2.2, accessibility-skills,
+              ACCESSIBILITY.md guidance and repair catalogue) feed into sync_data.py and
+              sync_relationships.py.
+              sync_data.py writes master_spine.json. sync_relationships.py writes
+              relationships.json, relationship-index.json and manifest.json. These feed
+              app.js, which powers the WCAG Spine dashboard views (Cards, Spine, Table,
+              ACT Rules, Coverage, Explore, Checklist).
             </span>
           </figcaption>
           <div id="sources-diagram" aria-hidden="true"></div>
@@ -331,6 +368,8 @@
           <li>Fetch Section 508 FPC mapping (<code>mapping-wcag-to-fpc.csv</code>)</li>
           <li>Merge all sources into the spine; propagate ACT implementation data</li>
           <li>Write <code>data/master_spine.json</code> with updated <code>meta.generated</code> date</li>
+          <li>Refresh relationship source snapshots (including the repair catalogue), then build <code>relationships.json</code>, its index, and the manifest</li>
+          <li>Validate the relationship graph and run the Python test suite</li>
           <li>Deploy to GitHub Pages</li>
         </ol>
         <p>

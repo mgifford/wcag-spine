@@ -22,6 +22,13 @@
 const DATA_URL = "data/master_spine.json";
 
 /**
+ * Versioned relationship graph (schema 1.0.0).  It is fetched lazily — only
+ * when a user opens a relationship disclosure or the Explore view — so the
+ * default dashboard payload does not grow for people who never use it.
+ */
+const RELATIONSHIPS_URL = "data/relationships.json";
+
+/**
  * Maximum number of ARRM task IDs to show inline in the spine view
  * node before appending "+N more".  Must match _ARRM_IDS_IN_NODE in sync_data.py.
  */
@@ -119,155 +126,12 @@ const ARRM_ROLE_URLS = {
   "Visual Design":               "https://www.w3.org/WAI/planning/arrm/visual-designer/",
 };
 
-/** Base URL for the Section 508 Trusted Tester v5 reference site. */
-const TT_BASE_URL = "https://section508coordinators.github.io/TrustedTester/";
-
-/**
- * Maps each WCAG SC number to the most relevant TrustedTester section page.
- * Where a WCAG SC is covered by multiple TT sections the primary section is
- * used.  SCs not covered by TT v5 (WCAG 2.1 / 2.2 additions or AAA criteria)
- * are mapped to the closest equivalent section.
- *
- * Source: https://section508coordinators.github.io/TrustedTester/appendixa.html
- * (Section 508 / WCAG Requirement → Trusted Tester Test cross-reference)
- */
-const TT_SC_PAGE = {
-  // 1.1 – Text Alternatives
-  "1.1.1": "images.html",
-  // 1.2 – Time-based Media
-  "1.2.1": "audiovideo.html",
-  "1.2.2": "media.html",
-  "1.2.3": "media.html",
-  "1.2.4": "media.html",
-  "1.2.5": "media.html",
-  "1.2.6": "media.html",
-  "1.2.7": "media.html",
-  "1.2.8": "media.html",
-  "1.2.9": "audiovideo.html",
-  // 1.3 – Adaptable
-  "1.3.1": "structure.html",          // primary; 1.3.1.B overridden to tables.html via TT_STEP_PAGE_OVERRIDE
-  "1.3.2": "css-content-position.html",
-  "1.3.3": "sensory.html",
-  "1.3.4": "keyboard.html",           // WCAG 2.1 – closest: keyboard/focus
-  "1.3.5": "forms.html",              // WCAG 2.1 – identify input purpose
-  "1.3.6": "structure.html",          // WCAG 2.2 – identify purpose
-  // 1.4 – Distinguishable
-  "1.4.1": "sensory.html",
-  "1.4.2": "auto.html",
-  "1.4.3": "sensory.html",
-  "1.4.4": "resize.html",
-  "1.4.5": "images.html",
-  "1.4.6": "sensory.html",
-  "1.4.7": "sensory.html",
-  "1.4.8": "sensory.html",
-  "1.4.9": "images.html",
-  "1.4.10": "resize.html",            // WCAG 2.1 – reflow
-  "1.4.11": "sensory.html",           // WCAG 2.1 – non-text contrast
-  "1.4.12": "resize.html",            // WCAG 2.1 – text spacing
-  "1.4.13": "keyboard.html",          // WCAG 2.1 – content on hover/focus
-  // 2.1 – Keyboard Accessible
-  "2.1.1": "keyboard.html",
-  "2.1.2": "keyboard.html",
-  "2.1.3": "keyboard.html",
-  "2.1.4": "keyboard.html",           // WCAG 2.1
-  // 2.2 – Enough Time
-  "2.2.1": "timelimits.html",
-  "2.2.2": "auto.html",
-  "2.2.3": "timelimits.html",
-  "2.2.4": "timelimits.html",
-  "2.2.5": "timelimits.html",
-  "2.2.6": "timelimits.html",         // WCAG 2.1
-  // 2.3 – Seizures and Physical Reactions
-  "2.3.1": "flashing.html",
-  "2.3.2": "flashing.html",
-  "2.3.3": "flashing.html",           // WCAG 2.1
-  // 2.4 – Navigable
-  "2.4.1": "repetitive.html",
-  "2.4.2": "titles.html",
-  "2.4.3": "keyboard.html",
-  "2.4.4": "links.html",
-  "2.4.5": "multiple.html",
-  "2.4.6": "structure.html",          // primary; 2.4.6.B overridden to forms.html via TT_STEP_PAGE_OVERRIDE
-  "2.4.7": "keyboard.html",
-  "2.4.8": "repetitive.html",
-  "2.4.9": "links.html",
-  "2.4.10": "structure.html",
-  "2.4.11": "keyboard.html",          // WCAG 2.2
-  "2.4.12": "keyboard.html",          // WCAG 2.2
-  "2.4.13": "keyboard.html",          // WCAG 2.2
-  // 2.5 – Input Modalities (WCAG 2.1 / 2.2)
-  "2.5.1": "keyboard.html",
-  "2.5.2": "keyboard.html",
-  "2.5.3": "forms.html",
-  "2.5.4": "keyboard.html",
-  "2.5.5": "keyboard.html",
-  "2.5.6": "keyboard.html",
-  "2.5.7": "keyboard.html",
-  "2.5.8": "keyboard.html",
-  // 3.1 – Readable
-  "3.1.1": "language.html",
-  "3.1.2": "language.html",
-  "3.1.3": "language.html",
-  "3.1.4": "language.html",
-  "3.1.5": "language.html",
-  "3.1.6": "language.html",
-  // 3.2 – Predictable
-  "3.2.1": "keyboard.html",
-  "3.2.2": "forms.html",
-  "3.2.3": "repetitive.html",
-  "3.2.4": "repetitive.html",
-  "3.2.5": "repetitive.html",
-  "3.2.6": "repetitive.html",         // WCAG 2.2
-  // 3.3 – Input Assistance
-  "3.3.1": "forms.html",
-  "3.3.2": "forms.html",
-  "3.3.3": "forms.html",
-  "3.3.4": "forms.html",
-  "3.3.5": "forms.html",
-  "3.3.6": "forms.html",
-  "3.3.7": "forms.html",              // WCAG 2.2
-  "3.3.8": "forms.html",              // WCAG 2.2
-  "3.3.9": "forms.html",              // WCAG 2.2
-  // 4.1 – Compatible
-  "4.1.1": "parsing.html",
-  "4.1.2": "forms.html",
-  "4.1.3": "forms.html",              // WCAG 2.1 – status messages
-};
-
-/**
- * Step-level URL overrides: maps a full TT step ID (e.g. "1.3.1.B") to a
- * more precise TT page when the SC-level mapping would be less specific.
- */
-const TT_STEP_PAGE_OVERRIDE = {
-  "1.3.1.B": "tables.html",   // Data Table Structure
-  "2.4.6.B": "forms.html",    // Label Descriptiveness
-};
-
-/**
- * Returns the full TrustedTester URL for a given step ID (e.g. "1.4.2.A").
- * Checks TT_STEP_PAGE_OVERRIDE first, then falls back to the SC-level mapping
- * in TT_SC_PAGE, and finally to appendixa.html for any unmapped SC.
- *
- * @param {string} stepId - TT step ID in "X.Y.Z.Letter" format.
- * @returns {string} Full URL to the relevant TrustedTester section page.
- */
+/** Trusted Tester URL helper, shared with qa.html via assets/js/tt-map.js. */
 function ttStepUrl(stepId) {
-  if (TT_STEP_PAGE_OVERRIDE[stepId]) {
-    return TT_BASE_URL + TT_STEP_PAGE_OVERRIDE[stepId];
+  if (!window.WCAG_TT) {
+    return "https://section508coordinators.github.io/TrustedTester/appendixa.html";
   }
-  const sc = stepId.split(".").slice(0, 3).join(".");
-  return TT_BASE_URL + (TT_SC_PAGE[sc] ?? "appendixa.html");
-}
-
-/**
- * Returns the full TrustedTester URL for a given WCAG SC number (e.g. "1.4.2").
- * Falls back to appendixa.html for any unmapped SC.
- *
- * @param {string} scNum - WCAG SC number in "X.Y.Z" format.
- * @returns {string} Full URL to the relevant TrustedTester section page.
- */
-function ttScUrl(scNum) {
-  return TT_BASE_URL + (TT_SC_PAGE[scNum] ?? "appendixa.html");
+  return window.WCAG_TT.stepUrl(stepId);
 }
 
 /** @type {{ meta: object, success_criteria: Record<string, SCEntry> } | null} */
@@ -303,7 +167,141 @@ const VIEW_DESCRIPTIONS = {
             "See which SCs are fully covered by automated rules, which are only partially covered, " +
             "and which require entirely manual testing. Automated tools can only test a portion of each SC — " +
             "this view highlights the gaps and helps you plan a complete testing strategy.",
+  explore: "Start from a testing rule, skill, role, task, verification method or success criterion. " +
+           "Each entity shows its direct relationships, their provenance and whether a mapping is " +
+           "published, derived or still a candidate for review. The structured lists and the table " +
+           "are the primary representation; there is no canvas-only graph.",
 };
+
+/* ------------------------------------------------------------------ */
+/*  Relationship graph state (lazy)                                     */
+/* ------------------------------------------------------------------ */
+
+/** @type {{entities: object, relationships: object[], provenance: object}|null} */
+let relationshipGraph = null;
+/** @type {Promise|null} */
+let relationshipLoadPromise = null;
+/** @type {Record<string, object>} */
+let relationshipEntityById = {};
+/** @type {Record<string, object[]>} */
+let relationshipOutgoing = {};
+/** @type {Record<string, object[]>} */
+let relationshipIncoming = {};
+
+/** The entity shown in the Explore view, if any. */
+let exploreCurrentId = null;
+/** Preserve the Explore search across a detail selection. */
+let exploreQuery = "";
+let exploreType = "";
+/** How many hops the Explore neighbourhood shows (1 or 2). */
+let exploreDepth = 1;
+
+const STATUS_LABELS = {
+  authoritative: "Authoritative upstream mapping",
+  documented: "Documented upstream — not re-tested here",
+  derived: "Derived by WCAG Spine",
+  candidate: "Candidate — needs human review",
+  unreviewed: "Unreviewed import",
+  tested: "Tested evidence",
+  unresolved: "Unresolved",
+  deprecated: "Deprecated",
+};
+
+const STATUS_ICONS = {
+  authoritative: "✔",
+  documented: "◐",
+  derived: "↳",
+  candidate: "?",
+  unreviewed: "!",
+  tested: "✔",
+  unresolved: "…",
+  deprecated: "×",
+};
+
+const ENTITY_TYPE_LABELS = {
+  "success-criterion": "Success criterion",
+  "act-rule": "ACT rule",
+  "engine-rule": "Testing engine rule",
+  "arrm-task": "ARRM task",
+  "professional-role": "Professional role",
+  "trusted-tester-procedure": "Trusted Tester procedure",
+  "verification-method": "Verification method",
+  "tool-capability": "Tool capability",
+  skill: "Skill",
+  "implementation-guidance": "Implementation guidance",
+  source: "Source",
+  barrier: "Barrier",
+  "documented-failure": "Documented failure",
+  technique: "W3C technique",
+  "repair-pattern": "Repair pattern",
+  component: "Component",
+  technology: "Technology",
+};
+
+const PREDICATE_LABELS = {
+  addresses: "addresses",
+  "related-to": "related to",
+  implements: "implements",
+  "partially-tests": "partially tests",
+  tests: "tests",
+  "detected-by": "detected by",
+  "verified-by": "verified by",
+  "informed-by": "informed by",
+  "assigned-to": "assigned to",
+  "applies-to": "applies to",
+  "requires-review-by": "requires review by",
+  "has-skill": "has skill",
+  "has-technique": "has technique",
+  "has-repair-pattern": "has repair pattern",
+  "has-upstream-source": "has upstream source",
+  "has-enhancement": "has AAA enhancement",
+  "has-implementation": "has implementation option",
+  "has-upstream-fix": "has upstream fix",
+  "replaced-by": "replaced by",
+};
+
+const INVERSE_LABELS = {
+  addresses: "addressed by",
+  "related-to": "related to",
+  implements: "implemented by",
+  "partially-tests": "partially tested by",
+  tests: "tested by",
+  "detected-by": "detects",
+  "verified-by": "verifies",
+  "informed-by": "informs",
+  "assigned-to": "responsible for",
+  "applies-to": "applied by",
+  "requires-review-by": "reviews",
+  "has-skill": "skill for",
+  "has-technique": "technique for",
+  "has-repair-pattern": "repair pattern for",
+  "has-upstream-source": "upstream source of",
+  "has-enhancement": "AAA enhancement of",
+  "has-implementation": "implementation of",
+  "has-upstream-fix": "upstream fix for",
+  "replaced-by": "replaces",
+};
+
+/** Preferred order when several entity types are listed together. */
+const ENTITY_TYPE_ORDER = [
+  "success-criterion",
+  "act-rule",
+  "engine-rule",
+  "skill",
+  "implementation-guidance",
+  "arrm-task",
+  "professional-role",
+  "trusted-tester-procedure",
+  "repair-pattern",
+  "barrier",
+  "technique",
+  "component",
+  "technology",
+  "upstream-opportunity",
+  "verification-method",
+  "tool-capability",
+  "source",
+];
 
 /* ------------------------------------------------------------------ */
 /*  Startup                                                             */
@@ -380,8 +378,20 @@ function bindControls() {
   document.getElementById("filter-disability").addEventListener("change", applyFilters);
   document.getElementById("search-input").addEventListener("input", applyFilters);
 
-  document.querySelectorAll(".tab-btn").forEach(btn => {
+  const tabs = [...document.querySelectorAll(".tab-btn")];
+  tabs.forEach((btn, index) => {
     btn.addEventListener("click", () => switchView(btn.dataset.view));
+    btn.addEventListener("keydown", event => {
+      let nextIndex = null;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = tabs.length - 1;
+      if (nextIndex !== null) {
+        event.preventDefault();
+        tabs[nextIndex].focus();
+      }
+    });
   });
 }
 
@@ -474,6 +484,7 @@ function switchView(view, updateHash = true) {
   document.getElementById("table-view").hidden     = view !== "table";
   document.getElementById("act-view").hidden       = view !== "act";
   document.getElementById("coverage-view").hidden  = view !== "coverage";
+  document.getElementById("explore-view").hidden    = view !== "explore";
   document.getElementById("checklist-view").hidden = view !== "checklist";
   if (!isChecklist) {
     if (descEl) {
@@ -489,6 +500,7 @@ function renderCurrentView() {
   else if (currentView === "cards") renderCards();
   else if (currentView === "act") renderActRules();
   else if (currentView === "coverage") renderCoverage();
+  else if (currentView === "explore") renderExplore();
   else renderTable();
 }
 
@@ -656,24 +668,31 @@ function buildCard(num, entry) {
             </div>`
           : ""
         }
-              <summary class="arrm-tasks-summary">
-                ARRM Tasks (${arrmTasks.length} task${arrmTasks.length !== 1 ? "s" : ""})
-              </summary>
-              <div class="arrm-tasks-body">
-                <p class="arrm-tasks-link-row">
-                  <a href="https://www.w3.org/WAI/planning/arrm/tasks/" target="_blank" rel="noopener noreferrer">
-                    View ARRM task specifications on W3C &rarr;
-                  </a>
-                </p>
-                <ul class="arrm-task-list" aria-label="ARRM tasks for SC ${escapeHTML(num)}">
-                  ${arrmTaskItems}
-                </ul>
-              </div>
-
-          : ""
-        }
+        ${arrmTasks.length > 0 ? `
+        <details class="arrm-tasks-details">
+          <summary class="arrm-tasks-summary">
+            ARRM Tasks (${arrmTasks.length} task${arrmTasks.length !== 1 ? "s" : ""})
+          </summary>
+          <div class="arrm-tasks-body">
+            <p class="arrm-tasks-link-row">
+              <a href="https://www.w3.org/WAI/planning/arrm/tasks/" target="_blank" rel="noopener noreferrer">
+                View ARRM task specifications on W3C &rarr;
+              </a>
+            </p>
+            <ul class="arrm-task-list" aria-label="ARRM tasks for SC ${escapeHTML(num)}">
+              ${arrmTaskItems}
+            </ul>
+          </div>
+        </details>` : ""}
       </div>
-    </div>`;
+    </div>
+    <details class="rel-disclosure" data-sc="${escapeAttr(num)}">
+      <summary>Relationships and provenance</summary>
+      <div class="rel-body">
+        <p class="rel-loading">Relationships load when this section is opened.</p>
+      </div>
+    </details>`;
+  initCardRelationshipDisclosure(card, num);
   return card;
 }
 
@@ -1445,6 +1464,22 @@ function handleHashNavigation() {
     return;
   }
 
+  // Explore deep-link: #explore/axe%3Aaria-dialog-name or #explore
+  if (hash === "explore") {
+    switchView("explore");
+    return;
+  }
+  if (hash.startsWith("explore/")) {
+    let entityId = hash.slice("explore/".length);
+    try {
+      entityId = decodeURIComponent(entityId);
+    } catch (error) {
+      entityId = hash.slice("explore/".length);
+    }
+    showExploreEntity(entityId);
+    return;
+  }
+
   // Checklist deep-link: #checklist/111  or  #checklist/1.1.1
   if (hash.startsWith("checklist/")) {
     const slug = hash.slice("checklist/".length);
@@ -1453,7 +1488,7 @@ function handleHashNavigation() {
   }
 
   // If the hash is a known tab name, switch to that tab
-  const TAB_VIEWS = ["cards", "spine", "table", "act", "coverage"];
+  const TAB_VIEWS = ["cards", "spine", "table", "act", "coverage", "explore"];
   if (TAB_VIEWS.includes(hash)) {
     const wasChecklist = currentView === "checklist";
     switchView(hash);
@@ -1874,6 +1909,7 @@ function showLoading(show) {
   document.getElementById("table-view").hidden   = show || currentView !== "table";
   document.getElementById("act-view").hidden     = show || currentView !== "act";
   document.getElementById("coverage-view").hidden = show || currentView !== "coverage";
+  document.getElementById("explore-view").hidden   = show || currentView !== "explore";
   document.getElementById("checklist-view").hidden = show || currentView !== "checklist";
 }
 
@@ -1923,4 +1959,778 @@ function renderSourceBadge(source) {
   return `<span class="badge ${className}" title="${escapeAttr(label)}">
     <span aria-hidden="true">${icon}</span> ${escapeHTML(source)}
   </span>`;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Relationship graph — lazy loading and shared helpers                */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Fetch and index the relationship graph.  The fetch happens at most once per
+ * page load; a failure clears the promise so the user can retry by reopening
+ * the section.
+ *
+ * @returns {Promise<object>}
+ */
+async function loadRelationshipGraph() {
+  if (relationshipGraph) return relationshipGraph;
+  if (!relationshipLoadPromise) {
+    relationshipLoadPromise = fetch(RELATIONSHIPS_URL)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Failed to load relationships: ${response.status} ${response.statusText}`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        if (!data || !data.entities || !Array.isArray(data.relationships)) {
+          throw new Error("Relationship data has an unexpected shape.");
+        }
+        relationshipGraph = data;
+        relationshipEntityById = data.entities;
+        relationshipOutgoing = {};
+        relationshipIncoming = {};
+        data.relationships.forEach(rel => {
+          (relationshipOutgoing[rel.subject] = relationshipOutgoing[rel.subject] || []).push(rel);
+          (relationshipIncoming[rel.object] = relationshipIncoming[rel.object] || []).push(rel);
+        });
+        return data;
+      })
+      .catch(error => {
+        relationshipLoadPromise = null;
+        throw error;
+      });
+  }
+  return relationshipLoadPromise;
+}
+
+function relProv(rel) {
+  if (!relationshipGraph || !rel) return {};
+  return (relationshipGraph.provenance || {})[rel.provenance_id] || {};
+}
+
+function shortRevision(value) {
+  if (!value) return "";
+  const text = String(value);
+  if (text.startsWith("sha256:") || /^[0-9a-f]{40}$/.test(text)) {
+    return text.slice(0, 15);
+  }
+  return text;
+}
+
+function statusBadge(prov) {
+  const status = (prov && prov.verification_status) || "unresolved";
+  const label = STATUS_LABELS[status] || status;
+  const icon = STATUS_ICONS[status] || "?";
+  return `<span class="rel-status rel-status-${escapeAttr(status)}">` +
+    `<span aria-hidden="true">${icon}</span> ${escapeHTML(label)}</span>`;
+}
+
+function typeBadge(entity) {
+  const type = (entity && entity.type) || "unknown";
+  return `<span class="rel-type">${escapeHTML(ENTITY_TYPE_LABELS[type] || type)}</span>`;
+}
+
+function entityLabel(entityId) {
+  const entity = relationshipEntityById[entityId];
+  return entity && entity.label ? entity.label : entityId;
+}
+
+function entityHref(entityId) {
+  return `#explore/${encodeURIComponent(entityId)}`;
+}
+
+function entityAnchor(entityId) {
+  return `<a class="rel-entity" href="${escapeAttr(entityHref(entityId))}">` +
+    `${escapeHTML(entityLabel(entityId))}</a>`;
+}
+
+function sourceLine(prov) {
+  if (!prov) return "";
+  const parts = [];
+  if (prov.source) {
+    parts.push(
+      prov.source_url
+        ? `<a href="${escapeAttr(prov.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(prov.source)}</a>`
+        : escapeHTML(prov.source)
+    );
+  }
+  if (prov.source_revision) {
+    parts.push(`<span class="rel-revision">revision ${escapeHTML(shortRevision(prov.source_revision))}</span>`);
+  }
+  if (prov.retrieved_at) {
+    parts.push(`<span class="rel-retrieved">snapshot ${escapeHTML(prov.retrieved_at)}</span>`);
+  }
+  if (prov.reviewed_at) {
+    parts.push(`<span class="rel-reviewed">reviewed ${escapeHTML(prov.reviewed_at)}</span>`);
+  }
+  return parts.length
+    ? `<p class="rel-provenance"><span class="rel-provenance-label">Provenance:</span> ${parts.join(" · ")}</p>`
+    : "";
+}
+
+function renderRelItem(edge) {
+  const { rel, direction, otherId } = edge;
+  const entity = relationshipEntityById[otherId] || {};
+  const prov = relProv(rel);
+  const predicate = direction === "outgoing"
+    ? (PREDICATE_LABELS[rel.predicate] || rel.predicate)
+    : (INVERSE_LABELS[rel.predicate] || rel.predicate);
+  const directionLabel = direction === "outgoing" ? "Outgoing" : "Incoming";
+  return `<li class="rel-item">
+    <div class="rel-item-head">
+      ${entityAnchor(otherId)}
+      ${typeBadge(entity)}
+      ${statusBadge(prov)}
+    </div>
+    <p class="rel-item-meta">
+      <span class="rel-direction">${directionLabel}:</span> ${escapeHTML(predicate)}
+    </p>
+    ${prov.note ? `<p class="rel-note">${escapeHTML(prov.note)}</p>` : ""}
+    ${prov.basis ? `<p class="rel-basis"><span class="rel-basis-label">Basis:</span> ${escapeHTML(prov.basis)}</p>` : ""}
+    ${sourceLine(prov)}
+  </li>`;
+}
+
+function directEdges(entityId) {
+  const outgoing = (relationshipOutgoing[entityId] || []).map(rel => ({
+    rel,
+    direction: "outgoing",
+    otherId: rel.object,
+  }));
+  const incoming = (relationshipIncoming[entityId] || []).map(rel => ({
+    rel,
+    direction: "incoming",
+    otherId: rel.subject,
+  }));
+  return { outgoing, incoming, all: [...outgoing, ...incoming] };
+}
+
+function groupEdges(edges) {
+  const groups = new Map();
+  edges.forEach(edge => {
+    const key = `${edge.direction}|${edge.rel.predicate}`;
+    if (!groups.has(key)) {
+      groups.set(key, {
+        direction: edge.direction,
+        predicate: edge.rel.predicate,
+        edges: [],
+      });
+    }
+    groups.get(key).edges.push(edge);
+  });
+  return [...groups.values()].sort((a, b) => {
+    if (a.direction !== b.direction) return a.direction === "outgoing" ? -1 : 1;
+    return a.predicate.localeCompare(b.predicate);
+  });
+}
+
+function renderEdgeGroups(edges) {
+  if (!edges.length) {
+    return `<p class="rel-empty">No relationships are recorded for this entity.</p>`;
+  }
+  return groupEdges(edges).map(group => {
+    const label = group.direction === "outgoing"
+      ? (PREDICATE_LABELS[group.predicate] || group.predicate)
+      : (INVERSE_LABELS[group.predicate] || group.predicate);
+    const open = group.edges.length <= 8 ? " open" : "";
+    return `<details class="rel-group"${open}>
+      <summary>
+        <span class="rel-group-title">${group.direction === "outgoing" ? "Outgoing" : "Incoming"} · ${escapeHTML(label)}</span>
+        <span class="rel-count">${group.edges.length}</span>
+      </summary>
+      <ul class="rel-list">
+        ${group.edges.map(renderRelItem).join("")}
+      </ul>
+    </details>`;
+  }).join("");
+}
+
+function renderNeighborhoodTable(entityId, edges) {
+  if (!edges.length) {
+    return `<p class="rel-empty">No relationships to tabulate.</p>`;
+  }
+  const rows = edges.map(edge => {
+    const prov = relProv(edge.rel);
+    return `<tr>
+      <th scope="row">${edge.direction === "outgoing" ? "Outgoing" : "Incoming"}</th>
+      <td>${escapeHTML(PREDICATE_LABELS[edge.rel.predicate] || edge.rel.predicate)}</td>
+      <td>${entityAnchor(edge.otherId)}</td>
+      <td>${typeBadge(relationshipEntityById[edge.otherId] || {})}</td>
+      <td>${statusBadge(prov)}</td>
+      <td>${prov.source_url
+        ? `<a href="${escapeAttr(prov.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(prov.source || "source")}</a>`
+        : escapeHTML(prov.source || "")}</td>
+    </tr>`;
+  }).join("");
+  return `<div class="rel-table-wrap" role="region" aria-label="Relationship table" tabindex="0">
+  <table class="rel-table">
+    <caption>Direct relationships for ${escapeHTML(entityLabel(entityId))}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Direction</th>
+        <th scope="col">Predicate</th>
+        <th scope="col">Entity</th>
+        <th scope="col">Type</th>
+        <th scope="col">Provenance status</th>
+        <th scope="col">Source</th>
+      </tr>
+    </thead>
+    <tbody>${rows}</tbody>
+  </table>
+  </div>`;
+}
+
+/**
+ * Render a bounded two-hop neighbourhood.  This is an explicit, inspectable
+ * rule — not a transitive closure.  Each second-hop edge is shown under the
+ * first-hop entity that connects to it.
+ */
+function renderTwoHop(entityId, edges) {
+  const seen = new Set([entityId]);
+  const neighbours = [];
+  edges.forEach(edge => {
+    if (!seen.has(edge.otherId)) {
+      seen.add(edge.otherId);
+      neighbours.push(edge.otherId);
+    }
+  });
+  const firstHop = neighbours.slice(0, 10);
+  const blocks = firstHop.map(neighbourId => {
+    const next = directEdges(neighbourId).all
+      .filter(edge => edge.otherId !== entityId && !seen.has(edge.otherId))
+      .slice(0, 8);
+    if (!next.length) return "";
+    return `<details class="rel-hop">
+      <summary>Via ${escapeHTML(entityLabel(neighbourId))} <span class="rel-count">${next.length}</span></summary>
+      <p class="rel-item-meta">First hop: ${entityAnchor(neighbourId)}</p>
+      <ul class="rel-list">${next.map(renderRelItem).join("")}</ul>
+    </details>`;
+  }).filter(Boolean).join("");
+  return `<section class="rel-two-hop" aria-labelledby="rel-two-hop-heading">
+    <h3 id="rel-two-hop-heading">Two-hop neighbourhood</h3>
+    <p class="rel-hint">
+      Bounded exploration: first ${firstHop.length} connected entities, first 8 further
+      relationships each. This is not an exhaustive traversal and it does not infer
+      transitive relationships.
+    </p>
+    ${blocks || `<p class="rel-empty">No further relationships within the bound.</p>`}
+  </section>`;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Criterion-level relationship summary (Cards view)                   */
+/* ------------------------------------------------------------------ */
+
+function initCardRelationshipDisclosure(card, num) {
+  const details = card.querySelector(".rel-disclosure");
+  if (!details) return;
+  details.addEventListener("toggle", async () => {
+    if (!details.open || details.dataset.loaded === "true") return;
+    const body = details.querySelector(".rel-body");
+    body.innerHTML = `<p class="rel-loading" role="status">Loading relationships…</p>`;
+    try {
+      await loadRelationshipGraph();
+      body.innerHTML = renderSCRelationships(num);
+      details.dataset.loaded = "true";
+    } catch (error) {
+      body.innerHTML = `<p class="rel-error" role="alert">Could not load relationships: ${escapeHTML(error.message)}</p>`;
+    }
+  });
+}
+
+function scSection(title, description, items, emptyMessage) {
+  return `<section class="rel-section">
+    <h4>${escapeHTML(title)}</h4>
+    ${description ? `<p class="rel-section-note">${escapeHTML(description)}</p>` : ""}
+    ${items.length ? `<ul class="rel-list">${items.join("")}</ul>` : `<p class="rel-empty">${escapeHTML(emptyMessage)}</p>`}
+  </section>`;
+}
+
+function renderSCRelationships(num) {
+  const scId = `wcag:${num}`;
+  const { outgoing, incoming } = directEdges(scId);
+  const entity = relationshipEntityById[scId] || {};
+
+  const testing = incoming.filter(edge => {
+    const other = relationshipEntityById[edge.otherId];
+    return other && (other.type === "act-rule" || other.type === "engine-rule");
+  }).sort((a, b) => {
+    const typeA = (relationshipEntityById[a.otherId] || {}).type || "";
+    const typeB = (relationshipEntityById[b.otherId] || {}).type || "";
+    if (typeA !== typeB) return typeA === "act-rule" ? -1 : 1;
+    return entityLabel(a.otherId).localeCompare(entityLabel(b.otherId));
+  });
+
+  const taskEdges = incoming.filter(edge => {
+    const other = relationshipEntityById[edge.otherId];
+    return other && other.type === "arrm-task";
+  });
+  const directRoleEdges = incoming.filter(edge => {
+    const other = relationshipEntityById[edge.otherId];
+    return other && other.type === "professional-role";
+  });
+
+  const skillEdges = incoming.filter(edge => {
+    const other = relationshipEntityById[edge.otherId];
+    return other && other.type === "skill";
+  });
+
+  const methodEdges = incoming.filter(edge => {
+    const other = relationshipEntityById[edge.otherId];
+    return other && (other.type === "verification-method" || other.type === "trusted-tester-procedure");
+  });
+
+  const aaaEdges = outgoing.filter(edge => edge.rel.predicate === "has-enhancement");
+
+  const sourceEdges = outgoing.filter(edge => edge.rel.predicate === "has-upstream-source");
+
+  const taskItems = taskEdges.map(edge => {
+    const taskRoles = (relationshipOutgoing[edge.otherId] || [])
+      .filter(rel => rel.predicate === "assigned-to")
+      .map(rel => ({
+        id: rel.object,
+        ownership: (relProv(rel).note || "").includes("primary") ? "primary" : "secondary",
+      }));
+    const roleText = taskRoles.length
+      ? taskRoles.map(role => `${entityAnchor(role.id)} (${escapeHTML(role.ownership)})`).join(", ")
+      : "no role recorded";
+    const prov = relProv(edge.rel);
+    return `<li class="rel-item">
+      <div class="rel-item-head">${entityAnchor(edge.otherId)} ${typeBadge(relationshipEntityById[edge.otherId])} ${statusBadge(prov)}</div>
+      <p class="rel-item-meta">Owner: ${roleText}</p>
+      ${prov.note ? `<p class="rel-note">${escapeHTML(prov.note)}</p>` : ""}
+      ${sourceLine(prov)}
+    </li>`;
+  });
+
+  const skillItems = skillEdges.map(edge => {
+    const prov = relProv(edge.rel);
+    const guidance = (relationshipOutgoing[edge.otherId] || [])
+      .filter(rel => rel.predicate === "informed-by")
+      .map(rel => entityAnchor(rel.object));
+    return `<li class="rel-item">
+      <div class="rel-item-head">${entityAnchor(edge.otherId)} ${typeBadge(relationshipEntityById[edge.otherId])} ${statusBadge(prov)}</div>
+      ${guidance.length ? `<p class="rel-item-meta">Canonical guidance: ${guidance.join(", ")}</p>` : ""}
+      ${prov.note ? `<p class="rel-note">${escapeHTML(prov.note)}</p>` : ""}
+      ${sourceLine(prov)}
+    </li>`;
+  });
+
+  const repairEdges = incoming.filter(edge => {
+    const other = relationshipEntityById[edge.otherId];
+    return other && other.type === "repair-pattern";
+  });
+
+  const repairItems = repairEdges.map(edge => {
+    const rid = edge.otherId;
+    const out = relationshipOutgoing[rid] || [];
+    const barriers = out
+      .filter(rel => rel.predicate === "addresses" && relationshipEntityById[rel.object]?.type === "barrier")
+      .map(rel => entityAnchor(rel.object));
+    const checks = out
+      .filter(rel => rel.predicate === "verified-by")
+      .map(rel => entityAnchor(rel.object));
+    const options = out
+      .filter(rel => rel.predicate === "has-implementation"
+        && relationshipEntityById[rel.object]?.type === "component"
+        && !relationshipEntityById[rel.object]?.component_category)
+      .map(rel => entityAnchor(rel.object));
+    const upstream = out
+      .filter(rel => rel.predicate === "has-upstream-fix")
+      .map(rel => entityAnchor(rel.object));
+    const prov = relProv(edge.rel);
+    return `<li class="rel-item">
+      <div class="rel-item-head">${entityAnchor(rid)} ${typeBadge(relationshipEntityById[rid])} ${statusBadge(prov)}</div>
+      ${barriers.length ? `<p class="rel-item-meta">Barriers: ${barriers.join(", ")}</p>` : ""}
+      ${checks.length ? `<p class="rel-item-meta">Verification: ${checks.join(", ")}</p>` : ""}
+      ${options.length ? `<p class="rel-item-meta">Options: ${options.join(", ")}</p>` : ""}
+      ${upstream.length ? `<p class="rel-item-meta">Upstream: ${upstream.join(", ")}</p>` : ""}
+      ${relationshipEntityById[rid]?.assessment_gaps?.length
+        ? `<p class="rel-item-meta">${relationshipEntityById[rid].assessment_gaps.length} recorded assessment gap${relationshipEntityById[rid].assessment_gaps.length === 1 ? "" : "s"} — see the canonical record.</p>`
+        : ""}
+      ${prov.note ? `<p class="rel-note">${escapeHTML(prov.note)}</p>` : ""}
+      ${sourceLine(prov)}
+    </li>`;
+  });
+
+  const componentIds = [];
+  repairEdges.forEach(edge => {
+    (relationshipOutgoing[edge.otherId] || [])
+      .filter(rel => rel.predicate === "has-implementation")
+      .forEach(rel => {
+        const entity = relationshipEntityById[rel.object];
+        if (entity && entity.type === "component" && !entity.component_category) {
+          componentIds.push(rel.object);
+        }
+      });
+  });
+  const uniqueComponentIds = [...new Set(componentIds)];
+  const componentItems = uniqueComponentIds.map(cid => {
+    const out = relationshipOutgoing[cid] || [];
+    const technologies = out
+      .filter(rel => rel.predicate === "applies-to" && relationshipEntityById[rel.object]?.type === "technology")
+      .map(rel => entityAnchor(rel.object));
+    return `<li class="rel-item">
+      <div class="rel-item-head">${entityAnchor(cid)} ${typeBadge(relationshipEntityById[cid])}</div>
+      ${technologies.length ? `<p class="rel-item-meta">Applies to: ${technologies.join(", ")}</p>` : ""}
+    </li>`;
+  });
+
+  const reviewCount = [...outgoing, ...incoming].filter(edge => {
+    const status = relProv(edge.rel).verification_status;
+    return status === "candidate" || status === "unreviewed" || status === "unresolved";
+  }).length;
+
+  const coverageNote = testing.length
+    ? `These are published associations, not proof of coverage. An automated rule tests a named condition; it does not establish that this criterion is met.`
+    : `No automated rule is associated with this criterion in the current dataset. Manual verification is required.`;
+
+  return `<div class="rel-sc">
+    <p class="rel-summary">
+      <a href="${escapeAttr(entityHref(scId))}">Open ${escapeHTML(num)} in Explore</a>
+      · ${testing.length} testing rule${testing.length === 1 ? "" : "s"}
+      · ${taskEdges.length} ARRM task${taskEdges.length === 1 ? "" : "s"}
+      · ${skillEdges.length} skill${skillEdges.length === 1 ? "" : "s"}
+      · ${reviewCount} item${reviewCount === 1 ? "" : "s"} needing review
+    </p>
+    ${scSection("Testing rules and coverage limits", coverageNote, testing.map(edge => {
+      const prov = relProv(edge.rel);
+      const other = relationshipEntityById[edge.otherId] || {};
+      const extra = other.best_practice
+        ? `<p class="rel-note">axe-core publishes this as a best-practice rule. It is not tagged with a WCAG criterion, so the association shown is the engine's best-practice status, not a WCAG mapping.</p>`
+        : "";
+      return `<li class="rel-item">
+        <div class="rel-item-head">${entityAnchor(edge.otherId)} ${typeBadge(other)} ${statusBadge(prov)}</div>
+        ${extra}
+        ${prov.note ? `<p class="rel-note">${escapeHTML(prov.note)}</p>` : ""}
+        ${sourceLine(prov)}
+      </li>`;
+    }), "No automated rule is associated with this criterion in the current dataset.")}
+    ${scSection("Professional responsibilities", "ARRM tasks are linked to primary and secondary owners. Treat ownership as data to confirm, not as an assignment of blame.", taskItems, "No ARRM tasks are recorded for this criterion.")}
+    ${directRoleEdges.length ? scSection("Roles directly associated", "", directRoleEdges.map(edge => {
+      const prov = relProv(edge.rel);
+      return `<li class="rel-item">
+        <div class="rel-item-head">${entityAnchor(edge.otherId)} ${statusBadge(prov)}</div>
+        ${prov.note ? `<p class="rel-note">${escapeHTML(prov.note)}</p>` : ""}
+      </li>`;
+    }), "") : ""}
+    ${scSection("Repair patterns", "Canonical records from the ACCESSIBILITY.md repair catalogue. The record links to the barrier, detection limits, verification contract and implementation options; it is not reproduced here.", repairItems, "No canonical repair pattern directly addresses this criterion.")}
+    ${scSection("Component and technology options", "Implementation options named by the repair patterns. These link to canonical guidance; they are not tested component guarantees.", componentItems, "No implementation option is recorded for the repair patterns associated with this criterion.")}
+    ${scSection("Skills and implementation guidance", "Skill-to-criterion links are candidates copied from a canonical planning record. They are not claims that a skill implements the criterion.", skillItems, "No skill is explicitly associated with this criterion.")}
+    ${scSection("Verification methods", "A method can help a person check part of a requirement. Its availability is not coverage.", methodEdges.map(edge => {
+      const prov = relProv(edge.rel);
+      return `<li class="rel-item">
+        <div class="rel-item-head">${entityAnchor(edge.otherId)} ${typeBadge(relationshipEntityById[edge.otherId])} ${statusBadge(prov)}</div>
+        ${prov.note ? `<p class="rel-note">${escapeHTML(prov.note)}</p>` : ""}
+        ${sourceLine(prov)}
+      </li>`;
+    }), "No verification method is associated with this criterion in the curated registry.")}
+    ${scSection("AAA opportunities", "Level AAA is an opportunity, not a universal requirement. These pairs are included only where the AAA criterion explicitly strengthens the AA requirement.", aaaEdges.map(edge => {
+      const prov = relProv(edge.rel);
+      return `<li class="rel-item">
+        <div class="rel-item-head">${entityAnchor(edge.otherId)} ${typeBadge(relationshipEntityById[edge.otherId])} ${statusBadge(prov)}</div>
+        ${prov.basis ? `<p class="rel-basis"><span class="rel-basis-label">Basis:</span> ${escapeHTML(prov.basis)}</p>` : ""}
+        ${sourceLine(prov)}
+      </li>`;
+    }), "No defensible AA-to-AAA enhancement is recorded for this criterion.")}
+    ${scSection("Sources and provenance", "Each source link leads to the canonical record. Revision and snapshot dates are shown so you can judge staleness.", sourceEdges.map(edge => {
+      const prov = relProv(edge.rel);
+      return `<li class="rel-item">
+        <div class="rel-item-head">${entityAnchor(edge.otherId)} ${statusBadge(prov)}</div>
+        ${sourceLine(prov)}
+      </li>`;
+    }), "No source is recorded.")}
+  </div>`;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Explore view                                                        */
+/* ------------------------------------------------------------------ */
+
+function suggestedEntities() {
+  const order = [
+    "success-criterion",
+    "act-rule",
+    "engine-rule",
+    "skill",
+    "arrm-task",
+    "professional-role",
+    "trusted-tester-procedure",
+    "repair-pattern",
+    "verification-method",
+    "tool-capability",
+    "component",
+    "technology",
+    "upstream-opportunity",
+    "implementation-guidance",
+    "source",
+  ];
+  const picks = [];
+  order.forEach(type => {
+    const entities = Object.values(relationshipEntityById)
+      .filter(entity => entity.type === type)
+      .sort((a, b) => a.label.localeCompare(b.label));
+    const take = type === "success-criterion" ? 12 : 6;
+    picks.push(...entities.slice(0, take));
+  });
+  return picks.slice(0, 48);
+}
+
+function renderExploreResults() {
+  const search = document.getElementById("explore-search");
+  const typeSelect = document.getElementById("explore-type");
+  const list = document.getElementById("explore-results");
+  const count = document.getElementById("explore-count");
+  if (!search || !typeSelect || !list || !count) return;
+
+  exploreQuery = search.value;
+  exploreType = typeSelect.value;
+  const query = exploreQuery.trim().toLowerCase();
+  const type = exploreType;
+  let matches;
+
+  if (!query && !type) {
+    matches = suggestedEntities();
+    count.textContent = `Showing ${matches.length} suggested starting points. Search or choose a type to narrow the list.`;
+  } else {
+    matches = Object.values(relationshipEntityById).filter(entity => {
+      if (type && entity.type !== type) return false;
+      if (!query) return true;
+      const haystack = [
+        entity.id,
+        entity.label,
+        entity.description || "",
+        entity.canonical_source || "",
+        (entity.wcag_criteria || []).join(" "),
+      ].join(" ").toLowerCase();
+      return haystack.includes(query);
+    }).sort((a, b) => {
+      const orderA = ENTITY_TYPE_ORDER.indexOf(a.type);
+      const orderB = ENTITY_TYPE_ORDER.indexOf(b.type);
+      if (orderA !== orderB) return (orderA === -1 ? 99 : orderA) - (orderB === -1 ? 99 : orderB);
+      return a.label.localeCompare(b.label);
+    });
+    const total = matches.length;
+    matches = matches.slice(0, 40);
+    count.textContent = `Showing ${matches.length} of ${total} matching entities.`;
+  }
+
+  if (!matches.length) {
+    list.innerHTML = `<li class="rel-empty">No entity matches that search. Try a rule id such as <code>axe:aria-dialog-name</code>, a criterion such as <code>2.4.11</code>, or a skill such as <code>skill:forms</code>.</li>`;
+    return;
+  }
+
+  list.innerHTML = matches.map(entity => {
+    const current = entity.id === exploreCurrentId ? ` aria-current="true"` : "";
+    return `<li class="explore-result">
+      <a href="${escapeAttr(entityHref(entity.id))}"${current}>${escapeHTML(entity.label)}</a>
+      ${typeBadge(entity)}
+      <code class="explore-id">${escapeHTML(entity.id)}</code>
+    </li>`;
+  }).join("");
+}
+
+function renderExploreDetail(entityId, focusHeading = false) {
+  const target = document.getElementById("explore-detail");
+  if (!target) return;
+  const entity = relationshipEntityById[entityId];
+  if (!entity) {
+    target.innerHTML = `<div class="empty-state" role="alert">
+      <h2 id="explore-detail-heading" tabindex="-1">Entity not found</h2>
+      <p>No entity in this dataset has the identifier <code>${escapeHTML(entityId)}</code>.</p>
+      <p>The dataset is generated from committed source snapshots. A rule that is not in
+      those snapshots will not appear here; that is a coverage gap, not a repair instruction.</p>
+    </div>`;
+    if (focusHeading) document.getElementById("explore-detail-heading")?.focus();
+    return;
+  }
+
+  const edges = directEdges(entityId).all;
+  const status = document.getElementById("explore-status");
+  if (status) {
+    status.textContent = `Showing ${entity.label}. ${edges.length} direct relationships.`;
+  }
+  const scNum = entityId.startsWith("wcag:") ? entityId.slice("wcag:".length) : null;
+  const reviewCount = edges.filter(edge => {
+    const status = relProv(edge.rel).verification_status;
+    return status === "candidate" || status === "unreviewed" || status === "unresolved";
+  }).length;
+
+  target.innerHTML = `<article class="explore-entity" aria-labelledby="explore-detail-heading">
+    <header class="explore-entity-header">
+      <p class="explore-kicker">${typeBadge(entity)} <code>${escapeHTML(entityId)}</code></p>
+      <h2 id="explore-detail-heading" tabindex="-1">${escapeHTML(entity.label)}</h2>
+      ${entity.level ? `<p><span class="level-badge level-${escapeAttr(entity.level)}">${escapeHTML(entity.level)}</span></p>` : ""}
+      <p class="explore-links">
+        ${entity.url ? `<a href="${escapeAttr(entity.url)}" target="_blank" rel="noopener noreferrer">Canonical record</a>` : ""}
+        ${scNum ? ` · <a href="#${escapeAttr(scNum)}">View criterion card</a>` : ""}
+        ${scNum ? ` · <a href="#checklist/${escapeAttr(scNum.replace(/\\./g, ""))}">Testing checklist</a>` : ""}
+        ${entity.canonical_source ? ` · <span class="explore-source-path">${escapeHTML(entity.canonical_source)}</span>` : ""}
+      </p>
+    </header>
+    ${entity.description ? `<p class="explore-description">${escapeHTML(entity.description)}</p>` : ""}
+    ${entity.capability ? `<div class="explore-capability">
+      <h3>What this can support</h3>
+      <p>${escapeHTML(entity.capability)}</p>
+      <h3>What it does not establish</h3>
+      <p>${escapeHTML(entity.does_not_establish || "No limitation is recorded.")}</p>
+    </div>` : ""}
+    ${entity.best_practice ? `<p class="rel-notice">This axe-core rule is published as a <strong>best-practice</strong> rule and is
+      not tagged with a WCAG success criterion. It is listed for lookup; it is not a WCAG mapping.</p>` : ""}
+    ${entity.wcag_criteria && entity.wcag_criteria.length
+      ? `<p class="rel-item-meta">Engine WCAG tags: ${entity.wcag_criteria.map(sc => `<a href="#explore/${encodeURIComponent(`wcag:${sc}`)}">${escapeHTML(sc)}</a>`).join(", ")}</p>`
+      : ""}
+    <div class="explore-depth" role="group" aria-label="How much of the neighbourhood to show">
+      <button type="button" class="rel-depth-btn" data-explore-depth="1"
+        aria-pressed="${exploreDepth === 1 ? "true" : "false"}">Direct relationships</button>
+      <button type="button" class="rel-depth-btn" data-explore-depth="2"
+        aria-pressed="${exploreDepth === 2 ? "true" : "false"}">Two-hop neighbourhood</button>
+      <span class="rel-count">${edges.length} direct${reviewCount ? ` · ${reviewCount} need review` : ""}</span>
+    </div>
+    <p class="rel-hint">Relationships are directional. “Incoming” means another entity points at this one.
+      A mapping is not a coverage claim and is not transitive.</p>
+    ${entity.assessment_gaps && entity.assessment_gaps.length ? `<details class="rel-table-details">
+      <summary>Assessment gaps (${entity.assessment_gaps.length})</summary>
+      <ul class="rel-list">${entity.assessment_gaps.map(gap => `<li class="rel-item">${escapeHTML(gap)}</li>`).join("")}</ul>
+    </details>` : ""}
+    <div class="explore-groups">${renderEdgeGroups(edges)}</div>
+    ${exploreDepth === 2 ? renderTwoHop(entityId, edges) : ""}
+    <details class="rel-table-details">
+      <summary>Relationship table (text alternative)</summary>
+      ${renderNeighborhoodTable(entityId, edges)}
+    </details>
+  </article>`;
+
+  target.querySelectorAll("[data-explore-depth]").forEach(button => {
+    button.addEventListener("click", () => {
+      exploreDepth = button.dataset.exploreDepth === "2" ? 2 : 1;
+      renderExploreDetail(entityId, true);
+    });
+  });
+
+  if (focusHeading) {
+    const heading = document.getElementById("explore-detail-heading");
+    if (heading) heading.focus({ preventScroll: true });
+  }
+}
+
+function bindExploreControls() {
+  const search = document.getElementById("explore-search");
+  const typeSelect = document.getElementById("explore-type");
+  const form = document.querySelector(".explore-search");
+  if (search) {
+    search.value = exploreQuery;
+    search.addEventListener("input", () => {
+      exploreQuery = search.value;
+      renderExploreResults();
+    });
+  }
+  if (typeSelect) {
+    typeSelect.value = exploreType;
+    typeSelect.addEventListener("change", () => {
+      exploreType = typeSelect.value;
+      renderExploreResults();
+    });
+  }
+  if (form) form.addEventListener("submit", event => event.preventDefault());
+}
+
+async function renderExplore() {
+  const container = document.getElementById("explore-view");
+  if (!container) return;
+  if (!relationshipGraph) {
+    container.innerHTML = `<p class="rel-loading" role="status">Loading the relationship graph…</p>`;
+    try {
+      await loadRelationshipGraph();
+    } catch (error) {
+      container.innerHTML = `<div class="empty-state" role="alert">
+        <h2>Relationship data unavailable</h2>
+        <p>${escapeHTML(error.message)}</p>
+        <p>The Cards, Spine, Table, ACT Rules and Coverage views still work from
+        <code>master_spine.json</code>. No relationship claims are shown when the
+        graph cannot be loaded.</p>
+      </div>`;
+      return;
+    }
+  }
+
+  const typeOptions = Object.entries(ENTITY_TYPE_LABELS)
+    .filter(([type]) => Object.values(relationshipEntityById).some(entity => entity.type === type))
+    .map(([type, label]) => `<option value="${escapeAttr(type)}">${escapeHTML(label)}</option>`)
+    .join("");
+
+  container.innerHTML = `
+    <section class="explore-picker" aria-labelledby="explore-picker-heading">
+      <h2 id="explore-picker-heading">Start from any entity</h2>
+      <p class="explore-intro">
+        Search a success criterion, ACT rule, engine rule, skill, role, ARRM task,
+        Trusted Tester procedure or verification method. Results are static records;
+        no model is called.
+      </p>
+      <form class="explore-search" role="search" aria-label="Find an entity">
+        <div class="control-group">
+          <label for="explore-search">Search</label>
+          <input type="search" id="explore-search" autocomplete="off"
+            placeholder="e.g. 2.4.11, axe:aria-dialog-name, skill:forms" />
+        </div>
+        <div class="control-group">
+          <label for="explore-type">Entity type</label>
+          <select id="explore-type">
+            <option value="">All types</option>
+            ${typeOptions}
+          </select>
+        </div>
+      </form>
+      <p id="explore-count" class="explore-count" role="status" aria-live="polite"></p>
+      <ul id="explore-results" class="explore-results" aria-label="Matching entities"></ul>
+    </section>
+    <p id="explore-status" class="visually-hidden" role="status" aria-live="polite"></p>
+    <section id="explore-detail" class="explore-detail" aria-label="Entity detail"></section>`;
+
+  bindExploreControls();
+  renderExploreResults();
+
+  if (exploreCurrentId) {
+    renderExploreDetail(exploreCurrentId, false);
+  } else {
+    const detail = document.getElementById("explore-detail");
+    if (detail) {
+      detail.innerHTML = `<div class="explore-intro-panel">
+        <h2>How to read a result</h2>
+        <p>Choose an entity above, or follow a link from a criterion card. Every
+        relationship shows its predicate, direction, provenance status and source.
+        Items marked <strong>Candidate</strong> or <strong>Unreviewed</strong> need
+        human judgement before they are relied on.</p>
+        <p>WCAG Spine does not provide repair instructions. It links to canonical
+        guidance and records whether that link is published, derived or unresolved.</p>
+      </div>`;
+    }
+  }
+}
+
+async function showExploreEntity(entityId) {
+  try {
+    await loadRelationshipGraph();
+  } catch (error) {
+    const container = document.getElementById("explore-view");
+    if (container) {
+      container.innerHTML = `<div class="empty-state" role="alert">
+        <h2>Relationship data unavailable</h2><p>${escapeHTML(error.message)}</p>
+      </div>`;
+    }
+    return;
+  }
+  exploreCurrentId = entityId;
+  exploreDepth = 1;
+  if (currentView !== "explore") {
+    switchView("explore", false);
+  } else {
+    await renderExplore();
+  }
+  renderExploreDetail(entityId, false);
+  requestAnimationFrame(() => {
+    const heading = document.getElementById("explore-detail-heading");
+    if (heading) heading.focus({ preventScroll: true });
+  });
 }

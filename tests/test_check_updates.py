@@ -267,6 +267,20 @@ class TestCheckActRules(unittest.TestCase):
             result = check_updates.check_act_rules(spine)
         self.assertEqual(result["name"], "ACT rules")
 
+    def test_wcag_mapping_format_is_supported(self):
+        spine = _spine_with_act_rules("old-rule")
+        upstream = {
+            "act-rules": [
+                {"frontmatter": {"id": "old-rule"}},
+                {"frontmatter": {"id": "new-rule"}},
+                {"frontmatter": {"id": "gone-rule"}, "deprecated": True},
+            ]
+        }
+        with self._make_fetch(upstream):
+            result = check_updates.check_act_rules(spine)
+        self.assertEqual(result["upstream_count"], 2)
+        self.assertEqual(result["new_rules"], ["new-rule"])
+
 
 # ===========================================================================
 # check_wcag_document

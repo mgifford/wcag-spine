@@ -1,7 +1,7 @@
 {
   "name": "wcag-spine",
   "version": "1.0.0",
-  "description": "> An interactive GitHub Pages dashboard that visualises the \"Mirror Spine\" of > WCAG 2.2 — bridging Responsibility (ARRM) and Technical Testing > (ACT, Axe-core, Alfa, Trusted Tester) for every Success Criterion.",
+  "description": "> An interactive GitHub Pages dashboard that visualises the \"Mirror Spine\" of > WCAG 2.2 \u2014 bridging Responsibility (ARRM) and Technical Testing > (ACT, Axe-core, Alfa, Trusted Tester) for every Success Criterion.",
   "main": "index.js",
   "directories": {
     "example": "examples",
@@ -11,7 +11,10 @@
     "test:playwright": "playwright test",
     "test:lhci": "lhci autorun",
     "test:a11y": "npm run test:playwright && npm run test:lhci",
-    "serve": "http-server . -p 8080"
+    "serve": "http-server . -p 8080",
+    "build:relationships": "python3 scripts/sync_relationships.py",
+    "validate:relationships": "python3 scripts/validate_relationships.py",
+    "test:python": "python3 -m pytest"
   },
   "repository": {
     "type": "git",

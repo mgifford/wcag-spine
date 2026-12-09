@@ -42,7 +42,7 @@ To contribute to this repo, you must follow these guidelines:
 - **Inclusive Language:** Use person-centered, respectful language throughout
 - **Color Contrast:** All UI elements must maintain WCAG 4.5:1 (text) and 3:1 (non-text) contrast ratios
 
-## 6. Reporting & Severity Taxonomy <a href="#6-reporting--severity-taxonomy" aria-label="Link to 6. Reporting & Severity Taxonomy section">#</a>
+## 5. Reporting & Severity Taxonomy <a href="#5-reporting--severity-taxonomy" aria-label="Link to 5. Reporting & Severity Taxonomy section">#</a>
 
 Please use our [issue tracker](https://github.com/mgifford/wcag-spine/issues/new) when reporting issues. We prioritize based on:
 
@@ -51,25 +51,28 @@ Please use our [issue tracker](https://github.com/mgifford/wcag-spine/issues/new
 - **Medium:** Documentation clarity issues or incomplete examples
 - **Low:** Minor improvements, typos, or enhancements
 
-## 7. Dashboard Accessibility Features <a href="#7-dashboard-accessibility-features" aria-label="Link to 7. Dashboard Accessibility Features section">#</a>
+## 6. Dashboard Accessibility Features <a href="#6-dashboard-accessibility-features" aria-label="Link to 6. Dashboard Accessibility Features section">#</a>
 
 The WCAG Spine dashboard (`index.html`) provides:
 
 - **Keyboard navigation** — All interactive elements (filters, cards, spine nodes) are keyboard accessible
 - **Screen reader support** — Semantic HTML, appropriate ARIA roles, and live regions for dynamic content
-- **Three views** — Cards, Spine (HTML), and Table — each with accessible markup
-- **Filter controls** — Labeled form controls for Level, Role, Automation, and Search
-- **Deep-linking** — Direct URL access to any Success Criterion (e.g., `#2.4.11`)
+- **Six views** — Cards, Spine (HTML), Table, ACT Rules, Coverage, and Explore — each with accessible markup
+- **Filter controls** — Labeled form controls for Level, Role, Automation, Disability Impact, and Search
+- **Progressive disclosure** — Each criterion card has a native `<details>` section for typed relationships and provenance
+- **Reverse navigation** — The Explore view starts from a rule, skill, role, task, method or criterion; every graph view has a structured list and a table alternative
+- **Deep-linking** — Direct URL access to any Success Criterion (e.g., `#2.4.11`) and to any entity (e.g., `#explore/wcag%3A4.1.2`)
 
-## 8. Automated Check Coverage <a href="#8-automated-check-coverage" aria-label="Link to 8. Automated Check Coverage section">#</a>
+## 7. Automated Check Coverage <a href="#7-automated-check-coverage" aria-label="Link to 7. Automated Check Coverage section">#</a>
 
 Our CI pipeline validates:
 
 - **Data sync** — `sync_accessibility.yml` runs daily to keep WCAG data current
-- **Accessibility Gate** — Continuous audits via Playwright (Axe-core) and Lighthouse CI
+- **Relationship integrity** — `validate_relationships.py` checks vocabulary, referential integrity, duplicates, provenance and index consistency
+- **Accessibility checks** — Playwright + Axe-core in light and dark modes, including the Explore view, an open criterion disclosure, and a 320 CSS-pixel reflow check. Lighthouse CI is available locally (`npm run test:lhci`) but is not currently wired into the deployment workflow.
 - **Dashboard deployment** — GitHub Pages deployment after each sync
 
-## 9. Local Audits (Development Workflow) <a href="#9-local-audits" aria-label="Link to 9. Local Audits section">#</a>
+## 8. Local Audits (Development Workflow) <a href="#8-local-audits" aria-label="Link to 8. Local Audits section">#</a>
 
 Contributors must run accessibility audits locally before pushing code:
 
@@ -77,7 +80,7 @@ Contributors must run accessibility audits locally before pushing code:
 # Install dependencies (first time only)
 npm install
 
-# Run all accessibility audits (Playwright + Lighthouse CI)
+# Run all accessibility audits (Playwright + local Lighthouse CI)
 npm run test:a11y
 
 # Run theme-specific tests in Light/Dark mode
@@ -86,7 +89,7 @@ npm run test:playwright
 
 Success criteria for PRs:
 - **0** accessibility violations via Axe-core
-- **100%** accessibility score via Lighthouse CI
+- **100%** accessibility score via local Lighthouse CI (`npm run test:lhci`); this is a local target, not a deployment gate
 
 
 ## 9. Browser & Assistive Technology Support <a href="#9-browser--assistive-technology-support" aria-label="Link to 9. Browser & Assistive Technology Support section">#</a>
@@ -110,9 +113,11 @@ Contributors are encouraged to test the dashboard with:
 ## 10. Known Limitations <a href="#10-known-limitations" aria-label="Link to 10. Known Limitations section">#</a>
 
 - **Spine view** — The spine graph is a visual representation; while keyboard accessible, complex views may be verbose for some users
-- **Data Provenance** — Source data (WCAG 2.2 SCs, ACT Rules, Axe-core/Alfa IDs, ARRM roles, Trusted Tester steps) is live-synced from W3C and DHS and is not AI-generated. The code that fetches and merges this data was written with AI assistance and has automated test coverage, but has not yet received a comprehensive independent human code review. See the [AI Disclosure](README.md#ai-disclosure) section in README.md for full details.
-- **Large data sets** — The full 78-SC view may be verbose for screen readers; use filters to narrow results
+- **Data provenance** — WCAG criteria, ACT rules and engine rule IDs are synced from W3C and project sources. `manual.roles`, `manual.arrm_tasks`, and `manual.tt_steps` were initially AI-assisted and still require human validation; relationship edges imported from them are marked `unreviewed`. The relationship graph distinguishes authoritative, documented, derived, candidate and unreviewed edges. See [the schema](docs/RELATIONSHIP-SCHEMA.md) and [AI Disclosure](README.md#ai-disclosure).
+- **Repair patterns are upstream records** — The ACCESSIBILITY.md repair catalogue (schema `1.0`) is imported by reference. WCAG Spine links to each canonical record and does not re-execute its verification evidence; the limitation is recorded in `data/manifest.json`.
+- **Large data sets** — The full 86-SC view may be verbose for screen readers; use filters to narrow results
 - **Dynamic content** — Filter results update the DOM dynamically; ARIA live regions are used but may vary across screen reader implementations
+- **Relationship staleness** — The graph is built from committed source snapshots. `manifest.source_snapshots` records retrieval dates and `manifest.upstream_check.stale` records whether a later check found upstream changes. A snapshot date is not a claim that the data is current.
 
 ## 11. Getting Help <a href="#11-getting-help" aria-label="Link to 11. Getting Help section">#</a>
 
@@ -131,4 +136,4 @@ We regularly review and update:
 
 ---
 
-Last updated: 2026-04-12 (Local CI/CD Setup)
+Last updated: 2026-12-08 (Relationship graph implementation)

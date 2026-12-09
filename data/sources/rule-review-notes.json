@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "wcag-spine-rule-review-notes",
+  "note": "Candidate associations proposed for human review. They are not engine-published WCAG mappings. Every entry is imported with status 'candidate' and remains visible in the review queue until a maintainer records a decision.",
+  "generated": "2026-12-08",
+  "notes": [
+    {
+      "subject": "axe:aria-dialog-name",
+      "object": "wcag:4.1.2",
+      "source_url": "https://dequeuniversity.com/rules/axe/4.14/aria-dialog-name",
+      "basis": "The published axe-core rule description says 'Ensure every ARIA dialog and alertdialog node has an accessible name'. It names an accessible-name requirement, which is the subject of WCAG 4.1.2. axe-core does not tag this rule with a WCAG criterion; it is published as a best-practice rule. This candidate link is therefore a review prompt, not an engine mapping.",
+      "note": "Candidate only. axe-core publishes no WCAG tag for aria-dialog-name. Do not treat this as a 4.1.2 mapping or as evidence of coverage."
+    }
+  ]
+}

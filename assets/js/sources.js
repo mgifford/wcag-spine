@@ -161,6 +161,7 @@
           <div class="flow-step-title">Sync Pipeline</div>
           <div class="flow-step-items">
             <span class="badge badge-sync">sync_data.py</span>
+            <span class="badge badge-sync">sync_relationships.py</span>
           </div>
         </div>
         <div class="flow-arrow">➡</div>
@@ -168,6 +169,7 @@
           <div class="flow-step-title">Central Data</div>
           <div class="flow-step-items">
             <span class="badge badge-data">master_spine.json</span>
+            <span class="badge badge-data">relationships.json</span>
           </div>
         </div>
         <div class="flow-arrow">➡</div>
@@ -177,6 +179,9 @@
             <span class="badge badge-view">Cards</span>
             <span class="badge badge-view">Spine</span>
             <span class="badge badge-view">Table</span>
+            <span class="badge badge-view">ACT Rules</span>
+            <span class="badge badge-view">Coverage</span>
+            <span class="badge badge-view">Explore</span>
           </div>
         </div>
       </div>`;

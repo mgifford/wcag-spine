@@ -1,0 +1,632 @@
+{
+  "baseline_level": "AA",
+  "counts": {
+    "duplicate_mappings_collapsed": 890,
+    "entities": 1031,
+    "entity_types": {
+      "act-rule": 88,
+      "arrm-task": 264,
+      "barrier": 62,
+      "component": 59,
+      "engine-rule": 156,
+      "implementation-guidance": 29,
+      "professional-role": 5,
+      "repair-pattern": 10,
+      "skill": 31,
+      "source": 13,
+      "success-criterion": 86,
+      "technique": 55,
+      "technology": 4,
+      "tool-capability": 3,
+      "trusted-tester-procedure": 101,
+      "upstream-opportunity": 16,
+      "verification-method": 49
+    },
+    "provenance_records": 727,
+    "relationships": 2985,
+    "verification_status": {
+      "authoritative": 56,
+      "candidate": 139,
+      "deprecated": 2,
+      "derived": 127,
+      "documented": 1450,
+      "unreviewed": 1211
+    }
+  },
+  "dataset": "wcag-spine-relationships",
+  "entity_types": [
+    {
+      "description": "A published W3C ACT rule.",
+      "id": "act-rule",
+      "id_example": "act:6cfa84",
+      "owner": "W3C ACT Rules",
+      "populated": true
+    },
+    {
+      "description": "A W3C ARRM task with primary/secondary ownership.",
+      "id": "arrm-task",
+      "id_example": "arrm:IMG-001",
+      "owner": "W3C ARRM",
+      "populated": true
+    },
+    {
+      "description": "A documented accessibility barrier from the ACCESSIBILITY.md repair catalogue.",
+      "id": "barrier",
+      "id_example": "barrier:dialog-unnamed",
+      "owner": "ACCESSIBILITY.md repair catalogue",
+      "populated": true
+    },
+    {
+      "description": "A component category or implementation option named by the repair catalogue.",
+      "id": "component",
+      "id_example": "component:form",
+      "owner": "ACCESSIBILITY.md repair catalogue",
+      "populated": true
+    },
+    {
+      "description": "A documented WCAG failure condition. Reserved: no reliable structured W3C failure data yet.",
+      "id": "documented-failure",
+      "id_example": "failure:image-without-text-alternative",
+      "owner": "W3C WCAG techniques/failures",
+      "populated": false
+    },
+    {
+      "description": "A rule implemented by a testing engine (axe-core, Alfa, IBM Equal Access, QualWeb).",
+      "id": "engine-rule",
+      "id_example": "axe:aria-dialog-name",
+      "owner": "Testing engine projects",
+      "populated": true
+    },
+    {
+      "description": "A canonical guidance document in mgifford/ACCESSIBILITY.md. Not a repair record.",
+      "id": "implementation-guidance",
+      "id_example": "guidance:forms",
+      "owner": "mgifford/ACCESSIBILITY.md",
+      "populated": true
+    },
+    {
+      "description": "An ARRM professional role responsible for accessibility work.",
+      "id": "professional-role",
+      "id_example": "role:front-end-development",
+      "owner": "W3C ARRM",
+      "populated": true
+    },
+    {
+      "description": "A canonical repair record from the ACCESSIBILITY.md repair catalogue (schema 1.0).",
+      "id": "repair-pattern",
+      "id_example": "repair:dialogs",
+      "owner": "ACCESSIBILITY.md repair catalogue",
+      "populated": true
+    },
+    {
+      "description": "A task-specific agent skill published by mgifford/accessibility-skills.",
+      "id": "skill",
+      "id_example": "skill:forms",
+      "owner": "mgifford/accessibility-skills",
+      "populated": true
+    },
+    {
+      "description": "A canonical upstream source or dataset referenced by relationships.",
+      "id": "source",
+      "id_example": "source:w3c-act-mapping",
+      "owner": "Upstream projects",
+      "populated": true
+    },
+    {
+      "description": "A WCAG 2.2 success criterion.",
+      "id": "success-criterion",
+      "id_example": "wcag:4.1.2",
+      "owner": "W3C WCAG 2.2",
+      "populated": true
+    },
+    {
+      "description": "A W3C technique or failure cited by the repair catalogue.",
+      "id": "technique",
+      "id_example": "technique:H37",
+      "owner": "W3C WCAG techniques (as cited by ACCESSIBILITY.md)",
+      "populated": true
+    },
+    {
+      "description": "A technology or framework named by a repair option's applicability metadata.",
+      "id": "technology",
+      "id_example": "technology:drupal",
+      "owner": "ACCESSIBILITY.md repair catalogue",
+      "populated": true
+    },
+    {
+      "description": "A tool that supports a verification activity, without implying WCAG coverage.",
+      "id": "tool-capability",
+      "id_example": "tool:playwright",
+      "owner": "WCAG Spine curated registry (see data/sources/README.md)",
+      "populated": true
+    },
+    {
+      "description": "A DHS Trusted Tester v5 test procedure step.",
+      "id": "trusted-tester-procedure",
+      "id_example": "tt:7.A",
+      "owner": "DHS Section 508 Trusted Tester",
+      "populated": true
+    },
+    {
+      "description": "A named upstream fix or contribution opportunity from the repair catalogue.",
+      "id": "upstream-opportunity",
+      "id_example": "upstream:drupal-dialog-upstream",
+      "owner": "ACCESSIBILITY.md repair catalogue",
+      "populated": true
+    },
+    {
+      "description": "A documented verification activity, behavioural check, or human assessment method.",
+      "id": "verification-method",
+      "id_example": "method:keyboard-only",
+      "owner": "WCAG Spine curated registry and ACCESSIBILITY.md repair catalogue",
+      "populated": true
+    }
+  ],
+  "generated": "2026-12-08",
+  "limitations": [
+    {
+      "code": "repair-catalogue-not-retested",
+      "description": "Repair patterns are imported from the ACCESSIBILITY.md repair catalogue schema 1.0. WCAG Spine links to the canonical record and does not re-execute the catalogue's verification evidence or re-review its claims.",
+      "owner": "ACCESSIBILITY.md repair catalogue"
+    },
+    {
+      "code": "partial-technique-index",
+      "description": "Technique entities are limited to the W3C techniques and failures cited by the repair catalogue. This is not a complete W3C technique index, and no documented-failure entity type is populated.",
+      "owner": "W3C / ACCESSIBILITY.md"
+    },
+    {
+      "code": "repair-verification-not-executed",
+      "description": "Behavioural and assistive-technology checks imported from repair patterns describe verification to perform. They are not executions or observed results.",
+      "owner": "Open Scans / WCAG Spine"
+    },
+    {
+      "code": "automation-is-not-conformance",
+      "description": "An ACT rule or engine rule mapping is not evidence that a success criterion is fully tested. Automated coverage counts describe rule presence only.",
+      "owner": "WCAG Spine"
+    },
+    {
+      "code": "ai-assisted-seed-data",
+      "description": "master_spine.json flags manual.roles, manual.arrm_tasks and manual.tt_steps as initially AI-assisted. Edges imported from them are marked unreviewed.",
+      "owner": "WCAG Spine"
+    },
+    {
+      "code": "planning-record-mappings",
+      "description": "Skill-to-criterion mappings come from a planning record in ACCESSIBILITY.md and are marked candidate.",
+      "owner": "ACCESSIBILITY.md"
+    },
+    {
+      "code": "no-execution-evidence",
+      "description": "No Open Scans findings or executed test results are integrated. The graph describes potential verification, not observed results.",
+      "owner": "Open Scans"
+    },
+    {
+      "code": "curated-verification-registry",
+      "description": "Verification-method and tool-capability associations are project-curated navigation aids marked candidate; they are not coverage claims.",
+      "owner": "WCAG Spine"
+    }
+  ],
+  "predicates": [
+    {
+      "description": "The subject is published as relevant to the object requirement.",
+      "evidence": "Cite the upstream mapping or document section that states the relevance.",
+      "id": "addresses",
+      "inverse": "addressed-by",
+      "modality": "documented",
+      "object_types": [
+        "success-criterion",
+        "barrier"
+      ],
+      "subject_types": [
+        "act-rule",
+        "technique",
+        "implementation-guidance",
+        "repair-pattern"
+      ]
+    },
+    {
+      "description": "The subject is applicable to the named requirement, component, or technology.",
+      "evidence": "Explicit metadata or a citable document section; never infer from a name alone.",
+      "id": "applies-to",
+      "inverse": "applied-by",
+      "modality": "documented",
+      "object_types": [
+        "success-criterion",
+        "component",
+        "technology",
+        "verification-method"
+      ],
+      "subject_types": [
+        "skill",
+        "implementation-guidance",
+        "verification-method",
+        "tool-capability",
+        "arrm-task",
+        "trusted-tester-procedure",
+        "component"
+      ]
+    },
+    {
+      "description": "The task is owned by the named professional role.",
+      "evidence": "ARRM primary/secondary ownership data.",
+      "id": "assigned-to",
+      "inverse": "responsible-for",
+      "modality": "documented",
+      "object_types": [
+        "professional-role"
+      ],
+      "subject_types": [
+        "arrm-task"
+      ]
+    },
+    {
+      "description": "The barrier or repair pattern is detectable by the named rule.",
+      "evidence": "Execution evidence or a published rule-to-barrier mapping. Reserved until Open Scans integration.",
+      "id": "detected-by",
+      "inverse": "detects",
+      "modality": "documented",
+      "object_types": [
+        "engine-rule",
+        "act-rule",
+        "verification-method"
+      ],
+      "subject_types": [
+        "barrier",
+        "repair-pattern"
+      ]
+    },
+    {
+      "description": "An A/AA requirement or repair pattern has a defensible enhanced (AAA) opportunity.",
+      "evidence": "The AAA criterion explicitly strengthens or removes an exception from the AA criterion.",
+      "id": "has-enhancement",
+      "inverse": "enhancement-of",
+      "modality": "normative",
+      "object_types": [
+        "success-criterion"
+      ],
+      "subject_types": [
+        "success-criterion",
+        "repair-pattern"
+      ]
+    },
+    {
+      "description": "The repair pattern has a named component or technology implementation option.",
+      "evidence": "Repair option metadata with its verification status.",
+      "id": "has-implementation",
+      "inverse": "implementation-of",
+      "modality": "documented",
+      "object_types": [
+        "component",
+        "technology"
+      ],
+      "subject_types": [
+        "repair-pattern"
+      ]
+    },
+    {
+      "description": "A canonical repair record addresses the requirement.",
+      "evidence": "A stable identifier from a schema-validated repair catalogue. Reserved: catalogue unavailable.",
+      "id": "has-repair-pattern",
+      "inverse": "repair-pattern-for",
+      "modality": "documented",
+      "object_types": [
+        "repair-pattern"
+      ],
+      "subject_types": [
+        "success-criterion"
+      ]
+    },
+    {
+      "description": "A published skill provides task guidance relevant to the requirement.",
+      "evidence": "Explicit skill metadata or a citable mapping in ACCESSIBILITY.md.",
+      "id": "has-skill",
+      "inverse": "skill-for",
+      "modality": "documented",
+      "object_types": [
+        "skill"
+      ],
+      "subject_types": [
+        "success-criterion"
+      ]
+    },
+    {
+      "description": "The requirement has a W3C technique relevant to it. Informative, not mandatory.",
+      "evidence": "Canonical W3C technique identifier and URL. Reserved until reliable structured data exists.",
+      "id": "has-technique",
+      "inverse": "technique-for",
+      "modality": "documented",
+      "object_types": [
+        "technique"
+      ],
+      "subject_types": [
+        "success-criterion"
+      ]
+    },
+    {
+      "description": "The repair pattern names an upstream fix or contribution opportunity.",
+      "evidence": "An upstream opportunity record with an owner and reference.",
+      "id": "has-upstream-fix",
+      "inverse": "upstream-fix-for",
+      "modality": "documented",
+      "object_types": [
+        "upstream-opportunity"
+      ],
+      "subject_types": [
+        "repair-pattern"
+      ]
+    },
+    {
+      "description": "The subject is derived from, or documented by, the named source.",
+      "evidence": "The source URL and, where available, the source revision.",
+      "id": "has-upstream-source",
+      "inverse": "upstream-source-of",
+      "modality": "documented",
+      "object_types": [
+        "source"
+      ],
+      "subject_types": [
+        "success-criterion",
+        "act-rule",
+        "engine-rule",
+        "arrm-task",
+        "professional-role",
+        "trusted-tester-procedure",
+        "verification-method",
+        "tool-capability",
+        "skill",
+        "implementation-guidance",
+        "source",
+        "barrier",
+        "documented-failure",
+        "technique",
+        "repair-pattern",
+        "component",
+        "technology",
+        "upstream-opportunity"
+      ]
+    },
+    {
+      "description": "The engine rule is published as an implementation of the ACT rule.",
+      "evidence": "Upstream implementation data (for example an ACT implementations report or EARL report).",
+      "id": "implements",
+      "inverse": "implemented-by",
+      "modality": "documented",
+      "object_types": [
+        "act-rule"
+      ],
+      "subject_types": [
+        "engine-rule"
+      ]
+    },
+    {
+      "description": "The subject's guidance draws on the named canonical document or source.",
+      "evidence": "The canonical source reference in the subject's published metadata.",
+      "id": "informed-by",
+      "inverse": "informs",
+      "modality": "documented",
+      "object_types": [
+        "implementation-guidance",
+        "source",
+        "technique"
+      ],
+      "subject_types": [
+        "success-criterion",
+        "skill",
+        "implementation-guidance",
+        "verification-method",
+        "repair-pattern"
+      ]
+    },
+    {
+      "description": "The rule or method evaluates a named part of the requirement, not conformance.",
+      "evidence": "A scope note naming what is and is not evaluated is mandatory.",
+      "id": "partially-tests",
+      "inverse": "partially-tested-by",
+      "modality": "documented",
+      "object_types": [
+        "success-criterion"
+      ],
+      "subject_types": [
+        "act-rule",
+        "engine-rule",
+        "verification-method"
+      ]
+    },
+    {
+      "description": "A weak association retained for navigation. Never implies coverage or conformance.",
+      "evidence": "State how the association was derived; do not use for normative claims.",
+      "id": "related-to",
+      "inverse": "related-to",
+      "modality": "inferred",
+      "object_types": [
+        "success-criterion",
+        "act-rule",
+        "engine-rule",
+        "arrm-task",
+        "professional-role",
+        "trusted-tester-procedure",
+        "verification-method",
+        "tool-capability",
+        "skill",
+        "implementation-guidance",
+        "source",
+        "barrier",
+        "documented-failure",
+        "technique",
+        "repair-pattern",
+        "component",
+        "technology",
+        "upstream-opportunity"
+      ],
+      "subject_types": [
+        "success-criterion",
+        "act-rule",
+        "engine-rule",
+        "arrm-task",
+        "professional-role",
+        "trusted-tester-procedure",
+        "verification-method",
+        "tool-capability",
+        "skill",
+        "implementation-guidance",
+        "source",
+        "barrier",
+        "documented-failure",
+        "technique",
+        "repair-pattern",
+        "component",
+        "technology",
+        "upstream-opportunity"
+      ]
+    },
+    {
+      "description": "A deprecated record is replaced by the named record.",
+      "evidence": "A deprecation notice from the owning source.",
+      "id": "replaced-by",
+      "inverse": "replaces",
+      "modality": "documented",
+      "object_types": [
+        "success-criterion",
+        "act-rule",
+        "engine-rule",
+        "arrm-task",
+        "professional-role",
+        "trusted-tester-procedure",
+        "verification-method",
+        "tool-capability",
+        "skill",
+        "implementation-guidance",
+        "source",
+        "barrier",
+        "documented-failure",
+        "technique",
+        "repair-pattern",
+        "component",
+        "technology",
+        "upstream-opportunity"
+      ],
+      "subject_types": [
+        "success-criterion",
+        "act-rule",
+        "engine-rule",
+        "arrm-task",
+        "professional-role",
+        "trusted-tester-procedure",
+        "verification-method",
+        "tool-capability",
+        "skill",
+        "implementation-guidance",
+        "source",
+        "barrier",
+        "documented-failure",
+        "technique",
+        "repair-pattern",
+        "component",
+        "technology",
+        "upstream-opportunity"
+      ]
+    },
+    {
+      "description": "The subject needs human judgement from the named role before a decision.",
+      "evidence": "An explicit project or upstream statement of the review responsibility.",
+      "id": "requires-review-by",
+      "inverse": "reviews",
+      "modality": "proposed",
+      "object_types": [
+        "professional-role"
+      ],
+      "subject_types": [
+        "success-criterion",
+        "act-rule",
+        "engine-rule",
+        "arrm-task",
+        "professional-role",
+        "trusted-tester-procedure",
+        "verification-method",
+        "tool-capability",
+        "skill",
+        "implementation-guidance",
+        "source",
+        "barrier",
+        "documented-failure",
+        "technique",
+        "repair-pattern",
+        "component",
+        "technology",
+        "upstream-opportunity"
+      ]
+    },
+    {
+      "description": "Strong claim that the subject tests the whole requirement. Reserved; requires verified evidence.",
+      "evidence": "Only permitted with verification_status 'tested' and explicit reviewed evidence.",
+      "id": "tests",
+      "inverse": "tested-by",
+      "modality": "normative",
+      "object_types": [
+        "success-criterion"
+      ],
+      "subject_types": [
+        "act-rule",
+        "engine-rule",
+        "verification-method"
+      ]
+    },
+    {
+      "description": "The subject's correction can be checked with the named verification method.",
+      "evidence": "A published verification procedure or an explicitly reviewed project procedure.",
+      "id": "verified-by",
+      "inverse": "verifies",
+      "modality": "documented",
+      "object_types": [
+        "verification-method",
+        "tool-capability"
+      ],
+      "subject_types": [
+        "repair-pattern",
+        "implementation-guidance",
+        "skill"
+      ]
+    }
+  ],
+  "provenance_statuses": {
+    "authoritative": "Published by the owning standards body as a direct mapping.",
+    "candidate": "Proposed association awaiting human review. Never present as verified.",
+    "deprecated": "Retained for history; no longer current.",
+    "derived": "Computed deterministically from imported data; inherits the weaker of its inputs.",
+    "documented": "Explicitly stated by a citable upstream document, not independently re-tested here.",
+    "tested": "Confirmed by executed verification evidence recorded elsewhere.",
+    "unresolved": "Known gap. The relationship could not be established from available sources.",
+    "unreviewed": "Imported but not reviewed by a maintainer."
+  },
+  "queries": {
+    "aaa_opportunities": "relationships.json → predicate='has-enhancement'",
+    "relationships_for_criterion": "relationship-index.json → by_object['wcag:4.1.2']",
+    "repairs_for_rule": "relationships.json → filter subject='axe:aria-dialog-name'",
+    "review_queue": "relationship-index.json → by_verification_status.candidate and .unreviewed"
+  },
+  "schema_version": "1.1.0",
+  "source_revisions": {
+    "mgifford/ACCESSIBILITY.md": "f2371e5d2d2084dc9c737a59938aa65dd039debb",
+    "mgifford/accessibility-skills": "d7d9b7abcbc264ff795f626e94b12581bec2e15b",
+    "mgifford/wai-yaml-ld": "c265dfa16f36a5d618d1986197bbf41eaa0d3159",
+    "w3c/wcag-act-rules": "72ae72097aefab2842a9a93279656dcb2e1ab312"
+  },
+  "source_snapshots": {
+    "act_rules": "2026-12-08",
+    "axe_rules": "2026-12-08",
+    "guidance": "2026-12-08",
+    "repositories": "2026-12-08",
+    "retrieved_at": "2026-12-08",
+    "skills": "2026-12-08"
+  },
+  "upstream_refresh": {
+    "errors": [],
+    "last_attempt": "2026-12-09T02:11:34+00:00",
+    "ok": true
+  },
+  "validation": {
+    "checks": 4016,
+    "errors": [],
+    "status": "passed"
+  },
+  "wcag_version": "2.2"
+}

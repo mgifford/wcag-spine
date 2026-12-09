@@ -25,7 +25,7 @@ Unless a report explicitly says otherwise, it should be written for:
 
 The default scope for a finished report in this repository is:
 
-- The current dashboard and its documented views: Cards, Spine, Table, ACT Rules, and Coverage
+- The current dashboard and its documented views: Cards, Spine, Table, ACT Rules, Coverage, and Explore
 - The current filters: Level, Role, Automation, and Search
 - The current documentation and accessibility commitments in `README.md` and `ACCESSIBILITY.md`
 - The current validation workflow used in this repository
@@ -89,10 +89,13 @@ If the report is paired with code, data, or workflow changes, it is not done unt
 For this repository, that normally means:
 
 - `python3 -m pytest`
-- `npm run test:a11y`
+- `python3 scripts/validate_relationships.py`
+- `python3 scripts/build_relationship_index.py --check`
+- `npm run test:playwright`
+- `npm run test:lhci` (local target; not a deployment gate)
 - `python scripts/sync_data.py` when data-pipeline behaviour or generated data is affected
 
-If there are pre-existing failures unrelated to the report, they should be noted instead of silently ignored. At the time this document was introduced, the repository already had unrelated Python test failures in `tests/test_sync_data.py`, and local accessibility tests could also fail in environments where the Playwright Chromium executable was not installed.
+If there are pre-existing failures unrelated to the report, they should be noted instead of silently ignored. The stale Mermaid tests that used to fail in `tests/test_sync_data.py` were removed when the Mermaid dependency was removed; the remaining suite is expected to pass. Local accessibility tests can still fail in environments where the Playwright Chromium executable is not installed.
 
 ---
 

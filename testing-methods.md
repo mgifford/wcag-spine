@@ -180,15 +180,27 @@ For these SCs, expert manual testing is the **only** way to evaluate conformance
 
 ## Reading the Dashboard <a href="#reading-the-dashboard" aria-label="Link to Reading the Dashboard section">#</a>
 
-The [WCAG Spine dashboard](https://mgifford.github.io/wcag-spine) provides five views:
+The [WCAG Spine dashboard](https://mgifford.github.io/wcag-spine) provides six views:
 
 | View | Best for |
 |------|---------|
-| **Cards** | Exploring the full detail of individual SCs |
-| **Diagram** | Visualising SC → rule → role relationships |
+| **Cards** | Exploring the full detail of individual SCs, including typed relationships and provenance |
+| **Spine** | Visualising SC → rule → role relationships as a vertical sequence |
 | **Table** | Auditing or comparing many SCs at once |
 | **ACT Rules** | Evaluating tool coverage by ACT rule ID |
 | **Coverage** | Understanding automation gaps and planning a test strategy |
+| **Explore** | Starting from a rule, skill, role, task or verification method and navigating in both directions |
+
+### Relationship graph <a href="#relationship-graph" aria-label="Link to Relationship graph section">#</a>
+
+The dashboard also publishes `data/relationships.json`, a typed graph with
+per-relationship provenance. It distinguishes an ACT rule **addressing** a
+criterion from an engine rule **relating to** it, and it marks derived,
+candidate and unreviewed edges. Repair patterns from the ACCESSIBILITY.md repair
+catalogue are linked to barriers, W3C techniques, detection rules, verification
+checks, implementation options and upstream fixes. A mapping is not a coverage
+claim. The schema and sample queries are documented in
+[`docs/RELATIONSHIP-SCHEMA.md`](docs/RELATIONSHIP-SCHEMA.md).
 
 ### Coverage bar interpretation <a href="#coverage-bar-interpretation" aria-label="Link to Coverage bar interpretation section">#</a>
 
@@ -246,10 +258,13 @@ Use the **Automation** filter to focus on a specific tier:
 | ACT Rules Mapping (primary source) | https://raw.githubusercontent.com/w3c/wcag-act-rules/main/wcag-mapping.json | ✔ JSON |
 | ACT Rules Registry (human-readable) | https://www.w3.org/WAI/standards-guidelines/act/rules/ | ✘ HTML only |
 | EARL ACT document | https://github.com/w3c/wcag-act/blob/main/earl-act.json | ✔ JSON-LD |
-| axe-core rules | https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md | ✘ Markdown |
 | Alfa rules | https://github.com/siteimprove/alfa/blob/main/packages/alfa-rules/README.md | ✘ Markdown |
 | DHS Trusted Tester | https://section508.gov/test/trusted-tester/ | ✘ HTML only |
 | Section 508 Coordinators | https://github.com/Section508Coordinators | ✘ HTML only |
+| axe-core rule descriptions | https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md | ✘ Markdown |
+| accessibility-skills catalogue | https://github.com/mgifford/accessibility-skills | ✔ `SKILL.md` + `SYNC.md` |
+| ACCESSIBILITY.md guidance | https://github.com/mgifford/ACCESSIBILITY.md | ✔ prose guides |
+| ACCESSIBILITY.md repair catalogue | https://github.com/mgifford/ACCESSIBILITY.md/tree/main/examples/repair-catalogue | ✔ `catalogue.json` + JSON Schema, schema `1.0` |
 
 ---
 
