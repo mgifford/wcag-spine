@@ -372,6 +372,7 @@ METHODS = {
     "spine-import": "Imported from the existing master_spine.json fields.",
     "derived": "Computed by a documented deterministic rule in this repository.",
     "source-snapshot": "Read from the committed last-known-good source snapshot.",
+    "source-validation": "Compared against a current upstream source; presence is checked, not semantic correctness.",
     "manual-curation": "Written by a maintainer from cited sources.",
     "ai-suggested": "Suggested by an AI system; requires human review.",
     "tested": "Established by executed verification evidence.",

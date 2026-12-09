@@ -30,6 +30,12 @@ jobs:
       - name: Run data sync script
         run: python scripts/sync_data.py
 
+      - name: Validate source mappings
+        run: python scripts/validate_sources.py
+        # Compares ARRM, Trusted Tester, skills and the repair catalogue with
+        # current upstream data. A network failure records the error and keeps
+        # the previous validation snapshot instead of failing the deploy.
+
       - name: Refresh relationship snapshots
         run: python scripts/sync_relationships.py --refresh-sources
         # A refresh failure keeps the previous snapshots and records the error;

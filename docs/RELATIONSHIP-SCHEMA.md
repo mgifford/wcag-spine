@@ -11,7 +11,7 @@ compatible. The relationship dataset is versioned independently.
 | `data/relationships.json` | Entities, relationships, and interned provenance records | Pretty JSON |
 | `data/relationship-index.json` | Reverse indexes by subject, object, predicate, type, and verification status | Compact JSON |
 | `data/manifest.json` | Schema version, counts, source revisions, predicates, entity types, validation status, limitations, sample queries | Pretty JSON |
-| `data/sources/*.json` | Last-known-good upstream snapshots and curated registries | Pretty JSON |
+| `data/sources/*.json` | Last-known-good upstream snapshots, curated registries, and `source-validation.json` | Pretty JSON |
 
 All three data files are generated. Do not hand-edit them. Change the source
 snapshots or the pipeline, then rebuild.
@@ -189,7 +189,7 @@ reverse edge is not stored separately. No predicate is transitive by default.
 ## Methods
 
 `source-import`, `spine-import`, `derived`, `source-snapshot`,
-`manual-curation`, `ai-suggested`, `tested`.
+`source-validation`, `manual-curation`, `ai-suggested`, `tested`.
 
 An `ai-suggested` relationship may never be `authoritative` or `tested`. A
 `derived` relationship must be `derived` or `unresolved` and must carry a
@@ -230,6 +230,8 @@ loading `relationships.json`.
 * `source_revisions`: default-branch commit for each configured repository
 * `source_snapshots`: retrieval dates actually used by the build
 * `upstream_refresh`: last refresh attempt and errors
+* `source_validation`: generated date, method, match counts and errors from the
+  ARRM/Trusted Tester/skill/repair comparison
 * `entity_types`, `predicates`, `provenance_statuses`
 * `limitations`: known gaps with an owner
 * `queries`: sample static-query patterns

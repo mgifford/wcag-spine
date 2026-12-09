@@ -134,6 +134,7 @@ wcag-spine/
 │   ├── sync_data.py                    # WCAG spine data orchestrator
 │   ├── sync_relationships.py           # Relationship graph build
 │   ├── validate_relationships.py       # Deterministic validation
+│   ├── validate_sources.py             # Compare graph with current upstream sources
 │   ├── build_relationship_index.py     # Index rebuild / --check
 │   └── relationship_schema.py          # Controlled vocabulary
 ├── docs/                               # Relationship schema, audit, and implementation report
@@ -199,6 +200,10 @@ python scripts/build_relationship_index.py --check
 
 # Validate schema, vocabulary, referential integrity, duplicates and provenance
 python scripts/validate_relationships.py
+
+# Compare source-backed edges with current ARRM, Trusted Tester, skills and
+# repair-catalogue data (network; writes data/sources/source-validation.json)
+python scripts/validate_sources.py
 
 # Optional: refresh upstream snapshots first, then build. A failed refresh
 # keeps the previous snapshots and records the error.
@@ -350,7 +355,7 @@ The following safeguards are in place for AI-generated code:
 | **Antigravity** (AI Coding Assistant) | Frontend · Data pipeline | Removal of MermaidJS dependency; Implementation of pure HTML/CSS Spine View and data flow visualisations; Implementation of live Trusted Tester v5 scraper and data provenance source badges; Implementation of theme-aware (Light/Dark) accessibility checks (Playwright + Axe-core; Lighthouse configuration, not a deployment gate); Remediation of WCAG 2.2 AA violations (contrast, nested interactive, target-size) |
 | **Claude Sonnet** (GitHub Copilot Task Agent / `claude-sonnet-4.5`) | Data pipeline | Fixed false-positive WCAG 3.0 Recommendation check in `scripts/check_updates.py` — added `fetch_content_snippet()` helper and updated `check_wcag30()` to verify "W3C Recommendation" in page content rather than relying solely on HTTP 200; updated unit tests accordingly |
 | **GitHub Copilot Task Agent** | Documentation · Build tooling · Governance | Authored `DEFINITION_OF_DONE.md`; updated README cross-references and AI disclosure; migrated Python project management to `uv` via `pyproject.toml`; and updated `AGENTS.md` security requirements plus authored `SBOM.md` for dependency/version/license inventory documentation |
-| **DeepSeek** (`deepseek-flash` via DeepSeek Harness) | Data pipeline · Frontend · Tests · Documentation | Audited the existing pipeline and upstream contracts; implemented the typed relationship schema including canonical repair-catalogue integration, build/validation/index scripts, committed source snapshots, lazy-loaded Explore view, criterion relationship disclosure, accessible table alternative, and deterministic Python/Playwright tests; corrected documentation inconsistencies |
+| **DeepSeek** (`deepseek-flash` via DeepSeek Harness) | Data pipeline · Frontend · Tests · Documentation | Audited the existing pipeline and upstream contracts; implemented the typed relationship schema including canonical repair-catalogue integration, current-source validation for ARRM/Trusted Tester/skills, build/validation/index scripts, committed source snapshots, lazy-loaded Explore view, criterion relationship disclosure, accessible table alternative, and deterministic Python/Playwright tests; corrected documentation inconsistencies |
 
 ### Runtime AI
 
@@ -371,6 +376,7 @@ load any AI SDK, call any inference endpoint, or delegate any logic to a browser
 | [`docs/RELATIONSHIP-AUDIT.md`](docs/RELATIONSHIP-AUDIT.md) | Pre-change audit, inspected revisions, compatibility constraints, and gaps |
 | [`docs/RELATIONSHIP-SCHEMA.md`](docs/RELATIONSHIP-SCHEMA.md) | Dataset schema, predicate vocabulary, provenance, and sample queries |
 | [`docs/RELATIONSHIP-IMPLEMENTATION-REPORT.md`](docs/RELATIONSHIP-IMPLEMENTATION-REPORT.md) | Implementation report, measurements, tests, and remaining work |
+| [`docs/RELATIONSHIP-LEARNINGS.md`](docs/RELATIONSHIP-LEARNINGS.md) | Reflective record of what worked, what failed, and what to do differently |
 | [`ACCESSIBILITY.md`](ACCESSIBILITY.md) | Project accessibility commitments |
 | [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md) | Definition of done checklist for report-quality documentation |
 | [`SBOM.md`](SBOM.md) | Software bill of materials for repository tooling, dependencies, and licenses |

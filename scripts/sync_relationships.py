@@ -839,6 +839,21 @@ def build_graph(spine: dict, snapshots: dict, build_date: str) -> GraphBuilder:
         )
     if act_commit:
         g.entities["source:w3c-act-mapping"]["source_revision"] = act_commit
+    source_validation = snapshots.get("source_validation", {}) or {}
+    validation_date = source_validation.get("generated")
+    arrm_validation = source_validation.get("arrm", {}) or {}
+    role_matches = set(arrm_validation.get("role_matches", []))
+    task_matches = set(arrm_validation.get("task_matches", []))
+    task_role_matches = set(arrm_validation.get("task_role_matches", []))
+    tt_matches = set(
+        (source_validation.get("trusted_tester", {}) or {}).get("matches", [])
+    )
+    skill_supported = set(
+        (source_validation.get("skills", {}) or {}).get(
+            "mapping_supported_by_skill_text", []
+        )
+    )
+
     repair_commit = (
         snapshots.get("repositories", {})
         .get("repositories", {})
@@ -1216,30 +1231,38 @@ def build_graph(spine: dict, snapshots: dict, build_date: str) -> GraphBuilder:
                 "has-upstream-source",
                 "source:w3c-arrm",
                 provenance(
-                    source="W3C ARRM (via master_spine.json)",
+                    source="W3C ARRM",
                     source_url=SOURCE_DEFS["source:w3c-arrm"]["url"],
-                    status="unreviewed",
+                    status="documented",
                     method="spine-import",
                     revision=spine_head,
-                    note=(
-                        "master_spine.json flags manual.roles as initially AI-assisted. "
-                        "Confirm against the ARRM CSV before relying on this ownership."
-                    ),
+                    note="The role entity is documented by the ARRM source; mapping validation is recorded on the related-to edge.",
                 ),
             )
+            role_key = f"{sc_num}:{rid}"
+            role_matched = role_key in role_matches
             g.relate(
                 rid,
                 "related-to",
                 sc,
                 provenance(
-                    source="W3C ARRM (via master_spine.json)",
-                    source_url=spine_url,
-                    status="unreviewed",
-                    method="spine-import",
+                    source="W3C ARRM (validated)" if role_matched else "W3C ARRM (via master_spine.json)",
+                    source_url=(
+                        (arrm_validation.get("sources") or {}).get("roles") or spine_url
+                        if role_matched
+                        else spine_url
+                    ),
+                    status="documented" if role_matched else "unreviewed",
+                    method="source-validation" if role_matched else "spine-import",
                     revision=spine_head,
+                    retrieved_at=validation_date if role_matched else None,
                     note=(
-                        "master_spine.json flags manual.roles as initially AI-assisted. "
-                        "Confirm against the ARRM CSV before relying on this ownership."
+                        "Role matched the current ARRM CSV role column for this criterion."
+                        if role_matched
+                        else (
+                            "master_spine.json flags manual.roles as initially AI-assisted. "
+                            "Confirm against the ARRM CSV before relying on this ownership."
+                        )
                     ),
                 ),
             )
@@ -1261,30 +1284,38 @@ def build_graph(spine: dict, snapshots: dict, build_date: str) -> GraphBuilder:
                 "has-upstream-source",
                 "source:w3c-arrm",
                 provenance(
-                    source="W3C ARRM tasks (via master_spine.json)",
+                    source="W3C ARRM tasks",
                     source_url=SOURCE_DEFS["source:w3c-arrm"]["url"],
-                    status="unreviewed",
+                    status="documented",
                     method="spine-import",
                     revision=spine_head,
-                    note=(
-                        "master_spine.json flags manual.arrm_tasks as initially AI-assisted. "
-                        "Confirm against the ARRM CSV."
-                    ),
+                    note="The task entity is documented by the ARRM source; mapping validation is recorded on the applies-to edge.",
                 ),
             )
+            task_key = f"{sc_num}:{task_id}"
+            task_matched = task_key in task_matches
             g.relate(
                 tid,
                 "applies-to",
                 sc,
                 provenance(
-                    source="W3C ARRM tasks (via master_spine.json)",
-                    source_url=spine_url,
-                    status="unreviewed",
-                    method="spine-import",
+                    source="W3C ARRM tasks (validated)" if task_matched else "W3C ARRM tasks (via master_spine.json)",
+                    source_url=(
+                        (arrm_validation.get("sources") or {}).get("tasks") or spine_url
+                        if task_matched
+                        else spine_url
+                    ),
+                    status="documented" if task_matched else "unreviewed",
+                    method="source-validation" if task_matched else "spine-import",
                     revision=spine_head,
+                    retrieved_at=validation_date if task_matched else None,
                     note=(
-                        "master_spine.json flags manual.arrm_tasks as initially AI-assisted. "
-                        "Confirm the task-to-criterion mapping against the ARRM CSV."
+                        "Task ID and criterion matched the current ARRM all-tasks CSV."
+                        if task_matched
+                        else (
+                            "master_spine.json flags manual.arrm_tasks as initially AI-assisted. "
+                            "Confirm the task-to-criterion mapping against the ARRM CSV."
+                        )
                     ),
                 ),
             )
@@ -1308,26 +1339,37 @@ def build_graph(spine: dict, snapshots: dict, build_date: str) -> GraphBuilder:
                         "has-upstream-source",
                         "source:w3c-arrm",
                         provenance(
-                            source="W3C ARRM tasks (via master_spine.json)",
+                            source="W3C ARRM tasks",
                             source_url=SOURCE_DEFS["source:w3c-arrm"]["url"],
-                            status="unreviewed",
+                            status="documented",
                             method="spine-import",
                             revision=spine_head,
-                            note="Role imported from the spine's ARRM ownership data.",
+                            note="The role entity is documented by the ARRM ownership data; mapping validation is recorded on the assigned-to edge.",
                         ),
                     )
                     suffix = f" (role {index} of {len(parts)})" if len(parts) > 1 else ""
+                    owner_key_id = f"{sc_num}:{task_id}:{rid}:{owner_key}"
+                    owner_matched = owner_key_id in task_role_matches
                     g.relate(
                         tid,
                         "assigned-to",
                         rid,
                         provenance(
-                            source="W3C ARRM tasks (via master_spine.json)",
-                            source_url=spine_url,
-                            status="unreviewed",
-                            method="spine-import",
+                            source="W3C ARRM tasks (validated)" if owner_matched else "W3C ARRM tasks (via master_spine.json)",
+                            source_url=(
+                                (arrm_validation.get("sources") or {}).get("tasks") or spine_url
+                                if owner_matched
+                                else spine_url
+                            ),
+                            status="documented" if owner_matched else "unreviewed",
+                            method="source-validation" if owner_matched else "spine-import",
                             revision=spine_head,
-                            note=f"ARRM {owner_key} ownership{suffix}.",
+                            retrieved_at=validation_date if owner_matched else None,
+                            note=(
+                                f"ARRM {owner_key} ownership matched the current ARRM task CSV."
+                                if owner_matched
+                                else f"ARRM {owner_key} ownership{suffix}."
+                            ),
                         ),
                     )
 
@@ -1356,20 +1398,26 @@ def build_graph(spine: dict, snapshots: dict, build_date: str) -> GraphBuilder:
                 label=step,
                 url=url,
             )
-            status = "documented" if source_label.startswith("DHS") else "unreviewed"
+            tt_key = f"{sc_num}:{step_id}"
+            tt_matched = tt_key in tt_matches
             g.relate(
                 tid,
                 "applies-to",
                 rs.sc_id(sc_num),
                 provenance(
-                    source="DHS Trusted Tester v5",
+                    source="DHS Trusted Tester v5 (validated)" if tt_matched else "DHS Trusted Tester v5",
                     source_url=url,
-                    status=status,
-                    method="spine-import",
+                    status="documented" if tt_matched else "unreviewed",
+                    method="source-validation" if tt_matched else "spine-import",
                     revision=spine_head,
+                    retrieved_at=validation_date if tt_matched else None,
                     note=(
-                        "Procedure text imported from master_spine.json. "
-                        f"Recorded source: {source_label or 'not stated'}."
+                        "Step ID matched the current Trusted Tester page."
+                        if tt_matched
+                        else (
+                            "Not found in the current Trusted Tester scrape. "
+                            f"Recorded source: {source_label or 'not stated'}."
+                        )
                     ),
                 ),
             )
@@ -1473,21 +1521,38 @@ def build_graph(spine: dict, snapshots: dict, build_date: str) -> GraphBuilder:
         for sc_num in mapping.get("criteria", []):
             if rs.sc_id(sc_num) not in g.entities:
                 continue
+            skill_key = f"{skill_id}:{sc_num}"
+            skill_text_supports = skill_key in skill_supported
             g.relate(
                 skill_id,
                 "applies-to",
                 rs.sc_id(sc_num),
                 provenance(
-                    source="ACCESSIBILITY.md Beyond AA inventory",
-                    source_url=skill_mappings.get("source", {}).get("url"),
-                    status="candidate",
-                    method="source-import",
+                    source=(
+                        "accessibility-skills SKILL.md (validated)"
+                        if skill_text_supports
+                        else "ACCESSIBILITY.md Beyond AA inventory"
+                    ),
+                    source_url=(
+                        g.entities.get(skill_id, {}).get("url")
+                        if skill_text_supports
+                        else skill_mappings.get("source", {}).get("url")
+                    ),
+                    status="documented" if skill_text_supports else "candidate",
+                    method="source-validation" if skill_text_supports else "source-import",
                     revision=mapping_revision,
+                    retrieved_at=validation_date if skill_text_supports else None,
                     note=(
-                        f"Explicit mapping in section {mapping.get('section')} of the "
-                        "canonical Beyond AA cross-repository change inventory. That "
-                        "document is a planning record; review before treating the "
-                        "skill as implementing the criterion."
+                        "Criterion number appears explicitly in the skill's SKILL.md. "
+                        "This is textual support for the planning-record mapping, not "
+                        "proof that the skill implements the criterion."
+                        if skill_text_supports
+                        else (
+                            f"Explicit mapping in section {mapping.get('section')} of the "
+                            "canonical Beyond AA cross-repository change inventory. That "
+                            "document is a planning record; review before treating the "
+                            "skill as implementing the criterion."
+                        )
                     ),
                 ),
             )
@@ -2235,6 +2300,7 @@ def build_manifest(dataset: dict, snapshots: dict, build_date: str, duplicate_co
     repositories = snapshots.get("repositories", {}).get("repositories", {})
     refresh_status = snapshots.get("refresh_status", {})
 
+    source_validation = snapshots.get("source_validation", {}) or {}
     limitations = [
         {
             "code": "repair-catalogue-not-retested",
@@ -2295,6 +2361,15 @@ def build_manifest(dataset: dict, snapshots: dict, build_date: str, duplicate_co
             "owner": "Open Scans",
         },
         {
+            "code": "source-validation-is-textual",
+            "description": (
+                "Source validation compares identifiers and textual mentions. It does "
+                "not prove that a role, task, step, or skill-to-criterion mapping is "
+                "semantically correct or current for every context."
+            ),
+            "owner": "WCAG Spine",
+        },
+        {
             "code": "curated-verification-registry",
             "description": (
                 "Verification-method and tool-capability associations are project-curated "
@@ -2303,6 +2378,47 @@ def build_manifest(dataset: dict, snapshots: dict, build_date: str, duplicate_co
             "owner": "WCAG Spine",
         },
     ]
+
+    if source_validation:
+        arrm = source_validation.get("arrm", {}) or {}
+        tt = source_validation.get("trusted_tester", {}) or {}
+        sk = source_validation.get("skills", {}) or {}
+        limitations.append(
+            {
+                "code": "arrm-coverage-gaps",
+                "description": (
+                    f"{len((arrm.get('missing_from_graph') or {}).get('roles', []))} upstream "
+                    "role pairs and "
+                    f"{len((arrm.get('unmatched_graph_edges') or {}).get('roles', []))} graph "
+                    "role pairs do not match the current ARRM CSV; "
+                    f"{len((arrm.get('unmatched_graph_edges') or {}).get('tasks', []))} graph "
+                    "task pairs do not match. They remain unreviewed or absent."
+                ),
+                "owner": "W3C ARRM",
+            }
+        )
+        limitations.append(
+            {
+                "code": "trusted-tester-coverage-gaps",
+                "description": (
+                    f"{len(tt.get('unmatched_steps', []))} Trusted Tester step edges were "
+                    "not found in the current published pages and remain unreviewed."
+                ),
+                "owner": "DHS Trusted Tester",
+            }
+        )
+        limitations.append(
+            {
+                "code": "skill-text-support-is-not-implementation",
+                "description": (
+                    f"{len(sk.get('mapping_supported_by_skill_text', []))} skill mappings "
+                    "are supported by a criterion number appearing in SKILL.md; "
+                    f"{len(sk.get('mapping_not_explicit_in_skill_text', []))} remains a "
+                    "candidate. Textual support is not proof of implementation."
+                ),
+                "owner": "accessibility-skills",
+            }
+        )
 
     return {
         "schema_version": rs.SCHEMA_VERSION,
@@ -2333,6 +2449,35 @@ def build_manifest(dataset: dict, snapshots: dict, build_date: str, duplicate_co
             "last_attempt": refresh_status.get("last_attempt"),
             "ok": refresh_status.get("ok"),
             "errors": refresh_status.get("errors", []),
+        },
+        "source_validation": {
+            "generated": source_validation.get("generated"),
+            "method": source_validation.get("method"),
+            "counts": {
+                "arrm_role_matches": len(
+                    (source_validation.get("arrm", {}) or {}).get("role_matches", [])
+                ),
+                "arrm_task_matches": len(
+                    (source_validation.get("arrm", {}) or {}).get("task_matches", [])
+                ),
+                "trusted_tester_matches": len(
+                    (source_validation.get("trusted_tester", {}) or {}).get("matches", [])
+                ),
+                "skill_mappings_supported": len(
+                    (source_validation.get("skills", {}) or {}).get(
+                        "mapping_supported_by_skill_text", []
+                    )
+                ),
+                "skill_mappings_candidate": len(
+                    (source_validation.get("skills", {}) or {}).get(
+                        "mapping_not_explicit_in_skill_text", []
+                    )
+                ),
+                "repair_all_present": (
+                    source_validation.get("repair_catalogue", {}) or {}
+                ).get("all_present"),
+            },
+            "errors": source_validation.get("errors", []),
         },
         "entity_types": [
             {
@@ -2380,6 +2525,7 @@ def load_snapshots() -> dict:
         "act": read_json(SOURCES_DIR / "act-rules.json", {}) or {},
         "axe": read_json(SOURCES_DIR / "axe-rules.json", {}) or {},
         "repairs": read_json(SOURCES_DIR / "repair-catalogue.json", {}) or {},
+        "source_validation": read_json(SOURCES_DIR / "source-validation.json", {}) or {},
         "aaa": read_json(SOURCES_DIR / "aaa-opportunities.json", {}) or {},
         "verification": read_json(SOURCES_DIR / "verification-methods.json", {}) or {},
         "skill_mappings": read_json(SOURCES_DIR / "skill-wcag-mappings.json", {}) or {},

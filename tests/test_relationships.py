@@ -219,11 +219,13 @@ class TestGeneratedDataset(unittest.TestCase):
             and rel["predicate"] == "applies-to"
         ]
         self.assertTrue(skill_edges)
-        for rel in skill_edges:
-            self.assertEqual(
-                rs.resolve_provenance(self.dataset, rel)["verification_status"],
-                "candidate",
-            )
+        statuses = {
+            rs.resolve_provenance(self.dataset, rel)["verification_status"]
+            for rel in skill_edges
+        }
+        self.assertTrue(statuses <= {"candidate", "documented"})
+        self.assertIn("documented", statuses)
+        self.assertIn("candidate", statuses)
 
     def test_repair_catalogue_is_integrated(self):
         repairs = {
@@ -266,6 +268,29 @@ class TestGeneratedDataset(unittest.TestCase):
         self.assertEqual(prov["reviewed_at"], "2026-12-08")
         self.assertEqual(prov["reviewer"], "ACCESSIBILITY.md repair catalogue")
 
+    def test_source_validation_snapshot_is_used(self):
+        validation = load_json("sources/source-validation.json")
+        self.assertEqual(validation["method"], "automated-source-comparison")
+        self.assertGreater(len(validation["arrm"]["role_matches"]), 0)
+        self.assertGreater(len(validation["arrm"]["task_matches"]), 0)
+        self.assertGreater(len(validation["trusted_tester"]["matches"]), 0)
+        self.assertTrue(validation["repair_catalogue"]["all_present"])
+
+        provenances = [
+            rs.resolve_provenance(self.dataset, rel)
+            for rel in self.dataset["relationships"]
+        ]
+        self.assertTrue(
+            any(prov["method"] == "source-validation" for prov in provenances)
+        )
+        self.assertTrue(
+            any(
+                prov["method"] == "source-validation"
+                and prov["verification_status"] == "documented"
+                for prov in provenances
+            )
+        )
+
     def test_lookup_by_criterion_and_rule(self):
         sc_edges = self.index["by_object"].get("wcag:4.1.2", [])
         self.assertTrue(sc_edges)
@@ -278,6 +303,16 @@ class TestGeneratedDataset(unittest.TestCase):
         self.assertIn("repair-verification-not-executed", codes)
         self.assertIn("automation-is-not-conformance", codes)
         self.assertIn("no-execution-evidence", codes)
+        self.assertIn("arrm-coverage-gaps", codes)
+        self.assertIn("trusted-tester-coverage-gaps", codes)
+        self.assertIn("source-validation-is-textual", codes)
+
+    def test_manifest_records_source_validation(self):
+        validation = self.manifest["source_validation"]
+        self.assertEqual(validation["method"], "automated-source-comparison")
+        self.assertGreater(validation["counts"]["arrm_role_matches"], 0)
+        self.assertGreater(validation["counts"]["trusted_tester_matches"], 0)
+        self.assertEqual(validation["counts"]["skill_mappings_candidate"], 1)
 
     def test_manifest_records_snapshot_dates(self):
         snapshots = self.manifest["source_snapshots"]

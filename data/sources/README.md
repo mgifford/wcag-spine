@@ -17,6 +17,7 @@ not depend on GitHub or W3C being reachable at build time.
 | `verification-methods.json` | WCAG Spine (curated) | Verification methods and tool capabilities, with their limits. |
 | `skill-wcag-mappings.json` | `mgifford/ACCESSIBILITY.md` | Explicit mappings copied from the Beyond AA inventory. Imported as candidates. |
 | `refresh-status.json` | WCAG Spine | Last refresh attempt: successes, failures, and the snapshot date actually used. |
+| `source-validation.json` | WCAG Spine | Current-source comparison for ARRM roles/tasks, Trusted Tester steps, skill text and repair-record presence. Records matches, gaps, and limitations. |
 
 ## Rules for maintainers
 

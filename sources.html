@@ -305,7 +305,10 @@
           (schema <code>1.0</code>). WCAG Spine imports stable pattern, barrier,
           technique, component, verification and upstream identifiers and links back
           to each canonical record. It does not copy repair guidance or re-execute the
-          catalogue's verification evidence. Known gaps are listed in
+          catalogue's verification evidence. A separate source-validation pass compares
+          ARRM, Trusted Tester, skill and repair records with current upstream data;
+          matches and gaps are published in
+          <code>data/sources/source-validation.json</code>. Known gaps are listed in
           <code>data/manifest.json</code>.
         </p>
         <p>
