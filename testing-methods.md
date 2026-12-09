@@ -12,13 +12,14 @@
 2. [Automated Testing](#automated-testing)
    - [What automation can detect](#what-automation-can-detect)
    - [What automation cannot detect](#what-automation-cannot-detect)
+   - [The automation gap](#the-automation-gap)
    - [Rule engines tracked in this project](#rule-engines-tracked-in-this-project)
 3. [Manual Testing](#manual-testing)
    - [ARRM — roles and responsibilities](#arrm--roles-and-responsibilities)
    - [DHS Trusted Tester v5](#dhs-trusted-tester-v5)
 4. [Coverage Landscape](#coverage-landscape)
    - [Overall statistics](#overall-statistics)
-   - [Partially-covered Success Criteria](#partially-covered-success-criteria)
+   - [Examples of partially-covered Success Criteria](#examples-of-partially-covered-success-criteria)
    - [Success Criteria with no automated rules](#success-criteria-with-no-automated-rules)
 5. [Reading the Dashboard](#reading-the-dashboard)
 6. [All Resources](#all-resources)
@@ -77,6 +78,61 @@ Automation **cannot** reliably determine whether:
 
 These are the gaps that manual testing must fill.
 
+### The automation gap <a href="#the-automation-gap" aria-label="Link to The automation gap section">#</a>
+
+Steve Faulkner's [mind the WCAG automation gap](https://html5accessibility.com/stuff/2025/03/27/mind-the-wcag-automation-gap/)
+(HTML Accessibility, 27 March 2025) sorts WCAG 2.2 criteria by what automation can
+actually decide. His distinction is useful to keep in view:
+
+> Tools **detect, calculate, identify, simulate, and analyse**. People **confirm,
+> determine, evaluate, judge, understand, and verify**.
+
+Faulkner marks only six WCAG 2.2 criteria as fully automatable:
+
+- 1.4.3 Contrast (Minimum)
+- 2.3.1 Three Flashes or Below Threshold
+- 2.5.1 Pointer Gestures
+- 2.5.2 Pointer Cancellation
+- 2.5.4 Motion Actuation
+- 3.2.3 Consistent Navigation
+
+These are testability judgements, not coverage claims. In the current dataset, 2.3.1,
+2.5.1, 2.5.2 and 3.2.3 still have **0/3** mapped engine rules, and 2.5.4 has **1/3**.
+A criterion can be automatable in principle while no tracked engine rule exists yet.
+
+Even those are not unconditional: a contrast checker cannot evaluate text over a
+gradient, image, or user-adjusted style, and a tool cannot decide whether a consistent
+navigation pattern is actually usable. Everything else is **partial** or **manual**.
+
+Representative limits for criteria this dashboard tracks:
+
+| Success Criterion | Automation can | Automation cannot |
+| :--- | :--- | :--- |
+| 1.1.1 Non-text Content | Find missing or empty `alt`, presentational roles, and `aria-hidden` | Judge whether the alternative conveys the image's purpose |
+| 1.4.3 Contrast (Minimum) | Calculate foreground/background ratios | Handle complex backgrounds, gradients, images, or user styles |
+| 1.4.4 Resize Text | Simulate zoom and detect clipping or overlap | Decide whether the layout and task remain usable at 200% |
+| 1.4.10 Reflow | Resize to 320 CSS pixels and detect overflow | Confirm that all content remains usable |
+| 1.4.11 Non-text Contrast | Calculate component and focus-indicator ratios | Know which visual indicator carries meaning |
+| 1.4.12 Text Spacing | Apply spacing overrides and detect overflow | Judge readability and interaction after the change |
+| 2.4.1 Bypass Blocks | Find skip links and landmarks | Confirm that the bypass actually works |
+| 2.4.7 Focus Visible | Detect CSS focus rules and `outline: none` | Judge whether focus is visible enough in practice |
+| 4.1.2 Name, Role, Value | Read names, roles, and values from the accessibility API | Judge whether the role and name are correct |
+| 4.1.3 Status Messages | Detect status roles and live regions | Judge whether the message is clear and perceived |
+
+**How this project uses the distinction**
+
+- The Coverage view's **All 3 engines mapped / Some engines mapped / No engine rules mapped** tiers count **rule-engine mappings**,
+  not WCAG conformance. A `3/3` SC has at least one rule in each tracked engine; it
+  does not mean the SC is fully tested.
+- A clean axe-core run is a **floor**, not a pass. It says the rules that ran found no
+  violations in the content the tool could evaluate.
+- Automated results belong beside the ARRM role tasks and Trusted Tester steps on each
+  card. Record what was tested, by whom, and with which assistive technology.
+- This is why the project's own regression suite includes computed contrast checks,
+  text-spacing and resize checks, forced-colors state checks, and storage-failure
+  tests. Those are regression checks for known failure modes, not a claim that
+  automation covers the criterion.
+
 ### Rule engines tracked in this project <a href="#rule-engines-tracked-in-this-project" aria-label="Link to Rule engines tracked in this project section">#</a>
 
 | Engine | Maintained by | Open source | ACT-aligned |
@@ -134,29 +190,32 @@ Based on the current `master_spine.json` data (86 WCAG 2.2 SCs):
 
 | Coverage tier | Count | % of SCs | Description |
 |--------------|-------|----------|-------------|
-| **Full** | 17 | ~20% | ACT Rules, axe-core, and Alfa all have ≥1 rule mapped |
-| **Partial** | 7 | ~8% | At least one engine has rules, but not all three |
-| **None** | 62 | ~72% | No automated rules mapped — entirely manual |
+| **All 3 engines mapped** | 19 | ~22% | ACT Rules, axe-core, and Alfa all have ≥1 rule mapped |
+| **Some engines mapped** | 29 | ~34% | At least one engine has rules, but not all three |
+| **No engine rules mapped** | 38 | ~44% | No automated rules mapped — entirely manual |
 
-> **Important:** "Full coverage" does not mean 100% of the SC is automatically testable.
+Counts are a snapshot of the current dataset; the Coverage view is authoritative after each daily sync.
+
+> **Important:** "All 3 engines mapped" does not mean 100% of the SC is automatically testable.
 > It means all three tracked engines have *some* coverage. A SC like 1.1.1 (Non-text Content)
-> has 7 ACT rules, 7 axe-core rules, and 5 Alfa rules — yet those rules only cover specific
+> has 13 ACT rules, 9 axe-core rules, and 5 Alfa rules — yet those rules only cover specific
 > *types* of non-text content. Human judgement is still needed to evaluate whether alternative
 > text is *meaningful*.
 
-### Partially-covered Success Criteria <a href="#partially-covered-success-criteria" aria-label="Link to Partially-covered Success Criteria section">#</a>
+### Examples of partially-covered Success Criteria <a href="#examples-of-partially-covered-success-criteria" aria-label="Link to Examples of partially-covered Success Criteria section">#</a>
 
-These SCs have rules in at least one engine but gaps in others:
+The dashboard lists all 29. These examples show the shape of the gaps:
 
 | SC | Title | Level | Gap |
 |----|-------|-------|-----|
 | 1.2.2 | Captions (Prerecorded) | A | Alfa has no rule |
-| 1.4.4 | Resize Text | AA | ACT and Alfa have no rules |
-| 1.4.6 | Contrast (Enhanced) | AAA | ACT and Alfa have no rules |
-| 1.4.12 | Text Spacing | AA | axe-core has no rule |
-| 2.5.7 | Dragging Movements | AA | ACT and Alfa have no rules |
-| 3.2.6 | Consistent Help | A | axe-core and Alfa have no rules |
-| 3.3.7 | Redundant Entry | A | ACT and Alfa have no rules |
+| 1.2.3 | Audio Description or Media Alternative (Prerecorded) | A | axe-core and Alfa have no rules |
+| 1.3.3 | Sensory Characteristics | A | axe-core and Alfa have no rules |
+| 1.4.1 | Use of Color | A | ACT and Alfa have no rules |
+| 1.4.4 | Resize Text | AA | Alfa has no rule |
+| 1.4.10 | Reflow | AA | axe-core and Alfa have no rules |
+| 2.1.1 | Keyboard | A | Alfa has no rule |
+| 2.4.7 | Focus Visible | AA | axe-core has no rule |
 
 These gaps often reflect:
 - The SC requiring contextual human judgement that rules can't encode
@@ -165,11 +224,11 @@ These gaps often reflect:
 
 ### Success Criteria with no automated rules <a href="#success-criteria-with-no-automated-rules" aria-label="Link to Success Criteria with no automated rules section">#</a>
 
-The majority of WCAG 2.2 SCs (62 of 86, ~72%) have zero automated rules across all three
+A substantial minority of WCAG 2.2 SCs (38 of 86, ~44%) have zero automated rules across all three
 engines. This is especially common for:
 
-- **AAA-level SCs** — stricter, more subjective requirements (e.g. 1.4.6 Contrast Enhanced,
-  2.2.3 No Timing, 2.4.9 Link Purpose — Link Only)
+- **AAA-level SCs** — stricter, more subjective requirements (e.g. 1.4.8 Visual Presentation,
+  2.2.3 No Timing, 3.1.5 Reading Level)
 - **Media SCs** — audio description, captions for live content, sign language (1.2.x series)
 - **Cognitive and comprehension SCs** — reading level, pronunciation, unusual words (3.1.x)
 - **New WCAG 2.2 SCs** — some newer criteria lack mature rule implementations
@@ -207,7 +266,7 @@ claim. The schema and sample queries are documented in
 Each SC card shows a coverage bar labelled `N/3`. This counts how many of the three
 tracked engines (ACT Rules, axe-core, Alfa) have at least one rule for that SC:
 
-- `3/3` — All three engines covered (still requires manual testing)
+- `3/3` — All three engines have at least one rule mapped (still requires manual testing)
 - `1/3` or `2/3` — Partial automation; targeted manual review recommended
 - `0/3` — No automation; entirely manual
 
@@ -216,9 +275,9 @@ tracked engines (ACT Rules, axe-core, Alfa) have at least one rule for that SC:
 Use the **Automation** filter to focus on a specific tier:
 
 - **Any Coverage** — Show all SCs (default)
-- **0% — No automated rules** — Highlight SCs requiring manual testing
-- **Partial — Some automated rules** — Find SCs where tools partially help
-- **Full — All 3 engines covered** — Show best-automated SCs
+- **0% — No engine rules** — Highlight SCs requiring manual testing
+- **Partial — Some engines mapped** — Find SCs where tools partially help
+- **All 3 engines mapped** — Show SCs with at least one rule in every tracked engine
 
 ---
 
@@ -231,6 +290,10 @@ Use the **Automation** filter to focus on a specific tier:
 - [WCAG 2.2 Techniques](https://www.w3.org/WAI/WCAG22/Techniques/) — sufficient and advisory techniques
 - [ACT Rules Framework](https://www.w3.org/WAI/standards-guidelines/act/) — how to write interoperable test rules
 - [ACT Rules Registry](https://www.w3.org/WAI/standards-guidelines/act/rules/) — all published ACT rules
+
+### Testing methodology and commentary <a href="#testing-methodology-and-commentary" aria-label="Link to Testing methodology and commentary section">#</a>
+
+- [mind the WCAG automation gap](https://html5accessibility.com/stuff/2025/03/27/mind-the-wcag-automation-gap/) — Steve Faulkner, HTML Accessibility (27 March 2025); criterion-by-criterion review of what tools can and cannot decide
 
 ### Automated testing tools <a href="#automated-testing-tools" aria-label="Link to Automated testing tools section">#</a>
 

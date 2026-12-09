@@ -163,10 +163,10 @@ const VIEW_DESCRIPTIONS = {
            "(axe-core, Alfa, Equal Access, QualWeb) implement it. " +
            "A second section lists engine-specific rules not yet mapped to a W3C ACT rule. " +
            "Use this view to evaluate automated testing tool coverage or compare engine implementations.",
-  coverage: "Understand the automation coverage landscape for WCAG 2.2 Success Criteria. " +
-            "See which SCs are fully covered by automated rules, which are only partially covered, " +
-            "and which require entirely manual testing. Automated tools can only test a portion of each SC — " +
-            "this view highlights the gaps and helps you plan a complete testing strategy.",
+  coverage: "Understand rule-engine coverage for WCAG 2.2 Success Criteria. " +
+            "See which SCs have at least one rule in all three tracked engines, which have partial rule coverage, " +
+            "and which have none. Coverage counts rule mappings, not WCAG conformance. " +
+            "Use this view to identify where automation can help and where manual testing is still required.",
   explore: "Start from a testing rule, skill, role, task, verification method or success criterion. " +
            "Each entity shows its direct relationships, their provenance and whether a mapping is " +
            "published, derived or still a candidate for review. The structured lists and the table " +
@@ -1089,27 +1089,28 @@ function renderCoverage() {
     <h2 id="cov-summary-heading" class="cov-heading">Automation Coverage Summary</h2>
     <p class="cov-intro-text">
       Of the ${total} WCAG 2.2 Success Criteria, only a fraction can be tested automatically.
-      "Full coverage" means all three major rule engines (ACT&nbsp;Rules, axe-core, and Alfa) have
-      at least one rule mapped to the SC. Even fully-covered SCs are only partially verifiable
-      by automation — automated tools find concrete technical violations but cannot assess
-      context, intent, or subjective quality.
+      "All 3 engines mapped" means all three major rule engines (ACT&nbsp;Rules, axe-core, and Alfa) have
+      at least one rule mapped to the SC. These tiers describe rule-engine coverage, not WCAG
+      conformance. Even SCs with all three engines mapped are only partially verifiable by automation — automated
+      tools find concrete technical violations but cannot assess context, intent, or subjective
+      quality. <a href="testing-methods.md#the-automation-gap">Read what automation can and cannot decide</a>.
     </p>
     <div class="cov-stat-grid" role="list" aria-label="Automation coverage statistics">
       <div class="cov-stat cov-stat-full" role="listitem">
         <span class="cov-stat-value">${stats.full.length}</span>
-        <span class="cov-stat-label">Fully covered</span>
+        <span class="cov-stat-label">All 3 engines mapped</span>
         <span class="cov-stat-pct">${pct(stats.full.length)}% of SCs</span>
         <p class="cov-stat-desc">ACT Rules, axe-core, and Alfa all have at least one rule mapped.</p>
       </div>
       <div class="cov-stat cov-stat-partial" role="listitem">
         <span class="cov-stat-value">${stats.partial.length}</span>
-        <span class="cov-stat-label">Partially covered</span>
+        <span class="cov-stat-label">Some engines mapped</span>
         <span class="cov-stat-pct">${pct(stats.partial.length)}% of SCs</span>
         <p class="cov-stat-desc">At least one engine has rules, but not all three engines are represented.</p>
       </div>
       <div class="cov-stat cov-stat-none" role="listitem">
         <span class="cov-stat-value">${stats.none.length}</span>
-        <span class="cov-stat-label">No automation</span>
+        <span class="cov-stat-label">No engine rules mapped</span>
         <span class="cov-stat-pct">${pct(stats.none.length)}% of SCs</span>
         <p class="cov-stat-desc">No automated rules are mapped. These SCs require entirely manual testing.</p>
       </div>
