@@ -25,105 +25,7 @@ const STORAGE_PREFIX = "wcag-qa-v1-";
 /** Maximum number of ARRM task items to include in the checklist per SC */
 const MAX_ARRM_ITEMS = 7;
 
-/** Base URL for the Section 508 Trusted Tester v5 reference site */
-const TT_BASE_URL = "https://section508coordinators.github.io/TrustedTester/";
-
-/** Maps WCAG SC numbers to the most relevant TrustedTester section page */
-const TT_SC_PAGE = {
-  "1.1.1": "images.html",
-  "1.2.1": "audiovideo.html",
-  "1.2.2": "media.html",
-  "1.2.3": "media.html",
-  "1.2.4": "media.html",
-  "1.2.5": "media.html",
-  "1.2.6": "media.html",
-  "1.2.7": "media.html",
-  "1.2.8": "media.html",
-  "1.2.9": "audiovideo.html",
-  "1.3.1": "structure.html",
-  "1.3.2": "css-content-position.html",
-  "1.3.3": "sensory.html",
-  "1.3.4": "keyboard.html",
-  "1.3.5": "forms.html",
-  "1.3.6": "structure.html",
-  "1.4.1": "sensory.html",
-  "1.4.2": "auto.html",
-  "1.4.3": "sensory.html",
-  "1.4.4": "resize.html",
-  "1.4.5": "images.html",
-  "1.4.6": "sensory.html",
-  "1.4.7": "sensory.html",
-  "1.4.8": "sensory.html",
-  "1.4.9": "images.html",
-  "1.4.10": "resize.html",
-  "1.4.11": "sensory.html",
-  "1.4.12": "resize.html",
-  "1.4.13": "keyboard.html",
-  "2.1.1": "keyboard.html",
-  "2.1.2": "keyboard.html",
-  "2.1.3": "keyboard.html",
-  "2.1.4": "keyboard.html",
-  "2.2.1": "timelimits.html",
-  "2.2.2": "auto.html",
-  "2.2.3": "timelimits.html",
-  "2.2.4": "timelimits.html",
-  "2.2.5": "timelimits.html",
-  "2.2.6": "timelimits.html",
-  "2.3.1": "flashing.html",
-  "2.3.2": "flashing.html",
-  "2.3.3": "flashing.html",
-  "2.4.1": "repetitive.html",
-  "2.4.2": "titles.html",
-  "2.4.3": "keyboard.html",
-  "2.4.4": "links.html",
-  "2.4.5": "multiple.html",
-  "2.4.6": "structure.html",
-  "2.4.7": "keyboard.html",
-  "2.4.8": "repetitive.html",
-  "2.4.9": "links.html",
-  "2.4.10": "structure.html",
-  "2.4.11": "keyboard.html",
-  "2.4.12": "keyboard.html",
-  "2.4.13": "keyboard.html",
-  "2.5.1": "keyboard.html",
-  "2.5.2": "keyboard.html",
-  "2.5.3": "forms.html",
-  "2.5.4": "keyboard.html",
-  "2.5.5": "keyboard.html",
-  "2.5.6": "keyboard.html",
-  "2.5.7": "keyboard.html",
-  "2.5.8": "keyboard.html",
-  "3.1.1": "language.html",
-  "3.1.2": "language.html",
-  "3.1.3": "language.html",
-  "3.1.4": "language.html",
-  "3.1.5": "language.html",
-  "3.1.6": "language.html",
-  "3.2.1": "keyboard.html",
-  "3.2.2": "forms.html",
-  "3.2.3": "repetitive.html",
-  "3.2.4": "repetitive.html",
-  "3.2.5": "repetitive.html",
-  "3.2.6": "repetitive.html",
-  "3.3.1": "forms.html",
-  "3.3.2": "forms.html",
-  "3.3.3": "forms.html",
-  "3.3.4": "forms.html",
-  "3.3.5": "forms.html",
-  "3.3.6": "forms.html",
-  "3.3.7": "forms.html",
-  "3.3.8": "forms.html",
-  "3.3.9": "forms.html",
-  "4.1.1": "parsing.html",
-  "4.1.2": "forms.html",
-  "4.1.3": "forms.html",
-};
-
-/** Step-level URL overrides for more precise TT links */
-const TT_STEP_PAGE_OVERRIDE = {
-  "1.3.1.B": "tables.html",
-  "2.4.6.B": "forms.html",
-};
+/** Trusted Tester URLs come from assets/js/tt-map.js, shared with index.html. */
 
 /** Maps ARRM role names to W3C WAI role pages */
 const ARRM_ROLE_URLS = {
@@ -450,6 +352,9 @@ function buildSCHeader(scNum, entry) {
       ${escapeHTML(entry.principle ?? "")} —
       <a href="${escapeAttr(entry.url ?? "#")}" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,.85)">
         WCAG Understanding document
+      </a>
+      · <a href="index.html#explore/${encodeURIComponent(`wcag:${scNum}`)}" style="color:rgba(255,255,255,.85)">
+        Explore relationships for this criterion
       </a>
     </p>`;
   return div;
@@ -795,6 +700,10 @@ function exportJSON(scNum) {
   const items   = generateChecklistItems(scNum, entry);
 
   const data = {
+    record_type: "checklist-result",
+    conformance_conclusion: null,
+    storage: "browser localStorage (not uploaded)",
+    disclaimer: "A checklist status records what a person marked. It is not a test execution log, an observed result, or a WCAG conformance conclusion. Keep evidence separately.",
     exported:  new Date().toISOString(),
     tool:      "WCAG Spine QA Checklist",
     sc:        scNum,
@@ -867,6 +776,10 @@ function exportCSV(scNum) {
  */
 function exportAllJSON() {
   const exportData = {
+    record_type: "checklist-result-set",
+    conformance_conclusion: null,
+    storage: "browser localStorage (not uploaded)",
+    disclaimer: "A checklist status records what a person marked. It is not a test execution log, an observed result, or a WCAG conformance conclusion. Keep evidence separately.",
     exported: new Date().toISOString(),
     tool:     "WCAG Spine QA Checklist",
     results:  [],
@@ -1089,11 +1002,10 @@ function alfaRuleUrl(ruleId) {
 }
 
 function ttStepUrl(stepId) {
-  if (TT_STEP_PAGE_OVERRIDE[stepId]) {
-    return TT_BASE_URL + TT_STEP_PAGE_OVERRIDE[stepId];
+  if (!window.WCAG_TT) {
+    return "https://section508coordinators.github.io/TrustedTester/appendixa.html";
   }
-  const sc = stepId.split(".").slice(0, 3).join(".");
-  return TT_BASE_URL + (TT_SC_PAGE[sc] ?? "appendixa.html");
+  return window.WCAG_TT.stepUrl(stepId);
 }
 
 function escapeHTML(str) {

@@ -12,7 +12,7 @@ Checks performed
 ----------------
 1. axe-core latest version      (npm dist-tags)
 2. Alfa latest version           (npm dist-tags for @siteimprove/alfa-rules)
-3. ACT rules total count         (W3C rules.json)
+3. ACT rules total count         (W3C wcag-mapping.json)
 4. New ACT rule IDs not yet in   the local spine (signals newly published rules)
 5. WCAG document Last-Modified   header (signals any W3C WCAG 2.2 update)
 """
@@ -40,8 +40,10 @@ ALFA_DIST_TAGS_URL = (
 )
 
 # W3C ACT rules JSON
+# The former rules.json endpoint is gone.  wcag-mapping.json is the current
+# machine-readable ACT rule catalogue published by the wcag-act-rules repo.
 ACT_RULES_URL = (
-    "https://www.w3.org/WAI/standards-guidelines/act/rules/data/rules.json"
+    "https://raw.githubusercontent.com/w3c/wcag-act-rules/main/wcag-mapping.json"
 )
 
 # W3C WCAG 2.2 document (HEAD request for Last-Modified)
@@ -207,10 +209,22 @@ def check_act_rules(spine: dict) -> dict:
             "detail": "Could not reach W3C ACT rules endpoint.",
         }
 
-    rule_list = data if isinstance(data, list) else data.get("rules", [])
-    upstream_ids: set[str] = {
-        r.get("id", "") for r in rule_list if isinstance(r, dict) and r.get("id")
-    }
+    if isinstance(data, list):
+        rule_list = data
+    elif isinstance(data, dict) and isinstance(data.get("act-rules"), list):
+        rule_list = data["act-rules"]
+    else:
+        rule_list = data.get("rules", []) if isinstance(data, dict) else []
+
+    upstream_ids: set[str] = set()
+    for rule in rule_list:
+        if not isinstance(rule, dict):
+            continue
+        rule_id = rule.get("id")
+        if not rule_id:
+            rule_id = (rule.get("frontmatter") or {}).get("id")
+        if rule_id and not rule.get("deprecated"):
+            upstream_ids.add(rule_id)
     upstream_count = len(upstream_ids)
 
     # Collect all ACT rule IDs currently referenced in the spine

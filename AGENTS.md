@@ -16,16 +16,23 @@ Before proposing or writing any changes, read these project files:
 
 ## Project Overview
 
-This project is a **WCAG data visualisation dashboard** with three key components:
+This project is a **WCAG data visualisation and relationship dashboard** with these core components:
 
 | File | Purpose |
 |------|---------|
 | `index.html` | GitHub Pages dashboard — filtering, cards, spine view, table views |
 | `assets/js/app.js` | Frontend logic — HTML node generation, filters, routing |
 | `assets/css/style.css` | Dashboard styles — must maintain WCAG contrast ratios |
-| `data/master_spine.json` | Merged WCAG 2.2 data (auto-updated daily) |
+| `data/master_spine.json` | Merged WCAG 2.2 data (auto-updated daily) — **shape is frozen** |
+| `data/relationships.json` | Additive typed relationship graph (schema `1.1.0`) |
+| `data/relationship-index.json` | Reverse lookup index (generated, compact JSON) |
+| `data/manifest.json` | Schema, counts, source revisions, validation status, limitations |
+| `data/sources/` | Committed upstream snapshots; see `data/sources/README.md` |
 | `scripts/sync_data.py` | Python data orchestrator — fetches from W3C, Axe, Alfa, Trusted Tester |
-| `.github/workflows/sync_accessibility.yml` | Daily sync + GitHub Pages deploy |
+| `scripts/sync_relationships.py` | Builds the relationship graph from snapshots (no network by default), including the canonical repair catalogue |
+| `scripts/validate_relationships.py` | Deterministic graph validation |
+| `scripts/build_relationship_index.py` | Rebuilds the index; `--check` detects staleness |
+| `.github/workflows/sync_accessibility.yml` | Daily sync + relationship build + validation + GitHub Pages deploy |
 
 ## Core Requirements
 
@@ -69,9 +76,24 @@ The `master_spine.json` schema must remain:
 }
 ```
 
-- **Never** remove or rename top-level schema keys — `app.js` depends on this structure
+- **Never** remove or rename top-level schema keys — `app.js` and Open Scans depend on this structure
 - `_TT_IDS_IN_NODE=4` in `sync_data.py` and `TT_IDS_IN_NODE=4` in `app.js` must stay in sync
 - SC keys must always be in format `"X.Y.Z"` (e.g., `"2.4.11"`)
+- Do **not** rename, remove, or reorder the existing `success_criteria` fields. Additive changes belong in the relationship dataset.
+
+### Relationship graph integrity
+
+- Relationship predicates come only from `scripts/relationship_schema.py`. Do not add an ad-hoc predicate in data or UI.
+- Every relationship needs a `provenance_id` that resolves to a provenance record with `source`, `source_url`, `method`, and `verification_status`.
+- Do not use `tests` unless the relationship has `verification_status: "tested"` and explicit reviewed evidence.
+- Do not claim an engine rule fully tests a success criterion. Derived engine mappings use `related-to` plus a scope note.
+- Repair records come only from the ACCESSIBILITY.md repair catalogue (schema `1.0`). Import its stable pattern, barrier, technique, component, verification and upstream identifiers; link to the canonical record. Do not copy repair guidance prose or override upstream fields.
+- `repair-pattern --addresses--> criterion` is the canonical direction imported from the catalogue. Use reverse lookup for criterion-first navigation rather than duplicating the edge with `has-repair-pattern`.
+- Do not add `has-repair-pattern` edges unless a future catalogue schema makes that predicate the published direction.
+- Do not infer skill-to-criterion mappings from a skill name. Import explicit metadata, or mark the edge `candidate`.
+- `has-enhancement` requires an explicit normative basis: the AAA text must strengthen the AA text or remove an exception.
+- Never invent `retrieved_at`, `reviewed_at`, or `reviewer` values.
+- Keep generated files deterministic. Rebuild with `python scripts/sync_relationships.py --date YYYY-MM-DD` and run `python scripts/build_relationship_index.py --check`.
 
 ### Code Quality
 
@@ -100,7 +122,9 @@ Transparency about AI use is a core commitment of this project. When contributin
 ## Testing and Validation
 
 - **Data sync:** Run `python scripts/sync_data.py` locally to validate data changes
-- **Dashboard:** Open `index.html` in a browser; verify all views (Cards, Spine, Table)
+- **Relationships:** `python scripts/sync_relationships.py`, then `python scripts/validate_relationships.py`, then `python scripts/build_relationship_index.py --check`
+- **Python tests:** `python -m pytest` (no network; includes negative and determinism tests)
+- **Dashboard:** Open `index.html` in a browser; verify all six views (Cards, Spine, Table, ACT Rules, Coverage, Explore)
 - **Keyboard:** Tab through all interactive elements; confirm no keyboard traps
 - **Screen reader:** Test with NVDA (Windows) or VoiceOver (macOS) on at least one view
 - **Contrast:** Use browser DevTools or a contrast checker for any CSS color changes

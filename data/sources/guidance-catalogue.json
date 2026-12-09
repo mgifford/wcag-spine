@@ -1,0 +1,182 @@
+{
+  "commit": "f2371e5d2d2084dc9c737a59938aa65dd039debb",
+  "documents": [
+    {
+      "id": "guidance:accessibility-bug-reporting",
+      "path": "examples/ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md",
+      "title": "Accessibility Bug Reporting",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:anchor-links",
+      "path": "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Anchor Links",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:aria-live-regions",
+      "path": "examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md",
+      "title": "Aria Live Regions",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:audio-video",
+      "path": "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Audio Video",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:axe-rules-reference",
+      "path": "examples/AXE_RULES_REFERENCE.md",
+      "title": "Axe Rules Reference",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/AXE_RULES_REFERENCE.md"
+    },
+    {
+      "id": "guidance:behavioral",
+      "path": "examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md",
+      "title": "Behavioral",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md"
+    },
+    {
+      "id": "guidance:beyond-aa",
+      "path": "examples/BEYOND_AA_BEST_PRACTICES.md",
+      "title": "Beyond Aa",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:charts-graphs",
+      "path": "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Charts Graphs",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:ci-cd",
+      "path": "examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Ci Cd",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:color-contrast",
+      "path": "examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Color Contrast",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:content-design",
+      "path": "examples/CONTENT_DESIGN_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Content Design",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/CONTENT_DESIGN_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:forms",
+      "path": "examples/FORMS_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Forms",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/FORMS_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:image-alt-text",
+      "path": "examples/IMAGE_ALT_TEXT_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Image Alt Text",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/IMAGE_ALT_TEXT_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:keyboard",
+      "path": "examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Keyboard",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:light-dark-mode",
+      "path": "examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Light Dark Mode",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:manual-accessibility-testing-guide",
+      "path": "examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md",
+      "title": "Manual Accessibility Testing Guide",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md"
+    },
+    {
+      "id": "guidance:maps",
+      "path": "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Maps",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:mermaid",
+      "path": "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Mermaid",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:navigation",
+      "path": "examples/NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Navigation",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:opquast-digital-quality",
+      "path": "examples/OPQUAST_DIGITAL_QUALITY_BEST_PRACTICES.md",
+      "title": "Opquast Digital Quality",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/OPQUAST_DIGITAL_QUALITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:plain-language",
+      "path": "examples/PLAIN_LANGUAGE_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Plain Language",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/PLAIN_LANGUAGE_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:print",
+      "path": "examples/PRINT_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Print",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/PRINT_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:progressive-enhancement",
+      "path": "examples/PROGRESSIVE_ENHANCEMENT_BEST_PRACTICES.md",
+      "title": "Progressive Enhancement",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/PROGRESSIVE_ENHANCEMENT_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:speech-recognition",
+      "path": "examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Speech Recognition",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:svg",
+      "path": "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Svg",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:tables",
+      "path": "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Tables",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:tooltip",
+      "path": "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Tooltip",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:touch-pointer",
+      "path": "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "Touch Pointer",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md"
+    },
+    {
+      "id": "guidance:user-personalization",
+      "path": "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md",
+      "title": "User Personalization",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+    }
+  ],
+  "generated": "2026-12-08",
+  "repository": "mgifford/ACCESSIBILITY.md",
+  "schema_version": "1.1.0"
+}

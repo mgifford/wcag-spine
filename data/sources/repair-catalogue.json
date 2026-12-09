@@ -1,0 +1,3265 @@
+{
+  "catalogue_version": "1.0",
+  "generated": "2026-12-08",
+  "pattern_url_base": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/repair-catalogue/patterns",
+  "patterns": [
+    {
+      "assessment_gaps": [
+        "Automated fixture checks for the button naming rules were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium; keyboard activation and focus behavior were not exercised by those checks.",
+        "No assistive-technology or speech-recognition testing was performed for this record.",
+        "Framework and design-system options were reviewed from vendor documentation only.",
+        "Automated rules cannot judge whether a button name is meaningful, whether it matches a visible label, or whether an action should have been a link.",
+        "Disabled-state explanations are content decisions that require human review."
+      ],
+      "barriers": [
+        {
+          "id": "button-no-accessible-name",
+          "title": "The button has no accessible name",
+          "wcag": [
+            "4.1.2",
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "button-not-keyboard-operable",
+          "title": "The button does not respond to the keyboard",
+          "wcag": [
+            "2.1.1",
+            "4.1.2"
+          ]
+        },
+        {
+          "id": "button-wrong-semantics",
+          "title": "The control announces the wrong role",
+          "wcag": [
+            "1.3.1",
+            "4.1.2"
+          ]
+        },
+        {
+          "id": "button-label-mismatch",
+          "title": "The accessible name does not contain the visible label",
+          "wcag": [
+            "2.5.3",
+            "4.1.2"
+          ]
+        },
+        {
+          "id": "button-toggle-state-missing",
+          "title": "A toggle button does not expose its state",
+          "wcag": [
+            "4.1.2",
+            "1.3.1"
+          ]
+        },
+        {
+          "id": "button-disabled-unclear",
+          "title": "Disabled or busy state is not communicated",
+          "wcag": [
+            "4.1.2",
+            "3.3.1"
+          ]
+        }
+      ],
+      "component": "button",
+      "detection": {
+        "assistive_technology": [
+          {
+            "description": "With a supported screen reader, navigate to each button and confirm the name, role, and state are announced as expected.\n",
+            "expected": "The screen reader announces a button, its name, and its pressed or disabled state when applicable.",
+            "id": "button-announcement"
+          },
+          {
+            "description": "With speech recognition, attempt to activate a button using its visible label and confirm the visible label is a usable command.\n",
+            "expected": null,
+            "id": "button-speech-activation"
+          }
+        ],
+        "automated_rules": [
+          {
+            "barrier_ids": [
+              "button-no-accessible-name"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects buttons with no discernible text. It cannot judge whether the name is meaningful or whether it matches the visible label.\n",
+            "rule_id": "button-name",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/button-name"
+          },
+          {
+            "barrier_ids": [
+              "button-no-accessible-name"
+            ],
+            "engine": "axe-core",
+            "limitations": "Applies to ARIA buttons, links, and menuitems. It does not test keyboard activation or visual focus.\n",
+            "rule_id": "aria-command-name",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/aria-command-name"
+          },
+          {
+            "barrier_ids": [
+              "button-wrong-semantics"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects focusable elements nested inside interactive controls. It does not detect a div button that has no nested interactive content.\n",
+            "rule_id": "nested-interactive",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/nested-interactive"
+          },
+          {
+            "barrier_ids": [
+              "button-toggle-state-missing"
+            ],
+            "engine": "axe-core",
+            "limitations": "Can detect an invalid aria-pressed or aria-expanded value. It cannot detect a toggle button that omits the state attribute entirely.\n",
+            "rule_id": "aria-valid-attr-value",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/aria-valid-attr-value"
+          },
+          {
+            "barrier_ids": [
+              "button-toggle-state-missing"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects missing required attributes for roles that require them. A plain button with no toggle state has no required ARIA attribute, so this rule does not cover that case.\n",
+            "rule_id": "aria-required-attr",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/aria-required-attr"
+          }
+        ],
+        "behavioral": [
+          {
+            "assertion": "Enter and Space both activate the button.",
+            "automation_status": "documented-only",
+            "description": "Focus the button with Tab, activate it with both Enter and Space, and confirm the documented action occurs exactly once.\n",
+            "id": "button-keyboard-activation"
+          },
+          {
+            "assertion": "aria-pressed or aria-expanded changes with the visual state.",
+            "automation_status": "documented-only",
+            "description": "Activate a toggle button and confirm the exposed state changes and is announced.\n",
+            "id": "button-toggle-state"
+          },
+          {
+            "assertion": "A visible focus indicator is present.",
+            "automation_status": "documented-only",
+            "description": "Tab to the button and confirm a visible focus indicator that is not obscured by sticky content.\n",
+            "id": "button-focus-visible"
+          }
+        ]
+      },
+      "enhancements": [
+        {
+          "level": "AAA",
+          "recommendation": "Provide pointer targets at least 44 by 44 CSS pixels for frequently used controls, accounting for the criterion's documented exceptions.\n",
+          "status": "opportunity",
+          "wcag": "2.5.5"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Prefer a focus indicator with strong contrast and sufficient area rather than a thin default outline.\n",
+          "status": "opportunity",
+          "wcag": "2.4.13"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Prefer enhanced text contrast for button labels, including secondary and outline variants.\n",
+          "status": "opportunity",
+          "wcag": "1.4.6"
+        }
+      ],
+      "id": "buttons",
+      "platform": [
+        "web"
+      ],
+      "relationships": [
+        {
+          "strength": "exact",
+          "target": "wcag:4.1.2",
+          "type": "addresses"
+        },
+        {
+          "strength": "exact",
+          "target": "wcag:2.1.1",
+          "type": "addresses"
+        },
+        {
+          "strength": "partial",
+          "target": "axe-core:button-name",
+          "type": "detected-by"
+        },
+        {
+          "strength": "partial",
+          "target": "axe-core:aria-command-name",
+          "type": "detected-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "w3c-technique:H91",
+          "type": "informed-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "w3c-apg:button",
+          "type": "informed-by"
+        },
+        {
+          "strength": "exact",
+          "target": "behavioral:button-keyboard-activation",
+          "type": "verified-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "wcag:2.5.5",
+          "type": "enhancement"
+        }
+      ],
+      "repair_options": [
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "native-button-element",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "native-platform",
+          "title": "Use a native button element",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "existing-project-button",
+          "last_verified": null,
+          "platforms": [],
+          "strategy": "existing-project-component",
+          "title": "Repair the button component the project already uses",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [
+            "react-aria-components"
+          ],
+          "frameworks": [
+            "react"
+          ],
+          "id": "react-aria-button",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the React Aria Components Button",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [
+            "@uswds/uswds"
+          ],
+          "frameworks": [],
+          "id": "uswds-button",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the USWDS button component",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [
+            "govuk-frontend"
+          ],
+          "frameworks": [],
+          "id": "govuk-button",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the GOV.UK Design System button",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "apg-button-pattern",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "established-upstream-pattern",
+          "title": "Follow the APG button pattern only when a native button is insufficient",
+          "verification_status": "source-reviewed"
+        }
+      ],
+      "requirements": {
+        "act_rules": [],
+        "techniques": [
+          {
+            "id": "H91",
+            "title": "Using HTML form controls and links",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H91"
+          },
+          {
+            "id": "G108",
+            "title": "Using markup features to expose the name and role, allow user-settable properties to be directly set, and provide notification of changes",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G108"
+          },
+          {
+            "id": "F68",
+            "title": "Failure of Success Criterion 4.1.2 due to a user interface control not having a programmatically determined name",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F68"
+          },
+          {
+            "id": "F111",
+            "title": "Failure of Success Criteria 1.3.1, 2.5.3, and 4.1.2 due to a control with visible label text but no accessible name",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F111"
+          },
+          {
+            "id": "F96",
+            "title": "Failure due to the accessible name not containing the visible label text",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F96"
+          }
+        ],
+        "wcag": [
+          {
+            "id": "4.1.2",
+            "relationship": "primary"
+          },
+          {
+            "id": "2.1.1",
+            "relationship": "primary"
+          },
+          {
+            "id": "1.3.1",
+            "relationship": "relevant"
+          },
+          {
+            "id": "1.1.1",
+            "relationship": "contextual"
+          },
+          {
+            "id": "2.5.3",
+            "relationship": "relevant"
+          },
+          {
+            "id": "3.3.1",
+            "relationship": "contextual"
+          },
+          {
+            "id": "2.4.7",
+            "relationship": "relevant"
+          }
+        ]
+      },
+      "review": {
+        "last_verified": "2026-12-08",
+        "status": "source-reviewed"
+      },
+      "title": "Buttons",
+      "upstream": [
+        {
+          "id": "design-system-button-label",
+          "opportunity": "If a design system button cannot accept visible text or cannot expose a toggle state, contribute a documented composition or a component fix rather than overriding it in every product.\n",
+          "owner": "The design system maintainer",
+          "references": [],
+          "status": "identified"
+        }
+      ]
+    },
+    {
+      "assessment_gaps": [
+        "Automated color-contrast rule expectations for the failure, correction, and gradient fixtures were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium. The gradient fixture's limitations remain; theme states, forced-colors mode, and measured ratios were not exercised.",
+        "No assistive-technology testing or forced-colors testing was performed for this record.",
+        "Design-system options were reviewed from vendor documentation only.",
+        "Automated rules cannot evaluate text over images or gradients reliably and may return incomplete results; those cases require manual measurement.",
+        "Brand, visual hierarchy, and theme approval require human decisions outside the catalogue."
+      ],
+      "barriers": [
+        {
+          "id": "contrast-text-insufficient",
+          "title": "Text contrast is below the minimum",
+          "wcag": [
+            "1.4.3"
+          ]
+        },
+        {
+          "id": "contrast-non-text-insufficient",
+          "title": "Control boundaries and indicators have insufficient contrast",
+          "wcag": [
+            "1.4.11"
+          ]
+        },
+        {
+          "id": "contrast-theme-regression",
+          "title": "Contrast passes in one theme but fails in another",
+          "wcag": [
+            "1.4.3",
+            "1.4.11"
+          ]
+        },
+        {
+          "id": "contrast-color-only",
+          "title": "Color alone distinguishes meaning",
+          "wcag": [
+            "1.4.1"
+          ]
+        },
+        {
+          "id": "contrast-text-over-media",
+          "title": "Text over an image or gradient is unreadable in some regions",
+          "wcag": [
+            "1.4.3",
+            "1.4.5"
+          ]
+        },
+        {
+          "id": "contrast-images-of-text",
+          "title": "Meaningful text is rendered as an image",
+          "wcag": [
+            "1.4.5"
+          ]
+        }
+      ],
+      "component": "color-contrast",
+      "detection": {
+        "assistive_technology": [
+          {
+            "description": "Enable a forced-colors or high-contrast mode and confirm meaningful text, control boundaries, and states remain distinguishable.\n",
+            "expected": null,
+            "id": "contrast-forced-colors"
+          }
+        ],
+        "automated_rules": [
+          {
+            "barrier_ids": [
+              "contrast-text-insufficient"
+            ],
+            "engine": "axe-core",
+            "limitations": "Evaluates rendered text and background colors in the scanned state. It can return \"incomplete\" for gradients, background images, pseudo-element content, overlapping elements, and text over media. It does not evaluate dark mode or forced-colors mode unless those states are scanned.\n",
+            "rule_id": "color-contrast",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/color-contrast"
+          },
+          {
+            "barrier_ids": [
+              "contrast-text-insufficient"
+            ],
+            "engine": "axe-core",
+            "limitations": "AAA rule, disabled by default. Evaluates the 7:1 / 4.5:1 enhanced thresholds, not the AA thresholds. A pass does not establish AAA conformance.\n",
+            "rule_id": "color-contrast-enhanced",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/color-contrast-enhanced"
+          }
+        ],
+        "behavioral": [
+          {
+            "assertion": "Each theme state is scanned and manually sampled; a pass in one theme is not applied to another.",
+            "automation_status": "documented-only",
+            "description": "Load the page in each supported theme and color mode and capture the rendered result before running automated checks or manual sampling.\n",
+            "id": "contrast-theme-states"
+          }
+        ]
+      },
+      "enhancements": [
+        {
+          "level": "AAA",
+          "recommendation": "Prefer 7:1 for normal text and 4.5:1 for large text instead of stopping at the AA thresholds, especially for long-form content and secondary text.\n",
+          "status": "opportunity",
+          "wcag": "1.4.6"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Use real text rather than images of text, including for logos when a scalable text alternative can preserve the brand.\n",
+          "status": "opportunity",
+          "wcag": "1.4.9"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Consider the enhanced visual presentation criterion for long-form text, including line length, spacing, and user-selected foreground and background colors.\n",
+          "status": "assessment-required",
+          "wcag": "1.4.8"
+        }
+      ],
+      "id": "color-contrast",
+      "platform": [
+        "web"
+      ],
+      "relationships": [
+        {
+          "strength": "exact",
+          "target": "wcag:1.4.3",
+          "type": "addresses"
+        },
+        {
+          "strength": "exact",
+          "target": "wcag:1.4.11",
+          "type": "addresses"
+        },
+        {
+          "strength": "partial",
+          "target": "axe-core:color-contrast",
+          "type": "detected-by"
+        },
+        {
+          "strength": "exact",
+          "target": "w3c-technique:G18",
+          "type": "informed-by"
+        },
+        {
+          "strength": "partial",
+          "target": "behavioral:contrast-theme-states",
+          "type": "verified-by"
+        },
+        {
+          "strength": "exact",
+          "target": "wcag:1.4.6",
+          "type": "enhancement"
+        }
+      ],
+      "repair_options": [
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "native-color-tokens",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "native-platform",
+          "title": "Correct the shared color tokens with CSS custom properties",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "existing-project-palette",
+          "last_verified": null,
+          "platforms": [],
+          "strategy": "existing-project-component",
+          "title": "Correct the project's existing palette or theme",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [
+            "@uswds/uswds"
+          ],
+          "frameworks": [],
+          "id": "uswds-color-tokens",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the USWDS color token system",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [
+            "govuk-frontend"
+          ],
+          "frameworks": [],
+          "id": "govuk-colour",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the GOV.UK Design System colour guidance",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [
+            "@carbon/styles"
+          ],
+          "frameworks": [],
+          "id": "carbon-color",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the Carbon Design System color tokens",
+          "verification_status": "source-reviewed"
+        }
+      ],
+      "requirements": {
+        "act_rules": [],
+        "techniques": [
+          {
+            "id": "G18",
+            "title": "Ensuring that a contrast ratio of at least 4.5:1 exists between text (and images of text) and background behind the text",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G18"
+          },
+          {
+            "id": "G17",
+            "title": "Ensuring that a contrast ratio of at least 7:1 exists between text (and images of text) and background behind the text",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G17"
+          },
+          {
+            "id": "F83",
+            "title": "Failure of Success Criteria 1.4.3 and 1.4.6 due to using background images that do not provide sufficient contrast with foreground text (or images of text)",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F83"
+          }
+        ],
+        "wcag": [
+          {
+            "id": "1.4.3",
+            "relationship": "primary"
+          },
+          {
+            "id": "1.4.11",
+            "relationship": "primary"
+          },
+          {
+            "id": "1.4.1",
+            "relationship": "relevant"
+          },
+          {
+            "id": "1.4.5",
+            "relationship": "relevant"
+          },
+          {
+            "id": "1.4.6",
+            "relationship": "contextual"
+          }
+        ]
+      },
+      "review": {
+        "last_verified": "2026-12-08",
+        "status": "source-reviewed"
+      },
+      "title": "Color contrast",
+      "upstream": [
+        {
+          "id": "design-token-contrast",
+          "opportunity": "If an adopted design system's documented color pair fails the contrast it claims to support, contribute a measured correction and the test case rather than overriding the token in every product.\n",
+          "owner": "The design system maintainer",
+          "references": [],
+          "status": "identified"
+        },
+        {
+          "id": "component-state-contrast",
+          "opportunity": "If a component library's hover, focus, or disabled state has insufficient contrast, contribute the state fix so every consumer benefits.\n",
+          "owner": "The component library maintainer",
+          "references": [],
+          "status": "identified"
+        }
+      ]
+    },
+    {
+      "assessment_gaps": [
+        "Automated dialog-naming rule expectations were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium, including the dialogs/accessible-name.html fixture in its open state. Focus entry, containment, Escape, and focus restoration were not exercised by those checks.",
+        "No assistive-technology testing was performed for this record.",
+        "Framework options were reviewed from vendor documentation only; none was installed or tested in an application.",
+        "The Drupal option was based on source inspection of Drupal 11.x core; no Drupal site or contributed dialog module was tested.",
+        "The axe-core rule checks cover only the open, rendered state that is scanned; they do not establish conformance or verify focus restoration.",
+        "No approved ACT rule specifically covering dialog naming was identified in the ACT rules catalogue consulted on 2026-12-08."
+      ],
+      "barriers": [
+        {
+          "id": "dialog-unnamed",
+          "title": "The dialog has no accessible name",
+          "wcag": [
+            "4.1.2",
+            "1.3.1"
+          ]
+        },
+        {
+          "id": "dialog-focus-not-moved",
+          "title": "Focus stays behind the dialog",
+          "wcag": [
+            "2.4.3",
+            "2.1.1"
+          ]
+        },
+        {
+          "id": "dialog-background-operable",
+          "title": "Background content remains reachable while the dialog is modal",
+          "wcag": [
+            "2.4.3",
+            "4.1.2"
+          ]
+        },
+        {
+          "id": "dialog-no-escape",
+          "title": "The dialog cannot be dismissed with the keyboard",
+          "wcag": [
+            "2.1.2",
+            "2.1.1"
+          ]
+        },
+        {
+          "id": "dialog-focus-not-restored",
+          "title": "Focus is not restored to the invoking control",
+          "wcag": [
+            "2.4.3"
+          ]
+        },
+        {
+          "id": "dialog-purpose-unclear",
+          "title": "The visible heading and accessible name do not explain the purpose",
+          "wcag": [
+            "4.1.2",
+            "2.4.6"
+          ]
+        }
+      ],
+      "component": "dialog",
+      "detection": {
+        "assistive_technology": [
+          {
+            "description": "With a supported screen reader, open the dialog and confirm the announcement includes the dialog role, its accessible name, and enough context to understand the purpose.\n",
+            "expected": "The screen reader announces a dialog with the visible heading as its name.",
+            "id": "dialog-announcement"
+          },
+          {
+            "description": "Navigate the open dialog by headings and reading commands and confirm the background is not exposed as part of the dialog's reading order.\n",
+            "expected": null,
+            "id": "dialog-reading-order"
+          }
+        ],
+        "automated_rules": [
+          {
+            "barrier_ids": [
+              "dialog-unnamed"
+            ],
+            "engine": "axe-core",
+            "limitations": "The rule checks that an ARIA dialog or alertdialog node has an accessible name. It does not evaluate whether the name is meaningful, whether focus moves into the dialog, or whether the background is inert.\n",
+            "rule_id": "aria-dialog-name",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/aria-dialog-name"
+          },
+          {
+            "barrier_ids": [
+              "dialog-background-operable"
+            ],
+            "engine": "axe-core",
+            "limitations": "This rule detects focusable content inside an aria-hidden subtree. It does not detect background content that remains reachable because the dialog implementation never hid or made it inert.\n",
+            "rule_id": "aria-hidden-focus",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/aria-hidden-focus"
+          }
+        ],
+        "behavioral": [
+          {
+            "assertion": "The dialog is visible and its accessible name equals the visible heading.",
+            "automation_status": "documented-only",
+            "description": "Open the dialog from its trigger and confirm the dialog is visible and exposed with the expected accessible name.\n",
+            "id": "dialog-open-and-name"
+          },
+          {
+            "assertion": "Focus is inside the dialog after it opens.",
+            "automation_status": "documented-only",
+            "description": "Confirm focus moves into the dialog when it opens, and that the initial focus target is appropriate for the dialog's purpose.\n",
+            "id": "dialog-focus-entry"
+          },
+          {
+            "assertion": "Focus never moves to background content while the modal is open.",
+            "automation_status": "documented-only",
+            "description": "Press Tab and Shift+Tab repeatedly and confirm focus remains within a modal dialog and returns to the first or last control at the boundary.\n",
+            "id": "dialog-focus-containment"
+          },
+          {
+            "assertion": "The dialog is no longer visible and the trigger has focus.",
+            "automation_status": "documented-only",
+            "description": "Press Escape and confirm the dialog closes and focus returns to the control that opened it.\n",
+            "id": "dialog-escape-and-restore"
+          }
+        ]
+      },
+      "enhancements": [
+        {
+          "level": "AAA",
+          "recommendation": "Keep the dialog's focused control and its focus indicator fully visible, including when a sticky header, footer, or the dialog's own scroll area could obscure them.\n",
+          "status": "opportunity",
+          "wcag": "2.4.12"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Provide a focus indicator with sufficient area and contrast rather than relying on a thin or low-contrast default.\n",
+          "status": "opportunity",
+          "wcag": "2.4.13"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Allow users to disable non-essential opening and closing animation, and respect prefers-reduced-motion.\n",
+          "status": "opportunity",
+          "wcag": "2.3.3"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Prefer enhanced text contrast for dialog content, especially secondary text and placeholder text.\n",
+          "status": "opportunity",
+          "wcag": "1.4.6"
+        }
+      ],
+      "id": "dialogs",
+      "platform": [
+        "web"
+      ],
+      "relationships": [
+        {
+          "strength": "exact",
+          "target": "wcag:4.1.2",
+          "type": "addresses"
+        },
+        {
+          "strength": "exact",
+          "target": "wcag:2.4.3",
+          "type": "addresses"
+        },
+        {
+          "strength": "partial",
+          "target": "axe-core:aria-dialog-name",
+          "type": "detected-by"
+        },
+        {
+          "strength": "partial",
+          "target": "axe-core:aria-hidden-focus",
+          "type": "detected-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "w3c-technique:H102",
+          "type": "informed-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "w3c-apg:dialog-modal",
+          "type": "informed-by"
+        },
+        {
+          "strength": "exact",
+          "target": "behavioral:dialog-open-and-name",
+          "type": "verified-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "wcag:2.4.13",
+          "type": "enhancement"
+        }
+      ],
+      "repair_options": [
+        {
+          "dependencies": [
+            "html-dialog-element"
+          ],
+          "frameworks": [],
+          "id": "native-dialog-element",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "native-platform",
+          "title": "Use the native HTML dialog element with showModal()",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "existing-project-dialog",
+          "last_verified": null,
+          "platforms": [],
+          "strategy": "existing-project-component",
+          "title": "Repair the dialog component already used by the project",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [
+            "react-aria-components"
+          ],
+          "frameworks": [
+            "react"
+          ],
+          "id": "react-aria-dialog",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the React Aria Components dialog or modal",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [
+            "@radix-ui/react-dialog"
+          ],
+          "frameworks": [
+            "react"
+          ],
+          "id": "radix-dialog",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use Radix Primitives Dialog",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [
+            "@uswds/uswds"
+          ],
+          "frameworks": [],
+          "id": "uswds-modal",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the USWDS modal component",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [
+            "drupal"
+          ],
+          "frameworks": [
+            "drupal"
+          ],
+          "id": "drupal-dialog-api",
+          "last_verified": null,
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-platform-api",
+          "title": "Correct the existing Drupal dialog API integration",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "apg-dialog-pattern",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "established-upstream-pattern",
+          "title": "Follow the WAI-ARIA Authoring Practices dialog pattern only when a custom dialog is necessary",
+          "verification_status": "source-reviewed"
+        }
+      ],
+      "requirements": {
+        "act_rules": [],
+        "techniques": [
+          {
+            "id": "H102",
+            "title": "Creating modal dialogs with the HTML dialog element",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H102"
+          },
+          {
+            "id": "F85",
+            "title": "Failure of Success Criterion 2.4.3 due to using dialogs or menus that are not adjacent to their trigger control in the sequential navigation order",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F85"
+          }
+        ],
+        "wcag": [
+          {
+            "id": "4.1.2",
+            "relationship": "primary"
+          },
+          {
+            "id": "2.4.3",
+            "relationship": "primary"
+          },
+          {
+            "id": "2.1.1",
+            "relationship": "relevant"
+          },
+          {
+            "id": "2.1.2",
+            "relationship": "primary"
+          },
+          {
+            "id": "1.3.1",
+            "relationship": "relevant"
+          },
+          {
+            "id": "2.4.6",
+            "relationship": "contextual"
+          },
+          {
+            "id": "4.1.3",
+            "relationship": "contextual"
+          }
+        ]
+      },
+      "review": {
+        "last_verified": "2026-12-08",
+        "status": "source-reviewed"
+      },
+      "title": "Dialogs and modal overlays",
+      "upstream": [
+        {
+          "id": "drupal-dialog-upstream",
+          "opportunity": "If the project's Drupal dialog defect originates in Drupal core or a contributed module, prepare a focused upstream issue with a minimal reproduction and the expected focus behavior.\n",
+          "owner": "Drupal core or the contributed module maintainer",
+          "references": [
+            "https://github.com/drupal/drupal/blob/11.x/core/misc/dialog/dialog.js"
+          ],
+          "status": "identified"
+        },
+        {
+          "id": "design-system-dialog-guidance",
+          "opportunity": "If an adopted design system's dialog component cannot expose a meaningful name or manage focus, contribute the missing behavior or a documented composition example rather than patching every consumer.\n",
+          "owner": "The design system maintainer",
+          "references": [],
+          "status": "identified"
+        }
+      ]
+    },
+    {
+      "assessment_gaps": [
+        "The repository's existing Focus Visible behavioural suite was executed on 2026-12-08 and passed its fixture expectations, including the outline-removed, custom-outline, and barely-perceptible fixtures. Its results remain risk indicators, not WCAG verdicts.",
+        "Focus appearance and focus-not-obscured still require human visual assessment; automated pixel checks cannot confirm usability or contrast.",
+        "No assistive-technology testing was performed for this record.",
+        "The existing Focus Visible behavioural module was not executed for this record at review time; its result is a risk indicator, not a WCAG verdict.",
+        "Forced-colors, high-contrast, and magnification combinations require testing on supported platforms.",
+        "The catalogue cannot confirm that every custom widget in a project uses the corrected shared style."
+      ],
+      "barriers": [
+        {
+          "id": "focus-indicator-removed",
+          "title": "The focus indicator is removed without a replacement",
+          "wcag": [
+            "2.4.7",
+            "2.1.1"
+          ]
+        },
+        {
+          "id": "focus-indicator-low-contrast",
+          "title": "The focus indicator is difficult to perceive",
+          "wcag": [
+            "2.4.7",
+            "1.4.11"
+          ]
+        },
+        {
+          "id": "focus-indicator-color-only",
+          "title": "Focus is conveyed by color change alone",
+          "wcag": [
+            "2.4.7",
+            "1.4.1"
+          ]
+        },
+        {
+          "id": "focus-indicator-obscured",
+          "title": "The focused component or indicator is hidden by other content",
+          "wcag": [
+            "2.4.11",
+            "2.4.7"
+          ]
+        },
+        {
+          "id": "focus-indicator-disappears",
+          "title": "The indicator disappears during interaction",
+          "wcag": [
+            "2.4.7"
+          ]
+        }
+      ],
+      "component": "focus-indicator",
+      "detection": {
+        "assistive_technology": [
+          {
+            "description": "With a supported screen reader, Tab through the page and confirm the announcement identifies the focused control and its state. Visual focus and screen reader focus should stay aligned.\n",
+            "expected": "Each Tab stop announces the control that visibly has focus.",
+            "id": "focus-location-announced"
+          },
+          {
+            "description": "With a forced-colors or high-contrast mode enabled, Tab through the page and confirm a perceivable focus indicator remains.\n",
+            "expected": null,
+            "id": "focus-forced-colors"
+          }
+        ],
+        "automated_rules": [],
+        "behavioral": [
+          {
+            "assertion": "A visible pixel change is detected on focus, or the result is reported as a risk indicator for manual review.",
+            "automation_status": "implemented",
+            "description": "Tab through the page and compare the rendered pixels before and after focus on each stop. This is the repository's existing Focus Visible behavioural risk check, not a conformance test.\n",
+            "id": "focus-visible-change"
+          },
+          {
+            "assertion": "The focused element and its indicator remain visible, not merely present in the DOM.",
+            "automation_status": "implemented",
+            "description": "Focus elements near sticky headers, sticky footers, and scroll containers and check whether the focused component or indicator is fully or partially covered.\n",
+            "id": "focus-indicator-obscured"
+          }
+        ]
+      },
+      "enhancements": [
+        {
+          "level": "AAA",
+          "recommendation": "Provide a focus indicator with sufficient area and contrast, not merely a perceivable change, so that low-vision users can locate focus reliably.\n",
+          "status": "opportunity",
+          "wcag": "2.4.13"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Ensure the focused component is fully visible, including when sticky content or overlays could partially obscure it.\n",
+          "status": "opportunity",
+          "wcag": "2.4.12"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Where focus indicator contrast is close to the AA threshold, prefer a stronger contrast so the indicator remains usable for people with low vision.\n",
+          "status": "opportunity",
+          "wcag": "1.4.6"
+        }
+      ],
+      "id": "focus-indicators",
+      "platform": [
+        "web"
+      ],
+      "relationships": [
+        {
+          "strength": "exact",
+          "target": "wcag:2.4.7",
+          "type": "addresses"
+        },
+        {
+          "strength": "exact",
+          "target": "wcag:2.4.11",
+          "type": "addresses"
+        },
+        {
+          "strength": "partial",
+          "target": "behavioral:focus-visible-change",
+          "type": "detected-by"
+        },
+        {
+          "strength": "exact",
+          "target": "w3c-technique:C45",
+          "type": "informed-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "w3c-technique:C40",
+          "type": "informed-by"
+        },
+        {
+          "strength": "partial",
+          "target": "behavioral:focus-indicator-obscured",
+          "type": "verified-by"
+        },
+        {
+          "strength": "exact",
+          "target": "wcag:2.4.13",
+          "type": "enhancement"
+        }
+      ],
+      "repair_options": [
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "native-focus-visible",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "native-platform",
+          "title": "Restore the browser's default focus indicator or replace it with :focus-visible",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "existing-project-focus-token",
+          "last_verified": null,
+          "platforms": [],
+          "strategy": "existing-project-component",
+          "title": "Correct the project's shared focus style or design token",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [
+            "govuk-frontend"
+          ],
+          "frameworks": [],
+          "id": "govuk-focus-style",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the GOV.UK Design System focus state guidance",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "established-focus-pattern",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "established-upstream-pattern",
+          "title": "Apply the WCAG focus appearance techniques",
+          "verification_status": "source-reviewed"
+        }
+      ],
+      "requirements": {
+        "act_rules": [],
+        "techniques": [
+          {
+            "id": "C45",
+            "title": "Using CSS :focus-visible to provide keyboard focus indication",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C45"
+          },
+          {
+            "id": "C40",
+            "title": "Creating a two-color focus indicator to ensure sufficient contrast with all components",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C40"
+          },
+          {
+            "id": "C41",
+            "title": "Creating a strong focus indicator within the component",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C41"
+          },
+          {
+            "id": "G195",
+            "title": "Using an author-supplied, visible focus indicator",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G195"
+          },
+          {
+            "id": "C43",
+            "title": "Using CSS scroll-padding to un-obscure content",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C43"
+          },
+          {
+            "id": "F78",
+            "title": "Failure of Success Criteria 1.4.11, 2.4.7, and 2.4.13 due to styling element outlines and borders in a way that removes or renders non-visible the visual focus indicator",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F78"
+          },
+          {
+            "id": "F55",
+            "title": "Failure of Success Criteria 2.1.1, 2.4.7, 2.4.13, and 3.2.1 due to using script to remove focus when focus is received",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F55"
+          },
+          {
+            "id": "F110",
+            "title": "Failure of Success Criterion 2.4.11 Focus Not Obscured (Minimum) due to a sticky footer or header completely hiding focused elements",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F110"
+          }
+        ],
+        "wcag": [
+          {
+            "id": "2.4.7",
+            "relationship": "primary"
+          },
+          {
+            "id": "2.4.11",
+            "relationship": "primary"
+          },
+          {
+            "id": "1.4.11",
+            "relationship": "relevant"
+          },
+          {
+            "id": "1.4.1",
+            "relationship": "relevant"
+          },
+          {
+            "id": "2.1.1",
+            "relationship": "contextual"
+          },
+          {
+            "id": "2.4.13",
+            "relationship": "contextual"
+          }
+        ]
+      },
+      "review": {
+        "last_verified": "2026-12-08",
+        "status": "source-reviewed"
+      },
+      "title": "Focus indicators",
+      "upstream": [
+        {
+          "id": "shared-focus-token-upstream",
+          "opportunity": "If a design system removes the focus indicator or provides a low-contrast token, contribute the corrected focus style upstream rather than overriding it in every product.\n",
+          "owner": "The design system maintainer",
+          "references": [],
+          "status": "identified"
+        },
+        {
+          "id": "focus-obscured-upstream",
+          "opportunity": "If a sticky header or layout component cannot reserve space for focused content, contribute scroll padding or a layout fix to the shared component.\n",
+          "owner": "The layout component maintainer",
+          "references": [],
+          "status": "identified"
+        }
+      ]
+    },
+    {
+      "assessment_gaps": [
+        "Automated rule expectations for the form label fixtures were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium; error association and recovery behavior were not exercised by those checks.",
+        "No assistive-technology testing was performed for this record.",
+        "Framework and design-system options were reviewed from vendor documentation only.",
+        "Automated rules cannot judge whether labels and error messages are specific, understandable, or appropriately worded.",
+        "Server-side validation, authentication, and multi-step data preservation require application-specific testing."
+      ],
+      "barriers": [
+        {
+          "id": "form-no-label",
+          "title": "The field has no programmatic label",
+          "wcag": [
+            "1.3.1",
+            "4.1.2",
+            "3.3.2"
+          ]
+        },
+        {
+          "id": "form-instructions-unclear",
+          "title": "Required fields and expected format are not explained",
+          "wcag": [
+            "3.3.2",
+            "1.3.1",
+            "1.4.1"
+          ]
+        },
+        {
+          "id": "form-error-not-identified",
+          "title": "Validation errors are not identified in text",
+          "wcag": [
+            "3.3.1",
+            "1.4.1"
+          ]
+        },
+        {
+          "id": "form-error-not-associated",
+          "title": "The error message is not associated with the field",
+          "wcag": [
+            "3.3.1",
+            "1.3.1",
+            "4.1.3"
+          ]
+        },
+        {
+          "id": "form-error-no-recovery",
+          "title": "The error does not explain how to correct it",
+          "wcag": [
+            "3.3.3",
+            "3.3.1"
+          ]
+        },
+        {
+          "id": "form-group-unlabeled",
+          "title": "A group of controls has no group label",
+          "wcag": [
+            "1.3.1",
+            "3.3.2"
+          ]
+        },
+        {
+          "id": "form-autocomplete-missing",
+          "title": "Input purpose is not exposed",
+          "wcag": [
+            "1.3.5"
+          ]
+        },
+        {
+          "id": "form-redundant-entry",
+          "title": "The form asks for the same information again",
+          "wcag": [
+            "3.3.7"
+          ]
+        },
+        {
+          "id": "form-authentication-barrier",
+          "title": "Authentication depends on a cognitive test or transcription",
+          "wcag": [
+            "3.3.8"
+          ]
+        }
+      ],
+      "component": "form",
+      "detection": {
+        "assistive_technology": [
+          {
+            "description": "With a supported screen reader, navigate the form and confirm each field's label, required state, instructions, and invalid state are announced.\n",
+            "expected": "The field name, type, required state, and error are announced together.",
+            "id": "form-label-and-state"
+          },
+          {
+            "description": "Submit an invalid form and confirm the error summary or error announcement identifies the fields and that activating the error moves focus to the relevant field.\n",
+            "expected": "The user can reach each invalid field from the error mechanism.",
+            "id": "form-error-navigation"
+          }
+        ],
+        "automated_rules": [
+          {
+            "barrier_ids": [
+              "form-no-label"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects form elements without a programmatic label. Axe-core 4.11.1 accepts a non-empty placeholder as a label, so a placeholder-only field can pass the rule while still lacking a persistent visible label. The rule cannot judge whether the label text is meaningful or whether instructions are sufficient.\n",
+            "rule_id": "label",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/label"
+          },
+          {
+            "barrier_ids": [
+              "form-no-label"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects an unnamed select element; it does not assess option wording.",
+            "rule_id": "select-name",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/select-name"
+          },
+          {
+            "barrier_ids": [
+              "form-no-label"
+            ],
+            "engine": "axe-core",
+            "limitations": "Applies to ARIA input fields; it does not test native label association.",
+            "rule_id": "aria-input-field-name",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/aria-input-field-name"
+          },
+          {
+            "barrier_ids": [
+              "form-no-label"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects multiple label elements for one field, which can produce an inconsistent name. It does not detect a single misleading label.\n",
+            "rule_id": "form-field-multiple-labels",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/form-field-multiple-labels"
+          },
+          {
+            "barrier_ids": [
+              "form-autocomplete-missing"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects an invalid autocomplete attribute, not a missing one or an inappropriate token for the field's purpose.\n",
+            "rule_id": "autocomplete-valid",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/autocomplete-valid"
+          },
+          {
+            "barrier_ids": [
+              "form-no-label"
+            ],
+            "engine": "axe-core",
+            "limitations": "Best-practice rule: detects fields labeled only by title, aria-label, or hidden text rather than a visible label.\n",
+            "rule_id": "label-title-only",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/label-title-only"
+          }
+        ],
+        "behavioral": [
+          {
+            "assertion": "Each field is retrievable by its visible label and exposes the expected name.",
+            "automation_status": "documented-only",
+            "description": "Locate each field by its visible label, confirm the accessible name matches, and confirm the expected input type and autocomplete token.\n",
+            "id": "form-label-association"
+          },
+          {
+            "assertion": "The error text is present and programmatically associated with the field it describes.",
+            "automation_status": "documented-only",
+            "description": "Submit an invalid value, confirm the error is identified in text, and confirm focus or a status message makes the error discoverable.\n",
+            "id": "form-error-announced"
+          },
+          {
+            "assertion": "The corrected submission succeeds and the previous error is no longer exposed.",
+            "automation_status": "documented-only",
+            "description": "Correct the invalid value and resubmit; confirm the error is removed and success is communicated.\n",
+            "id": "form-error-recovery"
+          }
+        ]
+      },
+      "enhancements": [
+        {
+          "level": "AAA",
+          "recommendation": "Provide contextual help for fields whose purpose or expected format is not obvious, available without completing the form first.\n",
+          "status": "opportunity",
+          "wcag": "3.3.5"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "For legal, financial, or data submissions, provide review, confirmation, or reversal for every submission rather than only the AA subset.\n",
+          "status": "opportunity",
+          "wcag": "3.3.6"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Avoid requiring users to remember or transcribe information for authentication, and support password managers and copy-paste of one-time codes where the threat model permits.\n",
+          "status": "assessment-required",
+          "wcag": "3.3.9"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Prefer enhanced text contrast for labels, hints, and error messages.\n",
+          "status": "opportunity",
+          "wcag": "1.4.6"
+        }
+      ],
+      "id": "forms",
+      "platform": [
+        "web"
+      ],
+      "relationships": [
+        {
+          "strength": "exact",
+          "target": "wcag:3.3.1",
+          "type": "addresses"
+        },
+        {
+          "strength": "exact",
+          "target": "wcag:3.3.2",
+          "type": "addresses"
+        },
+        {
+          "strength": "exact",
+          "target": "wcag:1.3.1",
+          "type": "addresses"
+        },
+        {
+          "strength": "partial",
+          "target": "axe-core:label",
+          "type": "detected-by"
+        },
+        {
+          "strength": "exact",
+          "target": "w3c-technique:H44",
+          "type": "informed-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "w3c-technique:G83",
+          "type": "informed-by"
+        },
+        {
+          "strength": "exact",
+          "target": "behavioral:form-label-association",
+          "type": "verified-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "wcag:3.3.9",
+          "type": "enhancement"
+        }
+      ],
+      "repair_options": [
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "native-form-controls",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "native-platform",
+          "title": "Use native labels, fieldsets, constraints, and error text",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "existing-project-form-component",
+          "last_verified": null,
+          "platforms": [],
+          "strategy": "existing-project-component",
+          "title": "Repair the form component the project already uses",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [
+            "drupal"
+          ],
+          "frameworks": [
+            "drupal"
+          ],
+          "id": "drupal-form-api",
+          "last_verified": null,
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-platform-api",
+          "title": "Correct the existing Drupal Form API integration",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [
+            "react-aria-components"
+          ],
+          "frameworks": [
+            "react"
+          ],
+          "id": "react-aria-textfield",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use React Aria Components TextField",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [
+            "govuk-frontend"
+          ],
+          "frameworks": [],
+          "id": "govuk-error-summary",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the GOV.UK Design System error summary and error message pattern",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [
+            "@uswds/uswds"
+          ],
+          "frameworks": [],
+          "id": "uswds-form",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the USWDS form patterns",
+          "verification_status": "source-reviewed"
+        }
+      ],
+      "requirements": {
+        "act_rules": [],
+        "techniques": [
+          {
+            "id": "H44",
+            "title": "Using label elements to associate text labels with form controls",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H44"
+          },
+          {
+            "id": "H32",
+            "title": "Providing submit buttons",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H32"
+          },
+          {
+            "id": "G131",
+            "title": "Providing descriptive labels",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G131"
+          },
+          {
+            "id": "G83",
+            "title": "Providing text descriptions to identify required fields that were not completed",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G83"
+          },
+          {
+            "id": "G85",
+            "title": "Providing a text description when user input falls outside the required format or values",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G85"
+          },
+          {
+            "id": "G139",
+            "title": "Creating a mechanism that allows users to jump to errors",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G139"
+          },
+          {
+            "id": "ARIA2",
+            "title": "Identifying a required field with the aria-required property",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA2"
+          },
+          {
+            "id": "ARIA21",
+            "title": "Using aria-invalid to Indicate An Error Field",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21"
+          },
+          {
+            "id": "SCR32",
+            "title": "Providing client-side validation and adding error text via the DOM",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/client-side-script/SCR32"
+          },
+          {
+            "id": "F82",
+            "title": "Failure of Success Criterion 3.3.2 by visually formatting a set of phone number fields but not including a text label",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F82"
+          },
+          {
+            "id": "F81",
+            "title": "Failure of Success Criterion 1.4.1 due to identifying required or error fields using color differences only",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F81"
+          }
+        ],
+        "wcag": [
+          {
+            "id": "1.3.1",
+            "relationship": "primary"
+          },
+          {
+            "id": "3.3.1",
+            "relationship": "primary"
+          },
+          {
+            "id": "3.3.2",
+            "relationship": "primary"
+          },
+          {
+            "id": "3.3.3",
+            "relationship": "primary"
+          },
+          {
+            "id": "3.3.4",
+            "relationship": "relevant"
+          },
+          {
+            "id": "4.1.2",
+            "relationship": "primary"
+          },
+          {
+            "id": "4.1.3",
+            "relationship": "relevant"
+          },
+          {
+            "id": "1.4.1",
+            "relationship": "relevant"
+          },
+          {
+            "id": "1.3.5",
+            "relationship": "contextual"
+          },
+          {
+            "id": "3.3.7",
+            "relationship": "contextual"
+          },
+          {
+            "id": "3.3.8",
+            "relationship": "contextual"
+          }
+        ]
+      },
+      "review": {
+        "last_verified": "2026-12-08",
+        "status": "source-reviewed"
+      },
+      "title": "Forms and validation",
+      "upstream": [
+        {
+          "id": "drupal-form-render",
+          "opportunity": "If a Drupal form's labels or errors are lost because of a core or contributed render pipeline, prepare an upstream issue with a minimal form and the rendered output.\n",
+          "owner": "Drupal core or the contributed module maintainer",
+          "references": [
+            "https://github.com/drupal/drupal/blob/11.x/core/lib/Drupal/Core/Render/Element/FormElement.php"
+          ],
+          "status": "identified"
+        },
+        {
+          "id": "design-system-error-pattern",
+          "opportunity": "If an adopted design system's error pattern cannot associate a message with its field, contribute the relationship rather than reimplementing the pattern per product.\n",
+          "owner": "The design system maintainer",
+          "references": [],
+          "status": "identified"
+        }
+      ]
+    },
+    {
+      "assessment_gaps": [
+        "Automated image alternative rule expectations were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium. Accessibility-tree behavior with a screen reader and the quality of the alternatives were not exercised.",
+        "No assistive-technology testing was performed for this record.",
+        "Automated rules cannot judge whether alternative text is accurate, useful, or appropriate for the image's context.",
+        "Complex images and icons that convey data require subject-matter review and a structured alternative.",
+        "The catalogue does not evaluate images supplied by a CMS or user uploads, which may bypass component-level controls."
+      ],
+      "barriers": [
+        {
+          "id": "image-missing-alternative",
+          "title": "An informative image has no alternative",
+          "wcag": [
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "image-decorative-announced",
+          "title": "A decorative image is announced",
+          "wcag": [
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "image-uninformative-alternative",
+          "title": "The alternative is not useful",
+          "wcag": [
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "image-complex-no-description",
+          "title": "A complex image has no adequate description",
+          "wcag": [
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "svg-unlabeled",
+          "title": "A meaningful SVG has no accessible name",
+          "wcag": [
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "svg-decorative-exposed",
+          "title": "A decorative SVG is exposed",
+          "wcag": [
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "icon-meaning-visual-only",
+          "title": "An icon conveys meaning with no text equivalent",
+          "wcag": [
+            "1.1.1",
+            "1.4.1"
+          ]
+        },
+        {
+          "id": "image-of-text",
+          "title": "Meaningful text is rendered as an image",
+          "wcag": [
+            "1.4.5",
+            "1.4.9"
+          ]
+        }
+      ],
+      "component": "image",
+      "detection": {
+        "assistive_technology": [
+          {
+            "description": "With a supported screen reader, navigate the page and confirm informative images announce useful alternatives, decorative images are silent, and complex images lead to a usable description.\n",
+            "expected": "Meaningful images are announced with their purpose; decorative images are not announced.",
+            "id": "image-alternative-announcement"
+          },
+          {
+            "description": "Navigate to each meaningful inline SVG and confirm its name and role, and confirm decorative SVGs are skipped.\n",
+            "expected": null,
+            "id": "svg-navigation"
+          }
+        ],
+        "automated_rules": [
+          {
+            "barrier_ids": [
+              "image-missing-alternative"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects img elements without alt text or a decorative role. It cannot judge whether the alt text is accurate, useful, or appropriately decorative.\n",
+            "rule_id": "image-alt",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/image-alt"
+          },
+          {
+            "barrier_ids": [
+              "svg-unlabeled"
+            ],
+            "engine": "axe-core",
+            "limitations": "Applies to SVG elements with an img, graphics-document, or graphics-symbol role. It does not evaluate inline SVG without a role.\n",
+            "rule_id": "svg-img-alt",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/svg-img-alt"
+          },
+          {
+            "barrier_ids": [
+              "image-missing-alternative"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects role=\"img\" elements without an accessible name.",
+            "rule_id": "role-img-alt",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/role-img-alt"
+          },
+          {
+            "barrier_ids": [
+              "image-missing-alternative"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects image map areas without alternative text.",
+            "rule_id": "area-alt",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/area-alt"
+          },
+          {
+            "barrier_ids": [
+              "image-missing-alternative"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects input type=\"image\" without alternative text.",
+            "rule_id": "input-image-alt",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/input-image-alt"
+          },
+          {
+            "barrier_ids": [
+              "image-missing-alternative"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects object elements without alternative text.",
+            "rule_id": "object-alt",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/object-alt"
+          },
+          {
+            "barrier_ids": [
+              "image-uninformative-alternative"
+            ],
+            "engine": "axe-core",
+            "limitations": "Best-practice rule: detects alt text repeated in adjacent text. It does not detect filenames, \"image of\", or other unhelpful alternatives.\n",
+            "rule_id": "image-redundant-alt",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/image-redundant-alt"
+          }
+        ],
+        "behavioral": [
+          {
+            "assertion": "Informative images expose a useful name; decorative images are absent from the accessibility tree.",
+            "automation_status": "documented-only",
+            "description": "Inspect the accessibility tree for each image and icon and confirm it is exposed with the intended name and role, or hidden when decorative.\n",
+            "id": "image-name-and-role"
+          },
+          {
+            "assertion": "Status or priority meaning is present as text, not only as an icon.",
+            "automation_status": "documented-only",
+            "description": "Confirm any meaning carried by an icon is also available as text in the accessibility tree and visually.\n",
+            "id": "icon-meaning-text"
+          }
+        ]
+      },
+      "enhancements": [
+        {
+          "level": "AAA",
+          "recommendation": "Use real text rather than images of text, including for logos where a scalable text alternative can preserve the brand.\n",
+          "status": "opportunity",
+          "wcag": "1.4.9"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "When text appears in an image that cannot be replaced, prefer enhanced contrast for that text.\n",
+          "status": "opportunity",
+          "wcag": "1.4.6"
+        }
+      ],
+      "id": "images-and-svg",
+      "platform": [
+        "web"
+      ],
+      "relationships": [
+        {
+          "strength": "exact",
+          "target": "wcag:1.1.1",
+          "type": "addresses"
+        },
+        {
+          "strength": "partial",
+          "target": "wcag:1.4.5",
+          "type": "addresses"
+        },
+        {
+          "strength": "partial",
+          "target": "axe-core:image-alt",
+          "type": "detected-by"
+        },
+        {
+          "strength": "partial",
+          "target": "axe-core:svg-img-alt",
+          "type": "detected-by"
+        },
+        {
+          "strength": "exact",
+          "target": "w3c-technique:H37",
+          "type": "informed-by"
+        },
+        {
+          "strength": "exact",
+          "target": "w3c-technique:H67",
+          "type": "informed-by"
+        },
+        {
+          "strength": "partial",
+          "target": "behavioral:image-name-and-role",
+          "type": "verified-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "wcag:1.4.9",
+          "type": "enhancement"
+        }
+      ],
+      "repair_options": [
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "native-img-alt",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "native-platform",
+          "title": "Use native img alternative text correctly",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "native-svg-accessible-name",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "native-platform",
+          "title": "Name inline SVG or hide it consistently",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "existing-project-image-component",
+          "last_verified": null,
+          "platforms": [],
+          "strategy": "existing-project-component",
+          "title": "Repair the project's image or icon component",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [
+            "@uswds/uswds"
+          ],
+          "frameworks": [],
+          "id": "uswds-icon",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the USWDS icon component",
+          "verification_status": "source-reviewed"
+        }
+      ],
+      "requirements": {
+        "act_rules": [],
+        "techniques": [
+          {
+            "id": "H37",
+            "title": "Using alt attributes on img elements",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H37"
+          },
+          {
+            "id": "H67",
+            "title": "Using null alt text and no title attribute on img elements for images that assistive technology should ignore",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H67"
+          },
+          {
+            "id": "G94",
+            "title": "Providing short text alternative for non-text content that serves the same purpose and presents the same information as the non-text content",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G94"
+          },
+          {
+            "id": "G95",
+            "title": "Providing short text alternatives that provide a brief description of the non-text content",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G95"
+          },
+          {
+            "id": "ARIA10",
+            "title": "Using aria-labelledby to provide a text alternative for non-text content",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA10"
+          },
+          {
+            "id": "F30",
+            "title": "Failure of Success Criteria 1.1.1 and 1.2.1 due to using text alternatives that are not alternatives (e.g., filenames or placeholder text)",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F30"
+          },
+          {
+            "id": "F39",
+            "title": "Failure of Success Criterion 1.1.1 due to providing a text alternative that is not null (e.g., alt=\"spacer\" or alt=\"image\") for images that should be ignored by assistive technology",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F39"
+          },
+          {
+            "id": "F65",
+            "title": "Failure of Success Criterion 1.1.1 due to omitting the alt attribute or text alternative on img elements, area elements, and input elements of type \"image\"",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F65"
+          }
+        ],
+        "wcag": [
+          {
+            "id": "1.1.1",
+            "relationship": "primary"
+          },
+          {
+            "id": "1.4.5",
+            "relationship": "relevant"
+          },
+          {
+            "id": "1.4.1",
+            "relationship": "relevant"
+          },
+          {
+            "id": "1.4.9",
+            "relationship": "contextual"
+          },
+          {
+            "id": "4.1.2",
+            "relationship": "contextual"
+          }
+        ]
+      },
+      "review": {
+        "last_verified": "2026-12-08",
+        "status": "source-reviewed"
+      },
+      "title": "Images, icons, and SVG",
+      "upstream": [
+        {
+          "id": "icon-library-alt-upstream",
+          "opportunity": "If an icon library cannot distinguish decorative from meaningful icons, contribute a documented decorative mode or an accessible-name API rather than hiding icons ad hoc in every product.\n",
+          "owner": "The icon library maintainer",
+          "references": [],
+          "status": "identified"
+        },
+        {
+          "id": "cms-alt-field-upstream",
+          "opportunity": "If a content management field makes alternative text optional for informative images, contribute a required-alt or decorative-decision behavior to the field or module.\n",
+          "owner": "The CMS or module maintainer",
+          "references": [],
+          "status": "identified"
+        }
+      ]
+    },
+    {
+      "assessment_gaps": [
+        "Automated landmark, skip-link, and link-name rule expectations were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium; the mobile disclosure open state was exercised, but skip-link activation and cross-page consistency were not.",
+        "No assistive-technology testing was performed for this record.",
+        "Design-system options were reviewed from vendor documentation only.",
+        "Automated rules cannot judge whether landmarks are meaningfully named, whether link text is descriptive, or whether the navigation order is consistent.",
+        "Information architecture and current-page logic require project-specific review."
+      ],
+      "barriers": [
+        {
+          "id": "nav-no-landmark",
+          "title": "Navigation is not exposed as a landmark",
+          "wcag": [
+            "1.3.1",
+            "2.4.1"
+          ]
+        },
+        {
+          "id": "nav-no-bypass",
+          "title": "There is no way to bypass repeated navigation",
+          "wcag": [
+            "2.4.1"
+          ]
+        },
+        {
+          "id": "nav-current-not-exposed",
+          "title": "The current page or section is not programmatically indicated",
+          "wcag": [
+            "1.3.1",
+            "2.4.8"
+          ]
+        },
+        {
+          "id": "nav-link-purpose-unclear",
+          "title": "Link purpose is unclear out of context",
+          "wcag": [
+            "2.4.4",
+            "4.1.2"
+          ]
+        },
+        {
+          "id": "nav-inconsistent",
+          "title": "Navigation order or labeling changes between pages",
+          "wcag": [
+            "3.2.3"
+          ]
+        },
+        {
+          "id": "nav-mobile-menu-inoperable",
+          "title": "A collapsed navigation menu cannot be operated by keyboard",
+          "wcag": [
+            "2.1.1",
+            "4.1.2"
+          ]
+        }
+      ],
+      "component": "navigation",
+      "detection": {
+        "assistive_technology": [
+          {
+            "description": "With a supported screen reader, list the landmarks and confirm each navigation region has a distinct, meaningful name and that main content is reachable.\n",
+            "expected": "Navigation landmarks are listed by name and the main landmark is available.",
+            "id": "nav-landmark-navigation"
+          },
+          {
+            "description": "Navigate by headings through a page and confirm the navigation and main content have a usable heading structure.\n",
+            "expected": null,
+            "id": "nav-heading-navigation"
+          }
+        ],
+        "automated_rules": [
+          {
+            "barrier_ids": [
+              "nav-no-landmark"
+            ],
+            "engine": "axe-core",
+            "limitations": "Best-practice rule: checks for a main landmark. It does not check that navigation regions are named or that the landmark structure matches the visual layout.\n",
+            "rule_id": "landmark-one-main",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/landmark-one-main"
+          },
+          {
+            "barrier_ids": [
+              "nav-no-landmark"
+            ],
+            "engine": "axe-core",
+            "limitations": "Best-practice rule: checks that page content is contained by landmarks. It does not evaluate whether the region is the right one.\n",
+            "rule_id": "region",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/region"
+          },
+          {
+            "barrier_ids": [
+              "nav-no-landmark"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects landmarks of the same type without distinguishing names. It does not require a navigation landmark to exist.\n",
+            "rule_id": "landmark-unique",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/landmark-unique"
+          },
+          {
+            "barrier_ids": [
+              "nav-no-bypass"
+            ],
+            "engine": "axe-core",
+            "limitations": "Checks that a skip link's target exists and is focusable. It cannot confirm that the target is the start of the main content or that the link is usable.\n",
+            "rule_id": "skip-link",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/skip-link"
+          },
+          {
+            "barrier_ids": [
+              "nav-link-purpose-unclear"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects links with no discernible text. It cannot judge whether the text is descriptive or whether repeated link names have different purposes.\n",
+            "rule_id": "link-name",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/link-name"
+          },
+          {
+            "barrier_ids": [
+              "nav-no-bypass"
+            ],
+            "engine": "axe-core",
+            "limitations": "Best-practice rule: detects skipped heading levels. It does not check whether headings describe the navigation or content.\n",
+            "rule_id": "heading-order",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/heading-order"
+          }
+        ],
+        "behavioral": [
+          {
+            "assertion": "The skip link is the first focusable element and moves focus to the main landmark.",
+            "automation_status": "documented-only",
+            "description": "Load a page, press Tab once, and confirm a skip link becomes visible and moves focus to the main content when activated.\n",
+            "id": "nav-skip-link"
+          },
+          {
+            "assertion": "The disclosure is keyboard operable and its expanded state is exposed.",
+            "automation_status": "documented-only",
+            "description": "At a narrow viewport, open the navigation disclosure with the keyboard, confirm aria-expanded changes, move through the links, and close it with the documented key.\n",
+            "id": "nav-mobile-disclosure"
+          },
+          {
+            "assertion": "The current item has aria-current=\"page\" and a non-color indicator.",
+            "automation_status": "documented-only",
+            "description": "Confirm the current page's navigation item exposes aria-current and is distinguishable without color.\n",
+            "id": "nav-current-state"
+          }
+        ]
+      },
+      "enhancements": [
+        {
+          "level": "AAA",
+          "recommendation": "Provide a clear indication of the user's location within the site, such as a current-page indicator and breadcrumb, not only a page title.\n",
+          "status": "opportunity",
+          "wcag": "2.4.8"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Make link purpose determinable from the link text alone, without relying on surrounding context.\n",
+          "status": "opportunity",
+          "wcag": "2.4.9"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Keep the focused navigation item fully visible when sticky headers or footers could obscure it.\n",
+          "status": "opportunity",
+          "wcag": "2.4.12"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Provide a strong focus indicator for navigation links and the disclosure button.\n",
+          "status": "opportunity",
+          "wcag": "2.4.13"
+        }
+      ],
+      "id": "navigation",
+      "platform": [
+        "web"
+      ],
+      "relationships": [
+        {
+          "strength": "exact",
+          "target": "wcag:2.4.1",
+          "type": "addresses"
+        },
+        {
+          "strength": "exact",
+          "target": "wcag:1.3.1",
+          "type": "addresses"
+        },
+        {
+          "strength": "exact",
+          "target": "wcag:2.4.4",
+          "type": "addresses"
+        },
+        {
+          "strength": "partial",
+          "target": "axe-core:landmark-one-main",
+          "type": "detected-by"
+        },
+        {
+          "strength": "partial",
+          "target": "axe-core:skip-link",
+          "type": "detected-by"
+        },
+        {
+          "strength": "exact",
+          "target": "w3c-technique:G1",
+          "type": "informed-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "w3c-apg:disclosure",
+          "type": "informed-by"
+        },
+        {
+          "strength": "exact",
+          "target": "behavioral:nav-skip-link",
+          "type": "verified-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "wcag:2.4.8",
+          "type": "enhancement"
+        }
+      ],
+      "repair_options": [
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "native-navigation-landmarks",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "native-platform",
+          "title": "Use native navigation landmarks and a real skip link",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "existing-project-navigation",
+          "last_verified": null,
+          "platforms": [],
+          "strategy": "existing-project-component",
+          "title": "Repair the navigation component the project already uses",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [
+            "govuk-frontend"
+          ],
+          "frameworks": [],
+          "id": "govuk-header",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the GOV.UK Design System header and skip link",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [
+            "@uswds/uswds"
+          ],
+          "frameworks": [],
+          "id": "uswds-header",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the USWDS header component",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "apg-disclosure-navigation",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "established-upstream-pattern",
+          "title": "Use the APG disclosure pattern for a collapsed navigation menu",
+          "verification_status": "source-reviewed"
+        }
+      ],
+      "requirements": {
+        "act_rules": [],
+        "techniques": [
+          {
+            "id": "G1",
+            "title": "Adding a link at the top of each page that goes directly to the main content area",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G1"
+          },
+          {
+            "id": "G123",
+            "title": "Adding a link at the beginning of a block of repeated content to go to the end of the block",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G123"
+          },
+          {
+            "id": "ARIA11",
+            "title": "Using ARIA landmarks to identify regions of a page",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11"
+          },
+          {
+            "id": "G141",
+            "title": "Organizing a page using headings",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G141"
+          },
+          {
+            "id": "G130",
+            "title": "Providing descriptive headings",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G130"
+          }
+        ],
+        "wcag": [
+          {
+            "id": "2.4.1",
+            "relationship": "primary"
+          },
+          {
+            "id": "1.3.1",
+            "relationship": "primary"
+          },
+          {
+            "id": "2.4.4",
+            "relationship": "primary"
+          },
+          {
+            "id": "4.1.2",
+            "relationship": "relevant"
+          },
+          {
+            "id": "2.1.1",
+            "relationship": "relevant"
+          },
+          {
+            "id": "3.2.3",
+            "relationship": "relevant"
+          },
+          {
+            "id": "2.4.7",
+            "relationship": "relevant"
+          },
+          {
+            "id": "2.4.8",
+            "relationship": "contextual"
+          }
+        ]
+      },
+      "review": {
+        "last_verified": "2026-12-08",
+        "status": "source-reviewed"
+      },
+      "title": "Navigation and landmarks",
+      "upstream": [
+        {
+          "id": "navigation-component-upstream",
+          "opportunity": "If a shared or vendor navigation component cannot expose a named landmark, a skip link, or current-page state, contribute the capability upstream rather than patching every page.\n",
+          "owner": "The component maintainer",
+          "references": [],
+          "status": "identified"
+        }
+      ]
+    },
+    {
+      "assessment_gaps": [
+        "The existing Reflow behavioural suite and the text-spacing fixture check were executed on 2026-12-08 in headless Chromium; the text-spacing fixture clipped as documented. The Reflow results remain risk indicators, and magnification behavior was not exercised.",
+        "No magnification or assistive-technology testing was performed for this record.",
+        "The existing Reflow behavioural module was not executed for this record at review time; its result is a risk indicator, not a WCAG verdict.",
+        "Text-spacing overlays, orientation, and 400% zoom require rendered testing in supported browsers.",
+        "Some content genuinely requires two-dimensional layout; exception decisions need human review."
+      ],
+      "barriers": [
+        {
+          "id": "reflow-horizontal-scroll",
+          "title": "The page requires horizontal scrolling at a narrow viewport",
+          "wcag": [
+            "1.4.10"
+          ]
+        },
+        {
+          "id": "reflow-content-clipped",
+          "title": "Content is clipped or disappears instead of reflowing",
+          "wcag": [
+            "1.4.10",
+            "1.4.4"
+          ]
+        },
+        {
+          "id": "reflow-zoom-blocked",
+          "title": "Zoom or text resizing is blocked",
+          "wcag": [
+            "1.4.4"
+          ]
+        },
+        {
+          "id": "reflow-text-spacing",
+          "title": "Content breaks when text spacing is increased",
+          "wcag": [
+            "1.4.12"
+          ]
+        },
+        {
+          "id": "reflow-orientation-locked",
+          "title": "The interface is locked to one orientation",
+          "wcag": [
+            "1.3.4"
+          ]
+        },
+        {
+          "id": "reflow-sticky-obscures",
+          "title": "Sticky content covers the focused or required content",
+          "wcag": [
+            "2.4.11",
+            "1.4.10"
+          ]
+        }
+      ],
+      "component": "layout",
+      "detection": {
+        "assistive_technology": [
+          {
+            "description": "With a screen magnifier or browser zoom, read and operate the page at 200% and 400% and confirm content remains reachable without horizontal scrolling.\n",
+            "expected": null,
+            "id": "reflow-magnification"
+          },
+          {
+            "description": "With a supported screen reader, resize or zoom the page and confirm the reading order still matches the visual order.\n",
+            "expected": null,
+            "id": "reflow-reading-order"
+          }
+        ],
+        "automated_rules": [
+          {
+            "barrier_ids": [
+              "reflow-zoom-blocked"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects a viewport meta tag that disables zoom or limits scale. It does not detect CSS or script that prevents text resizing.\n",
+            "rule_id": "meta-viewport",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/meta-viewport"
+          },
+          {
+            "barrier_ids": [
+              "reflow-content-clipped"
+            ],
+            "engine": "axe-core",
+            "limitations": "Detects scrollable regions that keyboard users cannot reach. It does not detect clipped content with no scrollbar at all.\n",
+            "rule_id": "scrollable-region-focusable",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/scrollable-region-focusable"
+          }
+        ],
+        "behavioral": [
+          {
+            "assertion": "No document-level horizontal overflow is detected, or the result is reported as a risk indicator for manual review.",
+            "automation_status": "implemented",
+            "description": "Resize the page to a 320 CSS-pixel equivalent viewport and measure horizontal overflow. This is the repository's existing Reflow behavioural risk check, not a conformance test.\n",
+            "id": "reflow-narrow-viewport"
+          },
+          {
+            "assertion": "No content is clipped or overlapped after the spacing overrides.",
+            "automation_status": "documented-only",
+            "description": "Apply the WCAG text-spacing overrides and confirm content is not clipped or overlapped.\n",
+            "id": "reflow-text-spacing"
+          }
+        ]
+      },
+      "enhancements": [
+        {
+          "level": "AAA",
+          "recommendation": "Consider enhanced visual presentation for long-form text, including line length, spacing, alignment, and user-selected foreground and background colors.\n",
+          "status": "opportunity",
+          "wcag": "1.4.8"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Ensure focused content is fully visible at every supported viewport and zoom level, including when sticky content is present.\n",
+          "status": "opportunity",
+          "wcag": "2.4.12"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Prefer enhanced text contrast when reflow or zoom changes the effective size and background of text.\n",
+          "status": "opportunity",
+          "wcag": "1.4.6"
+        }
+      ],
+      "id": "responsive-layouts",
+      "platform": [
+        "web"
+      ],
+      "relationships": [
+        {
+          "strength": "exact",
+          "target": "wcag:1.4.10",
+          "type": "addresses"
+        },
+        {
+          "strength": "exact",
+          "target": "wcag:1.4.4",
+          "type": "addresses"
+        },
+        {
+          "strength": "partial",
+          "target": "axe-core:meta-viewport",
+          "type": "detected-by"
+        },
+        {
+          "strength": "partial",
+          "target": "behavioral:reflow-narrow-viewport",
+          "type": "detected-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "w3c-technique:C32",
+          "type": "informed-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "w3c-technique:C36",
+          "type": "informed-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "wcag:1.4.8",
+          "type": "enhancement"
+        }
+      ],
+      "repair_options": [
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "native-responsive-css",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "native-platform",
+          "title": "Use fluid layout, wrapping, and overflow controls in CSS",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "existing-project-layout",
+          "last_verified": null,
+          "platforms": [],
+          "strategy": "existing-project-component",
+          "title": "Correct the project's layout container or breakpoints",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [
+            "@uswds/uswds"
+          ],
+          "frameworks": [],
+          "id": "uswds-layout-grid",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the USWDS layout grid",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "established-reflow-technique",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "established-upstream-pattern",
+          "title": "Apply the WCAG reflow and text-spacing techniques",
+          "verification_status": "source-reviewed"
+        }
+      ],
+      "requirements": {
+        "act_rules": [],
+        "techniques": [
+          {
+            "id": "C31",
+            "title": "Using CSS Flexbox to reflow content",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C31"
+          },
+          {
+            "id": "C32",
+            "title": "Using media queries and grid CSS to reflow columns",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C32"
+          },
+          {
+            "id": "C33",
+            "title": "Allowing for Reflow with Long URLs and Strings of Text",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C33"
+          },
+          {
+            "id": "C34",
+            "title": "Using media queries to un-fixing sticky headers / footers",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C34"
+          },
+          {
+            "id": "C36",
+            "title": "Allowing for text spacing override",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C36"
+          },
+          {
+            "id": "F102",
+            "title": "Failure of Success Criterion 1.4.10 due to content disappearing and not being available when content has reflowed",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F102"
+          },
+          {
+            "id": "F104",
+            "title": "Failure of Success Criterion 1.4.12 due to clipped or overlapped content when text spacing is adjusted",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F104"
+          }
+        ],
+        "wcag": [
+          {
+            "id": "1.4.10",
+            "relationship": "primary"
+          },
+          {
+            "id": "1.4.4",
+            "relationship": "primary"
+          },
+          {
+            "id": "1.4.12",
+            "relationship": "primary"
+          },
+          {
+            "id": "1.3.4",
+            "relationship": "relevant"
+          },
+          {
+            "id": "2.4.11",
+            "relationship": "relevant"
+          },
+          {
+            "id": "1.4.8",
+            "relationship": "contextual"
+          }
+        ]
+      },
+      "review": {
+        "last_verified": "2026-12-08",
+        "status": "source-reviewed"
+      },
+      "title": "Responsive layouts, zoom, and reflow",
+      "upstream": [
+        {
+          "id": "layout-component-upstream",
+          "opportunity": "If a shared layout component or grid forces horizontal overflow at narrow widths, contribute the reflow fix upstream rather than adding local overrides to every page.\n",
+          "owner": "The layout component maintainer",
+          "references": [],
+          "status": "identified"
+        }
+      ]
+    },
+    {
+      "assessment_gaps": [
+        "Structural fixture checks for live-region presence and absence were executed on 2026-12-08 in headless Chromium. They confirm markup, not announcement. No screen reader tested whether the message was spoken.",
+        "No assistive-technology testing was performed for this record.",
+        "Framework and platform options were reviewed from source or documentation only.",
+        "Automated engines do not reliably evaluate whether a status message is announced, timely, or meaningful; no axe rule is claimed for this pattern.",
+        "Announcement timing varies by screen reader and browser and requires product-specific testing."
+      ],
+      "barriers": [
+        {
+          "id": "status-not-announced",
+          "title": "The status message is not programmatically determinable",
+          "wcag": [
+            "4.1.3"
+          ]
+        },
+        {
+          "id": "status-wrong-politeness",
+          "title": "The message interrupts or fails to announce at the right time",
+          "wcag": [
+            "4.1.3",
+            "3.3.1"
+          ]
+        },
+        {
+          "id": "status-focus-stolen",
+          "title": "The message moves focus unexpectedly",
+          "wcag": [
+            "3.2.1",
+            "2.4.3"
+          ]
+        },
+        {
+          "id": "status-visual-only",
+          "title": "The message relies on color, icon, or motion alone",
+          "wcag": [
+            "1.4.1",
+            "4.1.3"
+          ]
+        },
+        {
+          "id": "status-disappears",
+          "title": "The message disappears before it can be read",
+          "wcag": [
+            "2.2.1",
+            "4.1.3"
+          ]
+        },
+        {
+          "id": "status-duplicate",
+          "title": "The same message is announced more than once",
+          "wcag": [
+            "4.1.3"
+          ]
+        }
+      ],
+      "component": "status-message",
+      "detection": {
+        "assistive_technology": [
+          {
+            "description": "With a supported screen reader, trigger a success message, a progress update, and an error message, and confirm each is announced without moving focus.\n",
+            "expected": "The message is announced once, at the intended priority, without a focus change.",
+            "id": "status-announcement"
+          },
+          {
+            "description": "For a log of sequential updates, navigate the log and confirm the messages are available in order.\n",
+            "expected": null,
+            "id": "status-log-navigation"
+          }
+        ],
+        "automated_rules": [],
+        "behavioral": [
+          {
+            "assertion": "The message exists in a live region with the intended politeness and atomicity, and focus remains on the triggering control.",
+            "automation_status": "documented-only",
+            "description": "Trigger an asynchronous action that produces a status message and inspect the rendered live region, its text, and its role after the update. Confirm focus did not move.\n",
+            "id": "status-message-announced"
+          },
+          {
+            "assertion": "Each intended update is announced once.",
+            "automation_status": "documented-only",
+            "description": "Trigger two successive updates and confirm both are announced or the latest replaces the previous one as intended, without duplicate announcements.\n",
+            "id": "status-message-replaced"
+          }
+        ]
+      },
+      "enhancements": [
+        {
+          "level": "AAA",
+          "recommendation": "Avoid fixed time limits on messages that convey information; if a message must disappear, provide a way to pause, extend, or retrieve it.\n",
+          "status": "opportunity",
+          "wcag": "2.2.3"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Respect prefers-reduced-motion for toast, slide-in, and progress animations, and allow non-essential animation to be disabled.\n",
+          "status": "opportunity",
+          "wcag": "2.3.3"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "Prefer enhanced contrast for status text and icons, especially when the message is small or transient.\n",
+          "status": "opportunity",
+          "wcag": "1.4.6"
+        }
+      ],
+      "id": "status-messages",
+      "platform": [
+        "web"
+      ],
+      "relationships": [
+        {
+          "strength": "exact",
+          "target": "wcag:4.1.3",
+          "type": "addresses"
+        },
+        {
+          "strength": "exact",
+          "target": "w3c-technique:ARIA22",
+          "type": "informed-by"
+        },
+        {
+          "strength": "exact",
+          "target": "w3c-technique:F103",
+          "type": "informed-by"
+        },
+        {
+          "strength": "partial",
+          "target": "behavioral:status-message-announced",
+          "type": "verified-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "wcag:2.2.3",
+          "type": "enhancement"
+        }
+      ],
+      "repair_options": [
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "native-status-role",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "native-platform",
+          "title": "Use a persistent role=\"status\" region and update its text",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "existing-project-announcer",
+          "last_verified": null,
+          "platforms": [],
+          "strategy": "existing-project-component",
+          "title": "Use the project's existing announcer or notification helper",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [
+            "drupal"
+          ],
+          "frameworks": [
+            "drupal"
+          ],
+          "id": "drupal-announce",
+          "last_verified": null,
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-platform-api",
+          "title": "Use Drupal's existing announce API",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [
+            "@angular/cdk"
+          ],
+          "frameworks": [
+            "angular"
+          ],
+          "id": "angular-cdk-live-announcer",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-framework-component",
+          "title": "Use the Angular CDK LiveAnnouncer",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [
+            "wordpress"
+          ],
+          "frameworks": [
+            "wordpress"
+          ],
+          "id": "wordpress-wp-a11y-speak",
+          "last_verified": null,
+          "platforms": [
+            "web"
+          ],
+          "strategy": "existing-platform-api",
+          "title": "Use WordPress's wp.a11y.speak()",
+          "verification_status": "proposed"
+        }
+      ],
+      "requirements": {
+        "act_rules": [],
+        "techniques": [
+          {
+            "id": "ARIA22",
+            "title": "Using role=status to present status messages",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22"
+          },
+          {
+            "id": "ARIA23",
+            "title": "Using role=log to identify sequential information updates",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA23"
+          },
+          {
+            "id": "ARIA19",
+            "title": "Using ARIA role=alert or Live Regions to Identify Errors",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA19"
+          },
+          {
+            "id": "F103",
+            "title": "Failure of Success Criterion 4.1.3 due to providing status messages that cannot be programmatically determined through role or properties",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F103"
+          }
+        ],
+        "wcag": [
+          {
+            "id": "4.1.3",
+            "relationship": "primary"
+          },
+          {
+            "id": "3.3.1",
+            "relationship": "relevant"
+          },
+          {
+            "id": "3.2.1",
+            "relationship": "relevant"
+          },
+          {
+            "id": "2.4.3",
+            "relationship": "relevant"
+          },
+          {
+            "id": "1.4.1",
+            "relationship": "relevant"
+          },
+          {
+            "id": "2.2.1",
+            "relationship": "contextual"
+          }
+        ]
+      },
+      "review": {
+        "last_verified": "2026-12-08",
+        "status": "source-reviewed"
+      },
+      "title": "Status messages and live regions",
+      "upstream": [
+        {
+          "id": "announcer-upstream",
+          "opportunity": "If a shared notification component cannot create a persistent live region or cannot avoid duplicate announcements, contribute the behavior upstream rather than adding an announcer per feature.\n",
+          "owner": "The component maintainer",
+          "references": [],
+          "status": "identified"
+        },
+        {
+          "id": "drupal-announce-upstream",
+          "opportunity": "If Drupal.announce() or a contributed messaging module loses the live region in a specific rendering path, prepare an upstream issue with the rendered DOM and the expected announcement.\n",
+          "owner": "Drupal core or the contributed module maintainer",
+          "references": [
+            "https://github.com/drupal/drupal/blob/11.x/core/misc/announce.js"
+          ],
+          "status": "identified"
+        }
+      ]
+    },
+    {
+      "assessment_gaps": [
+        "Automated target-size rule expectations were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium. Touch-device accuracy and magnification overlap were not exercised.",
+        "No touch-device or assistive-technology testing was performed for this record.",
+        "The axe target-size rule evaluates a scanned viewport and state and cannot prove touch accuracy or magnification behavior.",
+        "WCAG 2.5.8 exceptions and spacing require human judgement and a recorded rationale.",
+        "Dense-layout and information-density trade-offs require product and design approval."
+      ],
+      "barriers": [
+        {
+          "id": "target-too-small",
+          "title": "The target is smaller than the minimum",
+          "wcag": [
+            "2.5.8"
+          ]
+        },
+        {
+          "id": "target-spacing-insufficient",
+          "title": "Targets are too close together",
+          "wcag": [
+            "2.5.8"
+          ]
+        },
+        {
+          "id": "target-visual-area-mismatch",
+          "title": "The visual target is smaller than the interactive area, or the reverse",
+          "wcag": [
+            "2.5.8"
+          ]
+        },
+        {
+          "id": "target-dense-controls",
+          "title": "Dense controls become unusable on touch or at magnification",
+          "wcag": [
+            "2.5.8",
+            "1.4.10"
+          ]
+        }
+      ],
+      "component": "target",
+      "detection": {
+        "assistive_technology": [
+          {
+            "description": "With a touch device or touch emulation, activate the smallest and most tightly spaced controls and confirm the intended control responds.\n",
+            "expected": null,
+            "id": "target-touch-activation"
+          }
+        ],
+        "automated_rules": [
+          {
+            "barrier_ids": [
+              "target-too-small",
+              "target-spacing-insufficient"
+            ],
+            "engine": "axe-core",
+            "limitations": "Evaluates targets in the scanned viewport and state. It can miss targets hidden behind menus, targets that only appear on hover, and magnification-specific overlap. Review incomplete results manually.\n",
+            "rule_id": "target-size",
+            "url": "https://dequeuniversity.com/rules/axe/4.11/target-size"
+          }
+        ],
+        "behavioral": [
+          {
+            "assertion": "Each target meets the chosen size or spacing threshold, or its documented exception is recorded.",
+            "automation_status": "documented-only",
+            "description": "Measure the rendered bounding box and spacing of every interactive target at the default viewport and at a narrow touch viewport.\n",
+            "id": "target-measure"
+          },
+          {
+            "assertion": "Targets do not overlap and remain individually operable.",
+            "automation_status": "documented-only",
+            "description": "At 200% zoom and a 320 CSS-pixel viewport, confirm targets remain distinct and adjacent controls do not overlap.\n",
+            "id": "target-zoom"
+          }
+        ]
+      },
+      "enhancements": [
+        {
+          "level": "AAA",
+          "recommendation": "Provide pointer targets at least 44 by 44 CSS pixels for frequently used controls, accounting for the criterion's documented exceptions.\n",
+          "status": "opportunity",
+          "wcag": "2.5.5"
+        },
+        {
+          "level": "AAA",
+          "recommendation": "When increasing target size, also provide a focus indicator with sufficient area and contrast.\n",
+          "status": "opportunity",
+          "wcag": "2.4.13"
+        }
+      ],
+      "id": "target-size",
+      "platform": [
+        "web"
+      ],
+      "relationships": [
+        {
+          "strength": "exact",
+          "target": "wcag:2.5.8",
+          "type": "addresses"
+        },
+        {
+          "strength": "partial",
+          "target": "axe-core:target-size",
+          "type": "detected-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "w3c-technique:C42",
+          "type": "informed-by"
+        },
+        {
+          "strength": "contextual",
+          "target": "w3c-technique:C44",
+          "type": "informed-by"
+        },
+        {
+          "strength": "partial",
+          "target": "behavioral:target-measure",
+          "type": "verified-by"
+        },
+        {
+          "strength": "exact",
+          "target": "wcag:2.5.5",
+          "type": "enhancement"
+        }
+      ],
+      "repair_options": [
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "native-css-target-size",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "native-platform",
+          "title": "Increase the target with padding, min-size, and spacing",
+          "verification_status": "source-reviewed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "existing-project-target-token",
+          "last_verified": null,
+          "platforms": [],
+          "strategy": "existing-project-component",
+          "title": "Correct the project's control size or spacing tokens",
+          "verification_status": "proposed"
+        },
+        {
+          "dependencies": [],
+          "frameworks": [],
+          "id": "established-target-technique",
+          "last_verified": "2026-12-08",
+          "platforms": [
+            "web"
+          ],
+          "strategy": "established-upstream-pattern",
+          "title": "Apply the WCAG target-size techniques",
+          "verification_status": "source-reviewed"
+        }
+      ],
+      "requirements": {
+        "act_rules": [],
+        "techniques": [
+          {
+            "id": "C42",
+            "title": "Using min-height and min-width on target container to ensure sufficient target spacing",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C42"
+          },
+          {
+            "id": "C44",
+            "title": "Using CSS to ensure targets are at least 44 by 44 CSS pixels",
+            "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C44"
+          }
+        ],
+        "wcag": [
+          {
+            "id": "2.5.8",
+            "relationship": "primary"
+          },
+          {
+            "id": "1.4.10",
+            "relationship": "contextual"
+          },
+          {
+            "id": "2.5.5",
+            "relationship": "contextual"
+          }
+        ]
+      },
+      "review": {
+        "last_verified": "2026-12-08",
+        "status": "source-reviewed"
+      },
+      "title": "Pointer target size",
+      "upstream": [
+        {
+          "id": "component-target-upstream",
+          "opportunity": "If a component library's default control is too small, contribute a size or spacing fix so every consumer benefits rather than overriding the control locally.\n",
+          "owner": "The component library maintainer",
+          "references": [],
+          "status": "identified"
+        }
+      ]
+    }
+  ],
+  "repair_schema_version": "1.0",
+  "repository": "mgifford/ACCESSIBILITY.md",
+  "schema_version": "1.1.0",
+  "source_url": "https://raw.githubusercontent.com/mgifford/ACCESSIBILITY.md/main/examples/repair-catalogue/generated/repair-patterns/catalogue.json"
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "wcag-spine-skill-wcag-mappings",
+  "note": "Explicit skill-to-success-criterion mappings copied from the canonical 'Beyond AA Cross-Repository Change Inventory' in mgifford/ACCESSIBILITY.md. The inventory is a planning record: it states the proposed mappings and does not by itself prove that a skill implements them. These edges are therefore imported as candidates that require human review. They are not inferred from skill names.",
+  "source": {
+    "name": "ACCESSIBILITY.md — Beyond AA cross-repository change inventory",
+    "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/docs/BEYOND_AA_SYNC_INVENTORY.md",
+    "source_revision": "accessibility-md-main-at-refresh",
+    "method": "source-import"
+  },
+  "mappings": [
+    {
+      "skill": "color-contrast",
+      "section": "`color-contrast`",
+      "criteria": ["1.4.6", "1.4.3", "1.4.11", "2.4.13"]
+    },
+    {
+      "skill": "keyboard",
+      "section": "`keyboard`",
+      "criteria": ["2.1.3", "2.4.12", "2.4.13", "2.4.7", "2.4.11"]
+    },
+    {
+      "skill": "touch-pointer",
+      "section": "`touch-pointer`",
+      "criteria": ["2.5.5", "2.5.6", "2.5.8"]
+    },
+    {
+      "skill": "navigation",
+      "section": "`navigation`",
+      "criteria": ["1.3.6", "2.4.8", "2.4.9", "2.4.10", "3.2.5"]
+    },
+    {
+      "skill": "anchor-links",
+      "section": "`anchor-links`",
+      "criteria": ["2.3.3", "2.4.8", "2.4.9", "2.4.12", "2.4.13"]
+    },
+    {
+      "skill": "content-design",
+      "section": "`content-design`",
+      "criteria": ["1.4.9", "2.4.9", "2.4.10", "3.1.3", "3.1.4", "3.1.5", "3.1.6"]
+    },
+    {
+      "skill": "plain-language",
+      "section": "`plain-language`",
+      "criteria": ["3.1.3", "3.1.4", "3.1.5", "3.1.6"]
+    },
+    {
+      "skill": "forms",
+      "section": "`forms`",
+      "criteria": ["1.3.6", "2.2.5", "2.2.6", "3.3.5", "3.3.6", "3.3.9", "2.5.5"]
+    },
+    {
+      "skill": "user-personalization",
+      "section": "`user-personalization`",
+      "criteria": ["1.4.6", "1.4.8", "2.2.4", "2.3.3", "2.5.6"]
+    },
+    {
+      "skill": "light-dark-mode",
+      "section": "`light-dark-mode`",
+      "criteria": ["1.4.6", "1.4.8", "1.4.9", "2.4.13"]
+    },
+    {
+      "skill": "audio-video",
+      "section": "`audio-video`",
+      "criteria": ["1.2.6", "1.2.7", "1.2.8", "1.2.9", "1.4.7"]
+    },
+    {
+      "skill": "manual-testing",
+      "section": "`manual-testing`",
+      "criteria": ["1.4.6", "1.4.8", "2.2.5", "2.2.6", "2.3.3", "2.4.8", "2.4.9", "2.4.10", "2.4.12", "2.4.13", "2.5.5", "3.1.3", "3.1.4", "3.3.5", "3.3.6", "3.3.9"]
+    },
+    {
+      "skill": "behavioral-a11y",
+      "section": "`behavioral-a11y`",
+      "criteria": ["1.4.8", "2.2.5", "2.3.3", "2.4.12", "2.4.13", "2.5.5", "2.5.6", "3.3.6", "3.3.9"]
+    },
+    {
+      "skill": "axe-rules",
+      "section": "`axe-rules`",
+      "criteria": ["1.4.6", "2.4.9", "2.2.4", "3.2.5"]
+    },
+    {
+      "skill": "ci-cd",
+      "section": "`ci-cd`",
+      "criteria": ["1.4.6", "2.4.9", "2.2.4", "3.2.5"]
+    }
+  ]
+}

@@ -1,0 +1,944 @@
+{
+  "commit": "72ae72097aefab2842a9a93279656dcb2e1ab312",
+  "generated": "2026-12-08",
+  "repository": "w3c/wcag-act-rules",
+  "rules": [
+    {
+      "id": "047fe0",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Document has heading for non-repeated content",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/047fe0/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "09o5cg",
+      "requirements": {
+        "1.4.3": "secondary",
+        "1.4.6": "primary"
+      },
+      "status": "approved",
+      "title": "Text has enhanced contrast",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/09o5cg/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "0ssw9k",
+      "requirements": {
+        "2.1.1": "primary",
+        "2.1.3": "primary"
+      },
+      "status": "approved",
+      "title": "Scrollable content can be reached with sequential focus navigation",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/0ssw9k/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "0va7u6",
+      "requirements": {
+        "1.4.5": "primary",
+        "1.4.9": "secondary"
+      },
+      "status": "approved",
+      "title": "HTML images contain no text",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/0va7u6/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "1a02b0",
+      "requirements": {
+        "1.2.1": "secondary",
+        "1.2.8": "primary",
+        "1.3.1": "secondary"
+      },
+      "status": "proposed",
+      "title": "Audio and visuals of video element have transcript",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/1a02b0/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "1ea59c",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Video element visual content has audio description",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/1ea59c/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "1ec09b",
+      "requirements": {
+        "1.2.5": "primary"
+      },
+      "status": "proposed",
+      "title": "Video element visual content has strict accessible alternative",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/1ec09b/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "23a2a8",
+      "requirements": {
+        "1.1.1": "primary"
+      },
+      "status": "approved",
+      "title": "Image has non-empty accessible name",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/23a2a8/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "24afc2",
+      "requirements": {
+        "1.4.12": "primary"
+      },
+      "status": "approved",
+      "title": "Important letter spacing in style attributes is wide enough",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/24afc2/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "2779a5",
+      "requirements": {
+        "2.4.2": "primary"
+      },
+      "status": "approved",
+      "title": "HTML page has non-empty title",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/2779a5/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "2eb176",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Audio element content has transcript",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/2eb176/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "2ee8b8",
+      "requirements": {
+        "2.5.3": "primary"
+      },
+      "status": "proposed",
+      "title": "Visible label is part of accessible name",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/2ee8b8/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "2t702h",
+      "requirements": {
+        "4.1.2": "primary"
+      },
+      "status": "approved",
+      "title": "Summary element has non-empty accessible name",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/2t702h/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "307n5z",
+      "requirements": {
+        "4.1.2": "primary"
+      },
+      "status": "approved",
+      "title": "Element with presentational children has no focusable content",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/307n5z/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "36b590",
+      "requirements": {
+        "3.3.1": "primary"
+      },
+      "status": "proposed",
+      "title": "Error message describes invalid form field value",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/36b590/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "3e12e1",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Block of repeated content is collapsible",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/3e12e1/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "3ea0c8",
+      "requirements": {
+        "4.1.1": "primary"
+      },
+      "status": "deprecated",
+      "title": "Id attribute value is unique",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/3ea0c8/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "46ca7f",
+      "requirements": {
+        "1.1.1": "secondary"
+      },
+      "status": "approved",
+      "title": "Element marked as decorative is not exposed",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/46ca7f/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "4b1c6c",
+      "requirements": {
+        "4.1.2": "primary"
+      },
+      "status": "proposed",
+      "title": "Iframe elements with identical accessible names have equivalent purpose",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/4b1c6c/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "4c31df",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Audio or video element that plays automatically has a control mechanism",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/4c31df/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "4e8ab6",
+      "requirements": {
+        "1.3.1": "secondary",
+        "4.1.2": "secondary"
+      },
+      "status": "approved",
+      "title": "Element with role attribute has required states and properties",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/4e8ab6/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "59796f",
+      "requirements": {
+        "1.1.1": "primary",
+        "4.1.2": "primary"
+      },
+      "status": "approved",
+      "title": "Image button has non-empty accessible name",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/59796f/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "59br37",
+      "requirements": {
+        "1.4.4": "primary"
+      },
+      "status": "proposed",
+      "title": "Zoomed text node is not clipped with CSS overflow",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/59br37/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "5b7ae0",
+      "requirements": {
+        "3.1.1": "primary"
+      },
+      "status": "deprecated",
+      "title": "HTML page lang and xml:lang attributes have matching values",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/5b7ae0/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "5c01ea",
+      "requirements": {
+        "1.3.1": "secondary",
+        "4.1.2": "secondary"
+      },
+      "status": "proposed",
+      "title": "ARIA state or property is permitted",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/5c01ea/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "5effbb",
+      "requirements": {
+        "2.4.4": "primary",
+        "2.4.9": "secondary"
+      },
+      "status": "proposed",
+      "title": "Link in context is descriptive",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/5effbb/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "5f99a7",
+      "requirements": {
+        "1.3.1": "secondary",
+        "4.1.2": "secondary"
+      },
+      "status": "approved",
+      "title": "ARIA attribute is defined in WAI-ARIA",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/5f99a7/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "674b10",
+      "requirements": {
+        "1.3.1": "secondary",
+        "4.1.2": "secondary"
+      },
+      "status": "approved",
+      "title": "Role attribute has valid value",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/674b10/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "6a7281",
+      "requirements": {
+        "1.3.1": "secondary",
+        "4.1.2": "secondary"
+      },
+      "status": "approved",
+      "title": "ARIA state or property has valid value",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/6a7281/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "6cfa84",
+      "requirements": {
+        "4.1.2": "primary"
+      },
+      "status": "approved",
+      "title": "Element with aria-hidden has no content in sequential focus navigation",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/6cfa84/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "73f2c2",
+      "requirements": {
+        "1.3.5": "primary"
+      },
+      "status": "approved",
+      "title": "Autocomplete attribute has valid value",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/73f2c2/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "7677a9",
+      "requirements": {
+        "2.5.4": "primary"
+      },
+      "status": "proposed",
+      "title": "Device motion based changes to the content can also be created from the user interface",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/7677a9/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "78fd32",
+      "requirements": {
+        "1.4.12": "primary"
+      },
+      "status": "approved",
+      "title": "Important line height in style attributes is wide enough",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/78fd32/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "7d6734",
+      "requirements": {
+        "1.1.1": "primary"
+      },
+      "status": "approved",
+      "title": "SVG element with explicit role has non-empty accessible name",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/7d6734/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "80af7b",
+      "requirements": {
+        "2.1.2": "primary"
+      },
+      "status": "proposed",
+      "title": "Focusable element has no keyboard trap",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/80af7b/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "80f0bf",
+      "requirements": {
+        "1.4.2": "primary"
+      },
+      "status": "proposed",
+      "title": "Audio or video element avoids automatically playing audio",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/80f0bf/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "8fc3b6",
+      "requirements": {
+        "1.1.1": "primary"
+      },
+      "status": "approved",
+      "title": "Object element rendering non-text content has non-empty accessible name",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/8fc3b6/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "97a4e1",
+      "requirements": {
+        "4.1.2": "primary"
+      },
+      "status": "approved",
+      "title": "Button has non-empty accessible name",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "9bd38c",
+      "requirements": {
+        "1.3.3": "primary"
+      },
+      "status": "proposed",
+      "title": "Content has alternative for visual reference",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/9bd38c/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "9e45ec",
+      "requirements": {
+        "1.4.12": "primary"
+      },
+      "status": "approved",
+      "title": "Important word spacing in style attributes is wide enough",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/9e45ec/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "9eb3f6",
+      "requirements": {
+        "1.1.1": "primary"
+      },
+      "status": "deprecated",
+      "title": "Image filename is accessible name for image",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/9eb3f6/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "a1b64e",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Focusable element has no keyboard trap via standard navigation",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/a1b64e/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "a25f45",
+      "requirements": {
+        "1.3.1": "primary"
+      },
+      "status": "approved",
+      "title": "Headers attribute specified on a cell refers to cells in the same table element",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/a25f45/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "aaa1bf",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Audio or video element that plays automatically has no audio that lasts more than 3 seconds",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/aaa1bf/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "ab4d13",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Video element content is media alternative for text",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/ab4d13/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "ac7dc6",
+      "requirements": {},
+      "status": "deprecated",
+      "title": "Video element visual-only content has description track",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/ac7dc6/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "afb423",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Audio element content is media alternative for text",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/afb423/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "afw4f7",
+      "requirements": {
+        "1.4.3": "primary",
+        "1.4.6": "secondary"
+      },
+      "status": "approved",
+      "title": "Text has minimum contrast",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/afw4f7/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "aizyf1",
+      "requirements": {
+        "2.4.9": "primary"
+      },
+      "status": "proposed",
+      "title": "Link is descriptive",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/aizyf1/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "akn7bn",
+      "requirements": {
+        "2.1.1": "primary",
+        "2.1.3": "primary"
+      },
+      "status": "approved",
+      "title": "Iframe with interactive elements is not excluded from tab-order",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/akn7bn/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "b20e66",
+      "requirements": {
+        "2.4.9": "primary"
+      },
+      "status": "proposed",
+      "title": "Links with identical accessible names have equivalent purpose",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/b20e66/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "b33eff",
+      "requirements": {
+        "1.3.4": "primary"
+      },
+      "status": "approved",
+      "title": "Orientation of the page is not restricted using CSS transforms",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/b33eff/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "b40fd1",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Document has a landmark with non-repeated content",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/b40fd1/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "b49b2e",
+      "requirements": {
+        "2.4.6": "primary"
+      },
+      "status": "proposed",
+      "title": "Heading is descriptive",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/b49b2e/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "b4f0c3",
+      "requirements": {
+        "1.4.10": "secondary",
+        "1.4.4": "primary"
+      },
+      "status": "approved",
+      "title": "Meta viewport allows for zoom",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/b4f0c3/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "b5c3f8",
+      "requirements": {
+        "3.1.1": "primary"
+      },
+      "status": "approved",
+      "title": "HTML page has lang attribute",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/b5c3f8/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "bc4a75",
+      "requirements": {
+        "1.3.1": "primary"
+      },
+      "status": "proposed",
+      "title": "ARIA required owned elements",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/bc4a75/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "bc659a",
+      "requirements": {
+        "2.2.1": "primary",
+        "2.2.4": "secondary",
+        "3.2.5": "secondary"
+      },
+      "status": "approved",
+      "title": "Meta element has no refresh delay",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/bc659a/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "bf051a",
+      "requirements": {
+        "3.1.1": "primary"
+      },
+      "status": "approved",
+      "title": "HTML page lang attribute has valid language tag",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/bf051a/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "bisz58",
+      "requirements": {
+        "2.2.1": "secondary",
+        "2.2.4": "primary",
+        "3.2.5": "primary"
+      },
+      "status": "approved",
+      "title": "Meta element has no refresh delay (no exception)",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/bisz58/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "c249d5",
+      "requirements": {
+        "2.5.4": "primary"
+      },
+      "status": "proposed",
+      "title": "Device motion based changes to the content can be disabled",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/c249d5/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "c3232f",
+      "requirements": {
+        "1.2.1": "primary"
+      },
+      "status": "proposed",
+      "title": "Video element visual-only content has accessible alternative",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/c3232f/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "c487ae",
+      "requirements": {
+        "1.1.1": "secondary",
+        "2.4.4": "primary",
+        "2.4.9": "primary",
+        "4.1.2": "primary"
+      },
+      "status": "approved",
+      "title": "Link has non-empty accessible name",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/c487ae/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "c4a8a4",
+      "requirements": {
+        "2.4.2": "primary"
+      },
+      "status": "approved",
+      "title": "HTML page title is descriptive",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/c4a8a4/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "c5a4ea",
+      "requirements": {
+        "1.2.3": "primary",
+        "1.2.5": "secondary",
+        "1.2.8": "secondary"
+      },
+      "status": "proposed",
+      "title": "Video element visual content has accessible alternative",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/c5a4ea/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "cae760",
+      "requirements": {
+        "4.1.2": "primary"
+      },
+      "status": "proposed",
+      "title": "Iframe element has non-empty accessible name",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/cae760/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "cc0f0a",
+      "requirements": {
+        "2.4.6": "primary"
+      },
+      "status": "proposed",
+      "title": "Form field label is descriptive",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/cc0f0a/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "cf77f2",
+      "requirements": {
+        "2.4.1": "primary"
+      },
+      "status": "proposed",
+      "title": "Bypass Blocks of Repeated Content",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/cf77f2/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "d0f69e",
+      "requirements": {
+        "1.3.1": "primary"
+      },
+      "status": "proposed",
+      "title": "Table header cell has assigned cells",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/d0f69e/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "d7ba54",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Video element visual-only content has audio track alternative",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/d7ba54/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "de46e4",
+      "requirements": {
+        "3.1.2": "primary"
+      },
+      "status": "approved",
+      "title": "Element with lang attribute has valid language tag",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/de46e4/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "e086e5",
+      "requirements": {
+        "1.3.1": "secondary",
+        "2.5.3": "secondary",
+        "4.1.2": "primary"
+      },
+      "status": "approved",
+      "title": "Form field has non-empty accessible name",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/e086e5/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "e6952f",
+      "requirements": {
+        "4.1.1": "primary"
+      },
+      "status": "deprecated",
+      "title": "Attribute is not duplicated",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/e6952f/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "e7aa44",
+      "requirements": {
+        "1.2.1": "primary"
+      },
+      "status": "proposed",
+      "title": "Audio element content has text alternative",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/e7aa44/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "e88epe",
+      "requirements": {
+        "1.1.1": "primary"
+      },
+      "status": "proposed",
+      "title": "Image not in the accessibility tree is decorative",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/e88epe/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "eac66b",
+      "requirements": {
+        "1.2.2": "primary"
+      },
+      "status": "proposed",
+      "title": "Video element auditory content has accessible alternative",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/eac66b/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "ebe86a",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Focusable element has no keyboard trap via non-standard navigation",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/ebe86a/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "ee13b5",
+      "requirements": {
+        "1.2.1": "secondary",
+        "1.3.1": "secondary"
+      },
+      "status": "proposed",
+      "title": "Video element visual-only content has transcript",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/ee13b5/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "efbfc7",
+      "requirements": {
+        "2.2.2": "primary"
+      },
+      "status": "proposed",
+      "title": "Text content that changes automatically can be paused, stopped or hidden",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/efbfc7/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "f196ce",
+      "requirements": {},
+      "status": "deprecated",
+      "title": "Video element visual content has description track",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/f196ce/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "f51b46",
+      "requirements": {
+        "1.2.1": "secondary"
+      },
+      "status": "proposed",
+      "title": "Video element auditory content has captions",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/f51b46/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "fd26cf",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Video element visual-only content is media alternative for text",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/fd26cf/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "fd3a94",
+      "requirements": {
+        "2.4.4": "primary",
+        "2.4.9": "secondary"
+      },
+      "status": "proposed",
+      "title": "Links with identical accessible names and same context serve equivalent purpose",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/fd3a94/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "ff89c9",
+      "requirements": {
+        "1.3.1": "primary"
+      },
+      "status": "proposed",
+      "title": "ARIA required context role",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/ff89c9/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "ffbc54",
+      "requirements": {
+        "2.1.4": "primary"
+      },
+      "status": "proposed",
+      "title": "No keyboard shortcut uses only printable characters",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/ffbc54/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "ffd0e9",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Heading has non-empty accessible name",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/ffd0e9/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "in6db8",
+      "requirements": {
+        "1.3.1": "secondary",
+        "4.1.2": "secondary"
+      },
+      "status": "deprecated",
+      "title": "ARIA required ID references exist",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/in6db8/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "kb1m8s",
+      "requirements": {
+        "1.3.1": "secondary"
+      },
+      "status": "proposed",
+      "title": "ARIA global properties not used where prohibited",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/kb1m8s/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "m6b1q3",
+      "requirements": {
+        "4.1.2": "primary"
+      },
+      "status": "approved",
+      "title": "Menuitem has non-empty accessible name",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/m6b1q3/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "off6ek",
+      "requirements": {
+        "3.1.2": "primary"
+      },
+      "status": "proposed",
+      "title": "HTML element language subtag matches language",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/off6ek/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "oj04fd",
+      "requirements": {
+        "2.4.7": "primary"
+      },
+      "status": "approved",
+      "title": "Element in sequential focus order has visible focus",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/oj04fd/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "qt1vmo",
+      "requirements": {
+        "1.1.1": "primary"
+      },
+      "status": "approved",
+      "title": "Image accessible name is descriptive",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/qt1vmo/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "ucwvc8",
+      "requirements": {
+        "3.1.1": "primary"
+      },
+      "status": "proposed",
+      "title": "HTML page language subtag matches default language",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/ucwvc8/",
+      "wcag_techniques": []
+    },
+    {
+      "id": "ye5d6e",
+      "requirements": {},
+      "status": "proposed",
+      "title": "Document has an instrument to move focus to non-repeated content",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/ye5d6e/",
+      "wcag_techniques": []
+    }
+  ],
+  "schema_version": "1.1.0",
+  "source_url": "https://raw.githubusercontent.com/w3c/wcag-act-rules/main/wcag-mapping.json"
+}

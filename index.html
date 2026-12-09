@@ -143,6 +143,15 @@
       aria-controls="coverage-view"
       title="Understand automation coverage gaps — which Success Criteria have full, partial, or no automated test rules"
     >Coverage</button>
+    <button
+      class="tab-btn"
+      role="tab"
+      aria-selected="false"
+      data-view="explore"
+      id="tab-explore"
+      aria-controls="explore-view"
+      title="Start from a testing rule, skill, role, task or verification method and navigate its relationships in both directions"
+    >Explore</button>
   </div>
   <p id="view-description" class="view-description" role="status" aria-live="polite" hidden></p>
 
@@ -206,6 +215,16 @@
       <!-- Coverage analysis injected by app.js -->
     </section>
 
+    <!-- Explore view: reverse navigation from any entity -->
+    <section
+      id="explore-view"
+      aria-labelledby="tab-explore"
+      role="tabpanel"
+      hidden
+    >
+      <!-- Entity picker and relationship detail injected by app.js -->
+    </section>
+
     <!-- Checklist view (single SC; shown via #checklist/NNN deep-link) -->
     <section
       id="checklist-view"
@@ -254,6 +273,7 @@
   <!-- ================================================================ -->
   <!-- Scripts                                                           -->
   <!-- ================================================================ -->
+  <script src="assets/js/tt-map.js"></script>
   <script src="assets/js/app.js"></script>
 
 </body>

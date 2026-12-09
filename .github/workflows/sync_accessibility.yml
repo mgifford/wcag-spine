@@ -30,11 +30,24 @@ jobs:
       - name: Run data sync script
         run: python scripts/sync_data.py
 
-      - name: Commit updated master_spine.json
+      - name: Refresh relationship snapshots
+        run: python scripts/sync_relationships.py --refresh-sources
+        # A refresh failure keeps the previous snapshots and records the error;
+        # it does not erase the last known good relationship dataset.
+
+      - name: Validate relationship graph
+        run: python scripts/validate_relationships.py
+
+      - name: Run Python tests
+        run: |
+          python -m pip install --quiet pytest
+          python -m pytest -q
+
+      - name: Commit updated data
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: auto-sync accessibility data [skip ci]"
-          file_pattern: data/master_spine.json
+          file_pattern: "data/**"
           commit_user_name: "github-actions[bot]"
           commit_user_email: "github-actions[bot]@users.noreply.github.com"
 

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "wcag-spine-verification-methods",
+  "note": "Project-curated capability registry. It records what a tool or method can help a person do. It does not establish WCAG coverage, and it is not a substitute for human judgement or testing with disabled people. Every association in this file is a navigation aid with status 'candidate' until a maintainer reviews it.",
+  "source": {
+    "name": "WCAG Spine curated registry",
+    "url": "https://github.com/mgifford/wcag-spine/blob/main/data/sources/verification-methods.json",
+    "source_revision": "wcag-spine-main",
+    "method": "manual-curation"
+  },
+  "methods": [
+    {
+      "id": "method:keyboard-only",
+      "label": "Keyboard-only assessment",
+      "url": "https://www.w3.org/WAI/test-evaluate/preliminary/#keyboard",
+      "capability": "Operate the interface without a pointing device, checking reachability, order, visible focus, and traps.",
+      "does_not_establish": "That the interface is usable by every keyboard or switch-device user, or that the focus indicator meets an enhanced criterion.",
+      "related_sc": ["2.1.1", "2.1.2", "2.1.3", "2.4.3", "2.4.7", "2.4.11"]
+    },
+    {
+      "id": "method:screen-reader-assessment",
+      "label": "Screen reader assessment",
+      "url": "https://www.w3.org/WAI/test-evaluate/preliminary/#screen-reader",
+      "capability": "Navigate by headings, landmarks, forms, and reading order with a screen reader; check names, roles, states, and announcements.",
+      "does_not_establish": "That every screen reader and browser combination behaves the same way, or that the announced meaning is useful in context.",
+      "related_sc": ["1.1.1", "1.3.1", "2.4.2", "2.4.6", "4.1.2", "4.1.3"]
+    },
+    {
+      "id": "method:reflow-check",
+      "label": "Reflow and text-spacing check",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+      "capability": "Inspect content at 320 CSS pixels wide and with increased text spacing for loss of information or functionality.",
+      "does_not_establish": "That the reading order or the resulting layout is usable for every magnification user.",
+      "related_sc": ["1.4.4", "1.4.10", "1.4.12"]
+    },
+    {
+      "id": "method:focus-visibility-check",
+      "label": "Focus visibility check",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+      "capability": "Tab through interactive controls and observe whether a visible focus indicator is present and not obscured by author content.",
+      "does_not_establish": "That the indicator is visible for every user, in every theme, or under forced colors without a separate check.",
+      "related_sc": ["2.4.7", "2.4.11", "2.4.12", "2.4.13"]
+    },
+    {
+      "id": "method:contrast-measurement",
+      "label": "Contrast measurement",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "capability": "Measure foreground/background and boundary contrast against the WCAG 2.x ratio thresholds.",
+      "does_not_establish": "That text is legible for a particular low-vision user, that anti-aliasing is harmless, or that color is not the only cue.",
+      "related_sc": ["1.4.3", "1.4.6", "1.4.11", "2.4.13"]
+    },
+    {
+      "id": "method:usability-evaluation",
+      "label": "Human usability evaluation",
+      "url": "https://www.w3.org/WAI/test-evaluate/involving-users/",
+      "capability": "Observe people with disabilities completing realistic tasks to find barriers that rules and checklists cannot express.",
+      "does_not_establish": "A conformance result on its own. Findings need scoping, evidence, and review against the requirements.",
+      "related_sc": []
+    },
+    {
+      "id": "method:automated-rule-scan",
+      "label": "Automated rule scan",
+      "url": "https://www.w3.org/WAI/test-evaluate/tools/selecting-tools/",
+      "capability": "Execute published rules against rendered content and report deterministic pass, fail, or incomplete results.",
+      "does_not_establish": "Conformance. Automated rules cover a limited set of testable conditions and cannot judge meaning or usability.",
+      "related_sc": []
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool:playwright",
+      "label": "Playwright",
+      "url": "https://playwright.dev/docs/accessibility-testing",
+      "capability": "Drive a real browser, send keyboard events, inspect the accessibility tree, and assert on rendered behavior.",
+      "does_not_establish": "That the assertions are sufficient. A passing Playwright test only establishes what that test checks.",
+      "supports": ["method:keyboard-only", "method:automated-rule-scan"]
+    },
+    {
+      "id": "tool:guidepup",
+      "label": "Guidepup",
+      "url": "https://github.com/guidepup/guidepup",
+      "capability": "Automate screen reader interaction (for example VoiceOver or NVDA) as part of a scripted test.",
+      "does_not_establish": "That every relevant screen reader behavior or user experience has been tested. Automation scope is limited to the scripted steps.",
+      "supports": ["method:screen-reader-assessment"]
+    },
+    {
+      "id": "tool:axe-core",
+      "label": "axe-core",
+      "url": "https://github.com/dequelabs/axe-core",
+      "capability": "Execute axe-core rules and report violations and incomplete results with rule identifiers.",
+      "does_not_establish": "That a clean scan means the page is accessible, or that axe-core rules cover the associated success criteria in full.",
+      "supports": ["method:automated-rule-scan"]
+    }
+  ]
+}

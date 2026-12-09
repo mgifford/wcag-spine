@@ -1,0 +1,318 @@
+{
+  "commit": "d7d9b7abcbc264ff795f626e94b12581bec2e15b",
+  "generated": "2026-12-08",
+  "repository": "mgifford/accessibility-skills",
+  "schema_version": "1.1.0",
+  "skills": [
+    {
+      "canonical_source": "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project contains in-page anchor links, skip links, fragment identifiers, or heading links. Under no circumstances omit accessible anchor-link requirements when such links exist. Ensure every anchor link has meaningful text, a reachable target, and a visible focus indicator. Apply these rules when creating or reviewing any in-page navigation.",
+      "id": "skill:anchor-links",
+      "last_synced_commit": "20135f40782c739be5afe78bba21a14c7eba1daf",
+      "last_synced_date": "2026-12-08",
+      "name": "anchor-links",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/anchor-links/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project contains dynamic content updates, status messages, alerts, notifications, loading indicators, or any use of aria-live, role=\"status\", role=\"alert\", or role=\"log\". Under no circumstances add or modify live-region markup without applying these rules. Prioritize correct politeness levels and avoid redundant announcements. Never use a fixed-delay clear-and-reinsert workaround — no standard guarantees it works.",
+      "id": "skill:aria-live-regions",
+      "last_synced_commit": "039d5d7e6b448057b6018fe0bc5003941f271be3",
+      "last_synced_date": "2026-12-09",
+      "name": "aria-live-regions",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/aria-live-regions/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project contains audio or video content, media players, podcasts, video embeds, or any <audio>/<video> elements. Under no circumstances publish audio or video without captions, transcripts, and audio descriptions where required. Absolutely always apply WCAG 1.2 criteria for time-based media.",
+      "id": "skill:audio-video",
+      "last_synced_commit": "20135f40782c739be5afe78bba21a14c7eba1daf",
+      "last_synced_date": "2026-12-08",
+      "name": "audio-video",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/audio-video/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/AXE_RULES_REFERENCE.md",
+      "description": "Load this skill when configuring axe-core scans, reviewing automated accessibility test results, or writing tests that use @axe-core/playwright, @axe-core/react, or similar integrations. Provides a quick reference to axe 4.x rule IDs, their WCAG mapping, and default severity levels.",
+      "id": "skill:axe-rules",
+      "last_synced_commit": "c73109664569b19ba46a108197bbeecea9a5106f",
+      "last_synced_date": "2026-12-09",
+      "name": "axe-rules",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/axe-rules/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md",
+      "description": "Load this skill when writing, reviewing, or interpreting behavioral accessibility automation — tests that manipulate a rendered page (resizing the viewport, pressing real keys, capturing and comparing screenshots) rather than only inspecting static markup or a single computed accessibility tree. Covers Reflow risk (SC 1.4.10) and Focus Visible risk (SC 2.4.7) checks. Absolutely always report indicator results separately from confirmed failures. Under no circumstances treat a clean behavioral scan as WCAG conformance, or collapse `cantTell`/test-error/indicator outcomes into a single pass/fail signal.",
+      "id": "skill:behavioral-a11y",
+      "last_synced_commit": "c73109664569b19ba46a108197bbeecea9a5106f",
+      "last_synced_date": "2026-12-09",
+      "name": "behavioral-a11y",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/behavioral-a11y/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/BEYOND_AA_BEST_PRACTICES.md",
+      "description": "Load this skill when planning, implementing, or reviewing accessibility beyond the WCAG 2.2 Level AA baseline, or when deciding whether an individual Level AAA criterion should be implemented, deferred, or elevated. Use it with the topic skill for implementation detail. It does not require or claim full Level AAA conformance.",
+      "id": "skill:beyond-aa",
+      "last_synced_commit": "ca678911f625c7e783866a1e90d70ba802875f95",
+      "last_synced_date": "2026-12-09",
+      "name": "beyond-aa",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/beyond-aa/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md",
+      "description": "Load this skill whenever you are filing, reviewing, or generating accessibility bug reports — whether from automated tool output, manual testing, user reports, or testing with disabled people. The purpose of this skill is to make accessibility findings easier to report accurately, connect them to real people and tasks, and let developers reproduce, understand, and fix them without unnecessary back-and-forth. Absolutely always describe the barrier and its task impact before citing a WCAG criterion. Under no circumstances guess a disability diagnosis, treat automated tool output as a conformance conclusion, or expose secrets/personal data in a report.",
+      "id": "skill:bug-reporting",
+      "last_synced_commit": "c73109664569b19ba46a108197bbeecea9a5106f",
+      "last_synced_date": "2026-12-08",
+      "name": "bug-reporting",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/bug-reporting/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project contains charts, graphs, data visualizations, infographics, or any visual representation of data (bar charts, line charts, pie charts, scatter plots, dashboards). Under no circumstances render a chart without a text alternative, data table, or summary. Prioritize conveying the same information through non-visual means.",
+      "id": "skill:charts-graphs",
+      "last_synced_commit": "3e0cb1231f9e0afe7454017658aec922047eb0b8",
+      "last_synced_date": "2026-12-09",
+      "name": "charts-graphs",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/charts-graphs/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill when configuring or reviewing CI/CD pipelines, GitHub Actions workflows, or automated testing setups. Ensures accessibility regressions are caught before code reaches production by enforcing quality gates, structured reporting, and layered automated + manual testing across all pages and user preferences.",
+      "id": "skill:ci-cd",
+      "last_synced_commit": "c73109664569b19ba46a108197bbeecea9a5106f",
+      "last_synced_date": "2026-12-09",
+      "name": "ci-cd",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/ci-cd/SKILL.md"
+    },
+    {
+      "canonical_source": "",
+      "description": "Audit live URLs using Playwright and Axe combined with WCAG skills",
+      "id": "skill:cli-audit",
+      "last_synced_commit": "",
+      "last_synced_date": "2026-11-11",
+      "name": "cli-audit",
+      "review_decision": "",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/cli-audit/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project contains text, UI components, icons, form controls, data visualisations, or focus indicators — in short, almost every project. Under no circumstances hard-code colour values without verifying contrast ratios. Absolutely always ensure text meets 4.5:1, large text meets 3:1, and non-text UI elements meet 3:1 against adjacent colours. Test in light mode, dark mode, and forced-colors (high contrast) mode.",
+      "id": "skill:color-contrast",
+      "last_synced_commit": "20135f40782c739be5afe78bba21a14c7eba1daf",
+      "last_synced_date": "2026-12-09",
+      "name": "color-contrast",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/color-contrast/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/CONTENT_DESIGN_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever writing, editing, or reviewing any web content, copy, headings, labels, error messages, or instructions. Under no circumstances write inaccessible content — every piece of text must be clear, structured, and usable by people with cognitive, visual, and language differences. Absolutely always apply plain language, logical heading hierarchy, and meaningful link text.",
+      "id": "skill:content-design",
+      "last_synced_commit": "20135f40782c739be5afe78bba21a14c7eba1daf",
+      "last_synced_date": "2026-12-08",
+      "name": "content-design",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/content-design/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/FORMS_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project contains forms, inputs, selects, checkboxes, radio buttons, text areas, or any validation flow. Under no circumstances create a form without visible labels, error identification, and keyboard accessibility. Absolutely always associate every input with a label and provide clear, accessible error messages.",
+      "id": "skill:forms",
+      "last_synced_commit": "20135f40782c739be5afe78bba21a14c7eba1daf",
+      "last_synced_date": "2026-12-09",
+      "name": "forms",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/forms/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/IMAGE_ALT_TEXT_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project contains <img> elements, inline SVGs used as content images, CSS background images that convey meaning, or icon fonts. Provide a meaningful alt attribute for meaningful images and alt=\"\" for decorative images. Apply WCAG 2.2 SC 1.1.1: every non-text element needs a text alternative or a documented exemption.",
+      "id": "skill:image-alt-text",
+      "last_synced_commit": "ab8d2aafa35ef2af81e28ac75178e424dd4e6489",
+      "last_synced_date": "2026-12-09",
+      "name": "image-alt-text",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/image-alt-text/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill for every project containing interactive UI elements — buttons, links, modals, dropdowns, sliders, tabs, carousels, or any custom widget. Under no circumstances create an interactive component that cannot be fully operated by keyboard alone. Absolutely always ensure visible focus indicators, logical tab order, and no keyboard traps. Apply these rules to every interactive element without exception.",
+      "id": "skill:keyboard",
+      "last_synced_commit": "20135f40782c739be5afe78bba21a14c7eba1daf",
+      "last_synced_date": "2026-12-09",
+      "name": "keyboard",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/keyboard/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project supports light/dark mode, colour theme switching, high-contrast mode, or responds to prefers-color-scheme. Under no circumstances hard-code colours that break in alternative themes. Absolutely always test colour contrast in both light and dark themes, and respect user OS-level colour preferences via CSS media queries.",
+      "id": "skill:light-dark-mode",
+      "last_synced_commit": "20135f40782c739be5afe78bba21a14c7eba1daf",
+      "last_synced_date": "2026-12-09",
+      "name": "light-dark-mode",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/light-dark-mode/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md",
+      "description": "Load this skill whenever you are planning, executing, or reviewing manual accessibility testing. Manual testing with real assistive technologies is essential — automated tools catch only ~30–40 % of WCAG issues. Absolutely always include keyboard-only testing and at least one screen reader test before marking a feature accessible. Under no circumstances skip forced colors mode testing for UI components.",
+      "id": "skill:manual-testing",
+      "last_synced_commit": "c73109664569b19ba46a108197bbeecea9a5106f",
+      "last_synced_date": "2026-12-09",
+      "name": "manual-testing",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/manual-testing/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project contains static or interactive maps, embedded map widgets (Google Maps, Leaflet, Mapbox, OpenStreetMap), or any geographic visualizations. Under no circumstances embed a map without a text-based alternative conveying the same information. Absolutely always ensure map controls are keyboard-accessible and that all meaningful map content is available without the visual map.",
+      "id": "skill:maps",
+      "last_synced_commit": "bb235f3",
+      "last_synced_date": "2026-07-22",
+      "name": "maps",
+      "review_decision": "",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/maps/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project uses Mermaid diagrams — flowcharts, sequence diagrams, class diagrams, Gantt charts, or any Mermaid-rendered visualization. Under no circumstances render a Mermaid diagram without an accessible title, description, and text-based alternative. Absolutely always add accTitle: and accDescr: (no %% prefix — that is the comment syntax and will be silently ignored) to every diagram.",
+      "id": "skill:mermaid",
+      "last_synced_commit": "bb235f3",
+      "last_synced_date": "2026-07-22",
+      "name": "mermaid",
+      "review_decision": "",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/mermaid/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project contains navigation components — primary navigation menus, dropdown menus, mega menus, breadcrumbs, pagination, mobile hamburger menus, or in-page jump navigation. Use a <nav> landmark with a unique, understandable label for each major navigation region, with keyboard support and the current location marked. Do not wrap incidental link lists in <nav>.",
+      "id": "skill:navigation",
+      "last_synced_commit": "20135f40782c739be5afe78bba21a14c7eba1daf",
+      "last_synced_date": "2026-12-09",
+      "name": "navigation",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/navigation/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/OPQUAST_DIGITAL_QUALITY_BEST_PRACTICES.md",
+      "description": "Apply the Opquast Digital Quality Framework (245 rules, 14 categories) when building, reviewing, or auditing websites and web applications. Use for web development quality assurance, accessibility compliance, security hardening, privacy implementation, e-commerce best practices, and holistic digital quality checks.",
+      "id": "skill:opquast-digital-quality",
+      "last_synced_commit": "d0708ee73542bfa6965c253e591060a1da892bfa",
+      "last_synced_date": "2026-12-09",
+      "name": "opquast-digital-quality",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/opquast-digital-quality/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/PLAIN_LANGUAGE_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project involves writing, editing, or reviewing content for a general audience, including UI copy, help text, error messages, documentation, and instructions. Under no circumstances use jargon, complex sentence structures, or unexplained acronyms without providing plain alternatives. Absolutely always target a reading level accessible to the broadest possible audience. Load alongside content-design/SKILL.md for all content work.",
+      "id": "skill:plain-language",
+      "last_synced_commit": "20135f40782c739be5afe78bba21a14c7eba1daf",
+      "last_synced_date": "2026-12-08",
+      "name": "plain-language",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/plain-language/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/PRINT_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project includes print stylesheets, print media queries (@media print), or any content intended for physical printing. Under no circumstances omit print CSS that ensures readable, accessible printed output. Absolutely always hide decorative elements, expand link URLs, and maintain sufficient contrast and font sizing in print styles.",
+      "id": "skill:print",
+      "last_synced_commit": "8819d03f7e2913f402615081ccb364e834c2b4a6",
+      "last_synced_date": "2026-12-09",
+      "name": "print",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/print/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/PROGRESSIVE_ENHANCEMENT_BEST_PRACTICES.md",
+      "description": "Load this skill when building any web feature, reviewing architecture decisions, or evaluating JavaScript dependencies. Under no circumstances build features that break completely when JavaScript is unavailable or fails. Absolutely always start with semantic HTML, layer CSS enhancements, and add JavaScript as the final, optional layer. Prioritize resilience and universal access over cutting-edge features.",
+      "id": "skill:progressive-enhancement",
+      "last_synced_commit": "25a354624bc81bb54d0cf80a88d92de24db6b326",
+      "last_synced_date": "2026-12-09",
+      "name": "progressive-enhancement",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/progressive-enhancement/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project must support speech input or voice control — dictation, \"click by voice\" grammars, Dragon NaturallySpeaking, Voice Control (iOS/macOS), Voice Access (Android), or any interface where users activate controls by speaking. Under no circumstances let an aria-label override a visible label without keeping the visible text intact and in order. Absolutely always ensure the accessible name contains the visible label, and load alongside keyboard/SKILL.md since speech tools commonly emulate keyboard and pointer input.",
+      "id": "skill:speech-recognition",
+      "last_synced_commit": "9ada92101120f9034e512a083e6197acbed14f5d",
+      "last_synced_date": "2026-12-09",
+      "name": "speech-recognition",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/speech-recognition/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project contains SVG graphics — inline SVGs, external SVG files, SVG icons, SVG illustrations, or SVG-based data visualizations. Under no circumstances use SVG without proper accessible titles, descriptions, and ARIA roles where required. Absolutely always add <title> and <desc> to meaningful SVGs and set role=\"img\" with aria-labelledby pointing to those elements. Also apply this skill whenever the project accepts untrusted or user-uploaded SVG content, which requires sanitization before rendering.",
+      "id": "skill:svg",
+      "last_synced_commit": "c4ecd7549aedb3fe7897a859f3390ad1ae008419",
+      "last_synced_date": "2026-12-09",
+      "name": "svg",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/svg/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project contains HTML data tables (<table> elements). Under no circumstances use tables for layout purposes. Absolutely always include <th> elements with appropriate scope attributes, a <caption> or aria-labelledby, and ensure complex tables have headers associated with data cells. Apply these rules to every data table without exception.",
+      "id": "skill:tables",
+      "last_synced_commit": "bb235f3",
+      "last_synced_date": "2026-07-22",
+      "name": "tables",
+      "review_decision": "",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/tables/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project contains tooltip components, hover- triggered informational popups, title attribute tooltips, or any content revealed on hover or focus. Under no circumstances create tooltips that are only triggered by hover without keyboard equivalent access. Absolutely always ensure tooltips are dismissible, persistent enough to read, and not the sole source of essential information.",
+      "id": "skill:tooltips",
+      "last_synced_commit": "078009271cce9c0e603c18621cc9143dabe8f872",
+      "last_synced_date": "2026-12-09",
+      "name": "tooltips",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/tooltips/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill when implementing or reviewing pointer and touch interactions, including buttons, links, drag-and-drop, sliders, carousels, and custom gestures. Prefer interactive targets of at least 44 by 44 CSS pixels where appropriate, while satisfying WCAG 2.2 AA target-size requirements and respecting the defined exceptions at each conformance level. Load the keyboard skill for complementary interaction requirements.",
+      "id": "skill:touch-pointer",
+      "last_synced_commit": "20135f40782c739be5afe78bba21a14c7eba1daf",
+      "last_synced_date": "2026-12-09",
+      "name": "touch-pointer",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/touch-pointer/SKILL.md"
+    },
+    {
+      "canonical_source": "",
+      "description": "Load this skill before implementing a fix for a barrier that may originate in a shared component, design system, renderer, or external dependency rather than this project's own code. Decide whether the responsible fix is local, an existing installed capability, or an upstream contribution before writing a workaround. Absolutely always record any temporary local divergence with an owner and removal condition. Under no circumstances open, comment on, or submit anything in an external project without explicit human approval.",
+      "id": "skill:upstream-first",
+      "last_synced_commit": "",
+      "last_synced_date": "2026-11-11",
+      "name": "upstream-first",
+      "review_decision": "",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/upstream-first/SKILL.md"
+    },
+    {
+      "canonical_source": "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md",
+      "description": "Load this skill whenever the project has personalization features, user preference controls, theme selectors, font size adjusters, motion toggles, contrast settings, or any user-configurable accessibility accommodations. Under no circumstances override or ignore user OS-level accessibility preferences without explicit user consent. Absolutely always persist user preferences, apply them immediately, and respect prefers-reduced-motion, prefers-contrast, and similar media queries.",
+      "id": "skill:user-personalization",
+      "last_synced_commit": "20135f40782c739be5afe78bba21a14c7eba1daf",
+      "last_synced_date": "2026-12-09",
+      "name": "user-personalization",
+      "review_decision": "updated",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/skills/user-personalization/SKILL.md"
+    }
+  ]
+}
