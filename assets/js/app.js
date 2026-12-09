@@ -1571,6 +1571,15 @@ function checklistStorageKey(scKey, itemId) {
 }
 
 /**
+ * In-memory fallback for checklist state when localStorage is unavailable
+ * (private browsing, sandboxed frames, storage-restricted browsers).
+ * It keeps the checklist usable for the current page view.
+ *
+ * @type {Map<string, boolean>}
+ */
+const checklistMemory = new Map();
+
+/**
  * Returns whether a checklist item is checked.
  *
  * @param {string} scKey
@@ -1578,7 +1587,12 @@ function checklistStorageKey(scKey, itemId) {
  * @returns {boolean}
  */
 function isChecklistItemChecked(scKey, itemId) {
-  return localStorage.getItem(checklistStorageKey(scKey, itemId)) === "1";
+  const key = checklistStorageKey(scKey, itemId);
+  try {
+    return localStorage.getItem(key) === "1";
+  } catch {
+    return checklistMemory.get(key) === true;
+  }
 }
 
 /**
@@ -1590,10 +1604,15 @@ function isChecklistItemChecked(scKey, itemId) {
  */
 function setChecklistItemChecked(scKey, itemId, checked) {
   const key = checklistStorageKey(scKey, itemId);
-  if (checked) {
-    localStorage.setItem(key, "1");
-  } else {
-    localStorage.removeItem(key);
+  checklistMemory.set(key, checked);
+  try {
+    if (checked) {
+      localStorage.setItem(key, "1");
+    } else {
+      localStorage.removeItem(key);
+    }
+  } catch {
+    /* Storage unavailable: the in-memory state still works for this page. */
   }
   updateChecklistProgress(scKey);
 }

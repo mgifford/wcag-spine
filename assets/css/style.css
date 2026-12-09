@@ -3,6 +3,7 @@
    ============================================================ */
 
 :root {
+  color-scheme: light dark;
   --color-bg: #f8f9fa;
   --color-surface: #ffffff;
   --color-border: #dee2e6;
@@ -10,6 +11,7 @@
   --color-muted: #5e666e;
   --color-primary: #01579b;
   --color-primary-light: #e1f5fe;
+  --color-on-primary: #ffffff;
   --color-header-bg: #01579b;
   --color-A: #1b5e20;
   --color-A-bg: #e8f5e9;
@@ -44,7 +46,7 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
   background: var(--color-bg);
   color: var(--color-text);
@@ -83,7 +85,7 @@ a:focus-visible {
   z-index: 9999;
   padding: 8px 14px;
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
   border-radius: 0 0 var(--radius) var(--radius);
   font-weight: 600;
   text-decoration: none;
@@ -319,12 +321,20 @@ main {
   text-decoration: none;
   font-size: 0.85rem;
   z-index: 2;
-  transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .spine-vertebra:hover {
-  transform: scale(1.1);
   box-shadow: 0 0 12px rgba(1, 87, 155, 0.3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spine-vertebra {
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+
+  .spine-vertebra:hover {
+    transform: scale(1.1);
+  }
 }
 
 .spine-connector {
@@ -486,6 +496,7 @@ main {
 
 .sc-card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
@@ -497,12 +508,17 @@ main {
 
 .sc-card-anchor {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
   opacity: 0;
   color: var(--color-muted);
   font-size: 0.85rem;
   font-weight: 400;
   text-decoration: none;
-  padding: 1px 4px;
+  padding: 0 4px;
   border-radius: 3px;
   line-height: 1;
 }
@@ -729,6 +745,7 @@ main {
   letter-spacing: 0.5px;
   margin-bottom: 4px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 5px;
   color: #00695c;
@@ -1500,8 +1517,11 @@ main {
 /* Dark mode */
 
 @media (prefers-color-scheme: dark) {
+  .cov-stat-full .cov-stat-value { color: #81c784; }
+  .cov-stat-full { border-color: #81c784; }
   .cov-stat-partial .cov-stat-value { color: #ffb74d; }
   .cov-stat-partial { border-color: #ffb74d; }
+  .cov-full { color: #81c784; }
   .cov-partial { color: #ffb74d; }
   .cov-engine-yes { background: #0d2a0d; color: #81c784; }
   .cov-table tbody tr:hover { background: #0d2137; }
@@ -1587,6 +1607,7 @@ footer {
     --color-muted: #94a3b8;
     --color-primary: #60cdff;
     --color-primary-light: #0d2137;
+    --color-on-primary: #06121f;
     --color-header-bg: #0d2137;
   }
 
@@ -1645,6 +1666,23 @@ footer {
   
   .spine-notice { background: #1a1000; border-color: #bf360c; color: #ffb74d; }
   .spine-vertebra { background: #0d2137; border-color: #60cdff; color: #60cdff; }
+}
+
+/* Strengthen the default presentation when the user asks for more contrast.
+   The default palette already meets AA; this is an enhancement, not a repair. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-muted: var(--color-text);
+    --color-border: currentColor;
+  }
+
+  a {
+    text-decoration-thickness: 0.15em;
+  }
+
+  :focus-visible {
+    outline-width: 4px;
+  }
 }
 
 /* ================================================================ */
@@ -1845,6 +1883,12 @@ footer {
   transition: width .3s ease;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .qa-progress-fill {
+    transition: none;
+  }
+}
+
 .qa-progress-stats {
   display: flex;
   gap: 12px;
@@ -1977,6 +2021,19 @@ footer {
 .qa-status-btn.active-skip {
   background: var(--color-manual);
   border-color: var(--color-manual);
+}
+
+/* The pressed state must not rely on fill colour alone. A double border is
+   visible in normal themes and survives forced-colors mode. */
+.qa-status-btn[aria-pressed="true"] {
+  border-width: 4px;
+  border-style: double;
+}
+
+@media (forced-colors: active) {
+  .qa-status-btn[aria-pressed="true"] {
+    border-color: Highlight;
+  }
 }
 
 /* Item content area */
@@ -2149,6 +2206,18 @@ footer {
   .qa-status-btn {
     background: #1a1a2a;
     border-color: #444;
+  }
+
+  .qa-status-btn.active-pass {
+    border-color: #81c784;
+  }
+
+  .qa-status-btn.active-fail {
+    border-color: #ffcdd2;
+  }
+
+  .qa-status-btn.active-skip {
+    border-color: #ffcc80;
   }
 
   .qa-action-btn {
@@ -2660,12 +2729,14 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  max-width: 100%;
   padding: 2px 8px;
   border-radius: 4px;
   font-size: 0.7rem;
   font-weight: 600;
-  white-space: nowrap;
-  line-height: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
   vertical-align: middle;
 }
 

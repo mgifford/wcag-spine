@@ -63,13 +63,28 @@ The WCAG Spine dashboard (`index.html`) provides:
 - **Reverse navigation** — The Explore view starts from a rule, skill, role, task, method or criterion; every graph view has a structured list and a table alternative
 - **Deep-linking** — Direct URL access to any Success Criterion (e.g., `#2.4.11`) and to any entity (e.g., `#explore/wcag%3A4.1.2`)
 
+### User preference and contrast support
+
+The dashboard follows operating-system preferences. It does not ship a site-level theme toggle; a site control is an optional enhancement under the user-personalization guidance, not a WCAG requirement.
+
+| Preference or mechanism | Support |
+| :--- | :--- |
+| `prefers-color-scheme` | Light and dark author themes. `color-scheme: light dark` is declared on every page and in the stylesheet. |
+| `prefers-reduced-motion` | Smooth scrolling is disabled; non-essential transforms and progress transitions are removed. |
+| `prefers-contrast` | `more` strengthens muted text, borders, underlines, and focus outlines. The default presentation already meets AA; both are tested. |
+| `forced-colors` | Native system colours are preserved. The pressed QA status uses a double border so selected state survives forced colours. |
+| Browser zoom and text resize | Page zoom to 200% and 320 CSS-pixel reflow are tested. Text-spacing overrides have a regression test. |
+| Site theme override | None. The site follows the operating-system colour scheme. |
+
+Preference-related state is stored only in browser local storage (QA checklist results and checklist progress). It is not uploaded, used for analytics, or used to infer disability. Checklist state falls back to an in-memory map when storage is blocked.
+
 ## 7. Automated Check Coverage <a href="#7-automated-check-coverage" aria-label="Link to 7. Automated Check Coverage section">#</a>
 
 Our CI pipeline validates:
 
 - **Data sync** — `sync_accessibility.yml` runs daily to keep WCAG data current
 - **Relationship integrity** — `validate_relationships.py` checks vocabulary, referential integrity, duplicates, provenance and index consistency
-- **Accessibility checks** — Playwright + Axe-core in light and dark modes, including the Explore view, an open criterion disclosure, and a 320 CSS-pixel reflow check. Lighthouse CI is available locally (`npm run test:lhci`) but is not currently wired into the deployment workflow.
+- **Accessibility checks** — Playwright + Axe-core in light and dark modes, including the Explore view, an open criterion disclosure, and a 320 CSS-pixel reflow check. The personalization regression suite also checks forced-colors state, reduced motion, `prefers-contrast`, text-spacing, color-scheme declarations, dark-mode contrast, and storage failure. Lighthouse CI is available locally (`npm run test:lhci`) but is not currently wired into the deployment workflow.
 - **Dashboard deployment** — GitHub Pages deployment after each sync
 
 ## 8. Local Audits (Development Workflow) <a href="#8-local-audits" aria-label="Link to 8. Local Audits section">#</a>
@@ -117,6 +132,8 @@ Contributors are encouraged to test the dashboard with:
 - **Repair patterns are upstream records** — The ACCESSIBILITY.md repair catalogue (schema `1.0`) is imported by reference. WCAG Spine links to each canonical record and does not re-execute its verification evidence; the limitation is recorded in `data/manifest.json`.
 - **Large data sets** — The full 86-SC view may be verbose for screen readers; use filters to narrow results
 - **Dynamic content** — Filter results update the DOM dynamically; ARIA live regions are used but may vary across screen reader implementations
+- **Contrast preferences** — `prefers-contrast: more` is supported. `less` and `custom` use the default presentation, which still meets AA; a dedicated custom-palette fallback remains backlog work.
+- **Native preference testing** — Light/dark and forced-colors checks use browser emulation. Native Windows High Contrast and screen-reader testing still need human validation.
 - **Relationship staleness** — The graph is built from committed source snapshots. `manifest.source_snapshots` records retrieval dates and `manifest.upstream_check.stale` records whether a later check found upstream changes. A snapshot date is not a claim that the data is current.
 
 ## 11. Getting Help <a href="#11-getting-help" aria-label="Link to 11. Getting Help section">#</a>
@@ -136,4 +153,4 @@ We regularly review and update:
 
 ---
 
-Last updated: 2026-12-08 (Relationship graph implementation)
+Last updated: 2026-12-09 (user preference and contrast fixes)
