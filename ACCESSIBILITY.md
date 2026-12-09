@@ -87,6 +87,8 @@ Our CI pipeline validates:
 - **Accessibility checks** — Playwright + Axe-core in light and dark modes, including the Explore view, an open criterion disclosure, and a 320 CSS-pixel reflow check. The personalization regression suite also checks forced-colors state, reduced motion, `prefers-contrast`, text-spacing, color-scheme declarations, dark-mode contrast, and storage failure. Lighthouse CI is available locally (`npm run test:lhci`) but is not currently wired into the deployment workflow.
 - **Dashboard deployment** — GitHub Pages deployment after each sync
 
+Automated results are a floor, not a conformance verdict. The [automation-gap summary](testing-methods.md#the-automation-gap) records what rule engines can and cannot decide, based on [Steve Faulkner's review of the WCAG automation gap](https://html5accessibility.com/stuff/2025/03/27/mind-the-wcag-automation-gap/).
+
 ## 8. Local Audits (Development Workflow) <a href="#8-local-audits" aria-label="Link to 8. Local Audits section">#</a>
 
 Contributors must run accessibility audits locally before pushing code:
