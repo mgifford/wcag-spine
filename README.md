@@ -141,7 +141,8 @@ wcag-spine/
 ├── testing-methods.md                  # Testing methodology & resource documentation
 ├── .github/
 │   └── workflows/
-│       └── sync_accessibility.yml      # Daily sync + GitHub Pages deploy
+│       ├── sync_accessibility.yml      # Daily sync + GitHub Pages deploy
+│       └── tests.yml                   # Python tests on relevant pull requests
 ├── pyproject.toml                       # Python project metadata + dev dependencies (uv)
 └── requirements.txt                     # Legacy pip-compatible dev dependency list
 ```
@@ -314,7 +315,8 @@ To maintain our commitment to WCAG 2.2 AA, developers must run local audits:
      deep links, and a 320 CSS-pixel reflow check.
    - `npm run test:lhci` — Lighthouse CI. This is **local only**; the deployment
      workflow does not currently run it.
-   - `python -m pytest` — Python data and relationship tests (no network).
+   - `python -m pytest` — Python data and relationship tests (no network). These
+     also run on pull requests that change data, scripts or Python tests.
    - `python scripts/validate_relationships.py` — schema and graph integrity.
 
 ---
@@ -356,6 +358,7 @@ The following safeguards are in place for AI-generated code:
 | **Claude Sonnet** (GitHub Copilot Task Agent / `claude-sonnet-4.5`) | Data pipeline | Fixed false-positive WCAG 3.0 Recommendation check in `scripts/check_updates.py` — added `fetch_content_snippet()` helper and updated `check_wcag30()` to verify "W3C Recommendation" in page content rather than relying solely on HTTP 200; updated unit tests accordingly |
 | **GitHub Copilot Task Agent** | Documentation · Build tooling · Governance | Authored `DEFINITION_OF_DONE.md`; updated README cross-references and AI disclosure; migrated Python project management to `uv` via `pyproject.toml`; and updated `AGENTS.md` security requirements plus authored `SBOM.md` for dependency/version/license inventory documentation |
 | **DeepSeek** (`deepseek-flash` via DeepSeek Harness) | Data pipeline · Frontend · Tests · Documentation | Audited the existing pipeline and upstream contracts; implemented the typed relationship schema including canonical repair-catalogue integration, current-source validation for ARRM/Trusted Tester/skills, build/validation/index scripts, committed source snapshots, lazy-loaded Explore view, criterion relationship disclosure, accessible table alternative, and deterministic Python/Playwright tests; corrected documentation inconsistencies; reviewed the dashboard against the ACCESSIBILITY.md user-personalization guidance and fixed dark-mode skip-link contrast, card content clipping, coverage contrast, QA forced-colors state, colour-scheme declarations, reduced-motion handling, and checklist storage resilience; added Playwright personalization regression tests; documented the WCAG automation gap after Steve Faulkner's review and clarified that rule-engine coverage is not WCAG conformance; recorded the review lessons in docs/ACCESSIBILITY-REVIEW-LEARNINGS.md |
+| **Claude** (via Claude Code) | Tests · Build tooling · Frontend | Repaired the daily sync test that hard-coded snapshot dates; updated Playwright for the current Ubuntu runner; added a pull request workflow for the Python tests; fixed Trusted Tester links clipping at 200% text size |
 
 ### Runtime AI
 

@@ -762,6 +762,9 @@ main {
 
 .tt-step-link {
   display: inline-block;
+  max-width: 100%;
+  /* Long words must wrap at 200% text size; the card would clip them. */
+  overflow-wrap: anywhere;
   padding: 6px 0;
   min-height: 24px;
   font-size: 0.82rem;

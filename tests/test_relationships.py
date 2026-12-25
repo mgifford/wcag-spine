@@ -431,10 +431,18 @@ class TestDeterminism(unittest.TestCase):
         )
 
     def test_build_date_does_not_rewrite_snapshot_dates(self):
+        # Read the expected dates from the snapshots: the daily sync refreshes
+        # them before these tests run, so a literal date would go stale.
         _, _, manifest = sync.build("2030-01-01")
         self.assertEqual(manifest["generated"], "2030-01-01")
-        self.assertEqual(manifest["source_snapshots"]["act_rules"], "2026-12-08")
-        self.assertEqual(manifest["source_snapshots"]["skills"], "2026-12-08")
+        for key, name in (
+            ("act_rules", "sources/act-rules.json"),
+            ("skills", "sources/skills-catalogue.json"),
+        ):
+            expected = load_json(name)["generated"]
+            self.assertTrue(expected)
+            self.assertNotEqual(expected, "2030-01-01")
+            self.assertEqual(manifest["source_snapshots"][key], expected)
 
     def test_committed_dataset_is_up_to_date(self):
         committed = load_json(rs.RELATIONSHIPS_FILE)
