@@ -56,7 +56,7 @@ This software bill of materials is a repository-scoped inventory generated from 
 | `@lhci/cli` | `0.15.1` | Apache-2.0 |
 | `@lhci/utils` | `0.15.1` | Apache-2.0 |
 | `@paulirish/trace_engine` | `0.0.53` | BSD-3-Clause |
-| `@playwright/test` | `1.59.1` | Apache-2.0 |
+| `@playwright/test` | `1.66.1` | Apache-2.0 |
 | `@puppeteer/browsers` | `2.13.0` | Apache-2.0 |
 | `@sentry-internal/tracing` | `7.120.4` | MIT |
 | `@sentry/core` | `7.120.4` | MIT |
@@ -178,7 +178,6 @@ This software bill of materials is a repository-scoped inventory generated from 
 | `forwarded` | `0.2.0` | MIT |
 | `fresh` | `0.5.2` | MIT |
 | `fs.realpath` | `1.0.0` | ISC |
-| `fsevents` | `2.3.2` | MIT |
 | `function-bind` | `1.1.2` | MIT |
 | `get-caller-file` | `2.0.5` | ISC |
 | `get-intrinsic` | `1.3.0` | MIT |
@@ -285,8 +284,8 @@ This software bill of materials is a repository-scoped inventory generated from 
 | `path-is-absolute` | `1.0.1` | MIT |
 | `path-to-regexp` | `0.1.13` | MIT |
 | `pend` | `1.2.0` | MIT |
-| `playwright` | `1.59.1` | Apache-2.0 |
-| `playwright-core` | `1.59.1` | Apache-2.0 |
+| `playwright` | `1.66.1` | Apache-2.0 |
+| `playwright-core` | `1.66.1` | Apache-2.0 |
 | `portfinder` | `1.0.38` | MIT |
 | `progress` | `2.0.3` | MIT |
 | `proxy-addr` | `2.0.7` | MIT |
