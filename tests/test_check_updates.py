@@ -283,6 +283,152 @@ class TestCheckActRules(unittest.TestCase):
 
 
 # ===========================================================================
+# compare_act_mappings
+# ===========================================================================
+
+def _catalogue_rule(rule_id, *requirements, proposed=False, deprecated=False, title=None):
+    """Return a rule shaped like an entry in W3C's wcag-mapping.json."""
+    title = title or f"Rule {rule_id}"
+    return {
+        "title": title,
+        "permalink": f"/standards-guidelines/act/rules/{rule_id}/",
+        "deprecated": deprecated,
+        "proposed": proposed,
+        "frontmatter": {
+            "id": rule_id,
+            "name": title,
+            # W3C publishes null, not {}, when a rule has no requirements.
+            "accessibility_requirements": {
+                key: {"forConformance": True} for key in requirements
+            } or None,
+        },
+    }
+
+
+def _spine_with_mappings(**rules_by_sc) -> dict:
+    """Return a spine from ``sc_1_3_1=["abc123"]`` style keyword arguments."""
+    return {
+        "meta": {},
+        "success_criteria": {
+            key.removeprefix("sc_").replace("_", "."): {"automation": {"act": rules}}
+            for key, rules in rules_by_sc.items()
+        },
+    }
+
+
+class TestCompareActMappings(unittest.TestCase):
+    """ACT rules are compared by (criterion, rule ID), offline."""
+
+    def _check(self, spine, *rules):
+        with patch.object(
+            check_updates, "fetch_json", return_value={"act-rules": list(rules)}
+        ):
+            return check_updates.check_act_rules(spine)
+
+    def _report(self, result):
+        return check_updates.build_report([result], "2026-01-01")
+
+    def _ids(self, records):
+        return [record["rule_id"] for record in records]
+
+    def test_mapping_to_one_criterion_does_not_hide_another(self):
+        spine = _spine_with_mappings(sc_1_3_1=["aaa111"], sc_4_1_2=[])
+        result = self._check(
+            spine, _catalogue_rule("aaa111", "wcag20:1.3.1", "wcag20:4.1.2")
+        )
+        self.assertTrue(result["changed"])
+        self.assertEqual(result["status"], "changed")
+        [record] = result["missing_approved_mappings"]
+        self.assertEqual(record["criteria"], ["4.1.2"])
+        self.assertEqual(record["status"], "approved")
+        self.assertEqual(
+            record["source"],
+            "https://www.w3.org/WAI/standards-guidelines/act/rules/aaa111/",
+        )
+        report = self._report(result)
+        self.assertIn("action needed", report)
+        self.assertIn(
+            f"[Rule aaa111 (aaa111)]({record['source']}) – approved; criteria: 4.1.2",
+            report,
+        )
+        self.assertIn("sync_data.py", report)
+
+    def test_complete_mapping_is_ok(self):
+        spine = _spine_with_mappings(sc_1_3_1=["aaa111"])
+        result = self._check(spine, _catalogue_rule("aaa111", "wcag20:1.3.1"))
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["sections"], "")
+
+    def test_proposed_technique_only_rule_is_catalogue_only(self):
+        spine = _spine_with_mappings(sc_2_4_1=[])
+        result = self._check(
+            spine,
+            _catalogue_rule(
+                "bbb222", "wcag-technique:H69", "aria12:namecalculation", proposed=True
+            ),
+            _catalogue_rule("bbb333", proposed=True),
+        )
+        self.assertFalse(result["changed"])
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(self._ids(result["catalogue_only"]), ["bbb222", "bbb333"])
+        self.assertEqual(result["catalogue_only"][0]["status"], "proposed")
+        self.assertEqual(result["catalogue_only"][0]["criteria"], [])
+        self.assertEqual(result["missing_proposed_mappings"], [])
+        report = self._report(result)
+        self.assertIn("Catalogue-only rules (no action needed): 2", report)
+        self.assertNotIn("change(s) detected", report)
+        self.assertNotIn("Recommended action", report)
+
+    def test_proposed_direct_mapping_is_reported_without_alert(self):
+        spine = _spine_with_mappings(sc_1_3_1=[])
+        result = self._check(
+            spine, _catalogue_rule("ccc333", "wcag20:1.3.1", proposed=True)
+        )
+        self.assertFalse(result["changed"])
+        [record] = result["missing_proposed_mappings"]
+        self.assertEqual(record["criteria"], ["1.3.1"])
+        self.assertIn("ccc333", self._report(result))
+
+    def test_local_only_rules_are_listed_and_kept(self):
+        spine = _spine_with_mappings(sc_1_1_1=["ddd444", "eee555"], sc_1_4_10=["eee555"],
+                                     sc_1_4_3=["eee555"])
+        before = json.dumps(spine)
+        result = self._check(
+            spine, _catalogue_rule("ddd444", "wcag20:1.1.1", deprecated=True)
+        )
+        self.assertFalse(result["changed"])
+        [deprecated] = result["deprecated_local_rules"]
+        self.assertEqual(
+            (deprecated["rule_id"], deprecated["status"]), ("ddd444", "deprecated")
+        )
+        [absent] = result["local_rules_absent_from_source"]
+        self.assertEqual(absent["rule_id"], "eee555")
+        self.assertEqual(absent["status"], "not in catalogue")
+        self.assertEqual(absent["criteria"], ["1.1.1", "1.4.3", "1.4.10"])
+        report = self._report(result)
+        self.assertIn("ddd444", report)
+        self.assertIn("eee555", report)
+        self.assertEqual(json.dumps(spine), before)
+
+    def test_criterion_outside_spine_is_reported_not_dropped(self):
+        spine = _spine_with_mappings(sc_1_1_1=[])
+        result = self._check(spine, _catalogue_rule("fff666", "wcag20:4.1.1"))
+        self.assertFalse(result["changed"])
+        self.assertEqual(result["mappings_outside_spine"][0]["criteria"], ["4.1.1"])
+        self.assertEqual(result["catalogue_only"], [])
+
+    def test_upstream_title_is_escaped(self):
+        result = self._check(
+            _spine_with_mappings(sc_1_1_1=[]),
+            _catalogue_rule("abc123", title="<b>x</b>](https://example.com) @someone"),
+        )
+        report = self._report(result)
+        self.assertNotIn("<b>", report.replace("\\<", ""))
+        self.assertNotIn("x</b>](", report)
+        self.assertNotIn("@someone", report)
+
+
+# ===========================================================================
 # check_wcag_document
 # ===========================================================================
 
