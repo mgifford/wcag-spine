@@ -1,6 +1,6 @@
 {
   "arrm": {
-    "checked_at": "2026-12-08",
+    "checked_at": "2026-12-26",
     "graph": {
       "role_criteria": 86,
       "role_pairs": 142,
@@ -945,7 +945,7 @@
     }
   },
   "errors": [],
-  "generated": "2026-12-08",
+  "generated": "2026-12-26",
   "limitations": [
     "Automated comparison proves identifier presence and textual mention, not semantic correctness.",
     "ARRM roles and tasks can change upstream; only matching identifiers are treated as validated.",
@@ -958,7 +958,7 @@
   "repair_catalogue": {
     "all_present": true,
     "catalogue_version": "1.0",
-    "checked_at": "2026-12-08",
+    "checked_at": "2026-12-26",
     "counts": {
       "barriers": 62,
       "components": 49,
@@ -980,7 +980,7 @@
   },
   "schema_version": "1.1.0",
   "skills": {
-    "checked_at": "2026-12-08",
+    "checked_at": "2026-12-26",
     "commit": "d7d9b7abcbc264ff795f626e94b12581bec2e15b",
     "errors": [],
     "explicit": {
@@ -1539,7 +1539,7 @@
     "source": "https://github.com/mgifford/accessibility-skills"
   },
   "trusted_tester": {
-    "checked_at": "2026-12-08",
+    "checked_at": "2026-12-26",
     "graph": {
       "criteria": 86,
       "steps": 101
@@ -1657,7 +1657,7 @@
     }
   },
   "verification_registry": {
-    "checked_at": "2026-12-08",
+    "checked_at": "2026-12-26",
     "count": 7,
     "note": "Curated verification-method associations remain candidate. The method and tool pages were not re-fetched or re-reviewed here.",
     "status": "not independently validated in this pass"

@@ -1,25 +1,25 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-26",
   "repositories": {
     "mgifford/ACCESSIBILITY.md": {
-      "date": "2026-12-09T01:56:12Z",
-      "sha": "f2371e5d2d2084dc9c737a59938aa65dd039debb",
-      "url": "https://github.com/mgifford/ACCESSIBILITY.md/commit/f2371e5d2d2084dc9c737a59938aa65dd039debb"
+      "date": "2026-12-25T15:13:51Z",
+      "sha": "7416c7b361380664097b9a96053169b0be86e684",
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md/commit/7416c7b361380664097b9a96053169b0be86e684"
     },
     "mgifford/accessibility-skills": {
-      "date": "2026-12-09T02:06:39Z",
-      "sha": "d7d9b7abcbc264ff795f626e94b12581bec2e15b",
-      "url": "https://github.com/mgifford/accessibility-skills/commit/d7d9b7abcbc264ff795f626e94b12581bec2e15b"
+      "date": "2026-12-25T19:47:01Z",
+      "sha": "faf566b8e1a4833631a7414e8fc78731ce8efe56",
+      "url": "https://github.com/mgifford/accessibility-skills/commit/faf566b8e1a4833631a7414e8fc78731ce8efe56"
     },
     "mgifford/wai-yaml-ld": {
-      "date": "2026-11-15T22:00:01Z",
-      "sha": "c265dfa16f36a5d618d1986197bbf41eaa0d3159",
-      "url": "https://github.com/mgifford/wai-yaml-ld/commit/c265dfa16f36a5d618d1986197bbf41eaa0d3159"
+      "date": "2026-12-25T22:50:39Z",
+      "sha": "205e43eab0c29b398890470584c3349fdc952bfd",
+      "url": "https://github.com/mgifford/wai-yaml-ld/commit/205e43eab0c29b398890470584c3349fdc952bfd"
     },
     "w3c/wcag-act-rules": {
-      "date": "2026-12-07T12:31:57Z",
-      "sha": "72ae72097aefab2842a9a93279656dcb2e1ab312",
-      "url": "https://github.com/w3c/wcag-act-rules/commit/72ae72097aefab2842a9a93279656dcb2e1ab312"
+      "date": "2026-12-19T06:02:46Z",
+      "sha": "2e1545d70aa5b191a5dc13deb78a1ca153822350",
+      "url": "https://github.com/w3c/wcag-act-rules/commit/2e1545d70aa5b191a5dc13deb78a1ca153822350"
     }
   },
   "source_url": "https://api.github.com/repos"

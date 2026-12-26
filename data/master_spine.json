@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-08",
+    "generated": "2026-12-26",
     "wcag_version": "2.2",
     "sources": {
       "act_rules": "https://raw.githubusercontent.com/w3c/wcag-act-rules/main/wcag-mapping.json",
@@ -249,7 +249,10 @@
         "roles": [
           "Content Authoring",
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "Business",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "7.A - Meaningful Image Name",
@@ -473,7 +476,9 @@
       "manual": {
         "roles": [
           "Content Authoring",
-          "UX Design"
+          "UX Design",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "16.A - Audio Transcript Text"
@@ -554,7 +559,8 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "17.A - Captions Equivalent"
@@ -650,7 +656,8 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "17.C - Captions Live Equivalent"
@@ -696,7 +703,8 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "17.B - Audio Description Equivalent"
@@ -747,7 +755,8 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "1.2.6.A - Sign Language Interpretation"
@@ -778,7 +787,8 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "1.2.7.A - Extended Audio Description"
@@ -812,7 +822,8 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "1.2.8.A - Full Media Alternative"
@@ -851,7 +862,8 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "1.2.9.A - Live Audio Alternative"
@@ -931,7 +943,9 @@
         "roles": [
           "Front-End Development",
           "Content Authoring",
-          "UX Design"
+          "UX Design",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "10.B - Heading Determinable",
@@ -1353,7 +1367,9 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "15.B - Content Order Meaning Css Position"
@@ -1423,7 +1439,9 @@
       "manual": {
         "roles": [
           "Content Authoring",
-          "UX Design"
+          "UX Design",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "13.B - Sensory Info"
@@ -1539,7 +1557,9 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "1.3.4.A - Orientation Lock Restriction"
@@ -1577,7 +1597,8 @@
       },
       "manual": {
         "roles": [
-          "Front-End Development"
+          "Front-End Development",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "1.3.5.A - Autocomplete Attribute on Personal Data Fields"
@@ -1617,7 +1638,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "1.3.6.A - Semantic Markup for UI Components"
@@ -1651,7 +1673,8 @@
       "manual": {
         "roles": [
           "Visual Design",
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "13.A - Color Meaning"
@@ -1716,7 +1739,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.A - Audio Control"
@@ -1839,7 +1863,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "Visual Design"
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "18.A - Resize Text"
@@ -1883,7 +1908,8 @@
       "manual": {
         "roles": [
           "Visual Design",
-          "Content Authoring"
+          "Content Authoring",
+          "Front-End Development"
         ],
         "tt_steps": [
           "7.E - Image Of Text"
@@ -2006,7 +2032,9 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design",
+          "Front-End Development"
         ],
         "tt_steps": [
           "1.4.7.A - Background Audio Level"
@@ -2046,7 +2074,8 @@
       "manual": {
         "roles": [
           "Visual Design",
-          "Front-End Development"
+          "Front-End Development",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "1.4.8.A - Text Block Formatting Controls"
@@ -2103,7 +2132,8 @@
       },
       "manual": {
         "roles": [
-          "Visual Design"
+          "Visual Design",
+          "Content Authoring"
         ],
         "tt_steps": [
           "1.4.9.A - Pure Images of Text"
@@ -2137,7 +2167,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "Visual Design"
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "1.4.10.A - Content Reflow at 320px Width"
@@ -2255,7 +2286,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "1.4.13.A - Hoverable Tooltip Dismissal",
@@ -2311,7 +2343,9 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "4.A - Keyboard Access",
@@ -2454,7 +2488,8 @@
       },
       "manual": {
         "roles": [
-          "Front-End Development"
+          "Front-End Development",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.1.3.A - All Functionality via Keyboard"
@@ -2488,7 +2523,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.1.4.A - Single Character Shortcut Override"
@@ -2525,7 +2561,9 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "Business",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "8.A - Timing Adjustable"
@@ -2575,7 +2613,9 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.B - Blinking Moving Scrolling",
@@ -2618,7 +2658,8 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Business"
+          "Business",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.2.3.A - No Time Limits on Content"
@@ -2654,7 +2695,8 @@
       },
       "manual": {
         "roles": [
-          "UX Design"
+          "UX Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.2.4.A - Interruption Control Mechanism"
@@ -2686,7 +2728,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "Business"
+          "Business",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.2.5.A - Data Preservation After Re-auth"
@@ -2718,7 +2761,8 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Business"
+          "Business",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.2.6.A - Timeout Warning Display"
@@ -2750,7 +2794,8 @@
       "manual": {
         "roles": [
           "Content Authoring",
-          "Visual Design"
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "3.A - Flashing"
@@ -2781,7 +2826,9 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.3.2.A - No Three Flashes"
@@ -2813,7 +2860,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.3.3.A - Disable Non-Essential Animation"
@@ -2859,7 +2907,9 @@
       },
       "manual": {
         "roles": [
-          "Front-End Development"
+          "Front-End Development",
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "9.A - Bypass Function"
@@ -2935,7 +2985,8 @@
       "manual": {
         "roles": [
           "Content Authoring",
-          "Front-End Development"
+          "Front-End Development",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "12.A - Page Title Defined",
@@ -2981,7 +3032,9 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "4.F - Focus Order Meaning",
@@ -3138,7 +3191,8 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Business"
+          "Business",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "19.A - Multiple Ways"
@@ -3178,7 +3232,8 @@
       "manual": {
         "roles": [
           "Content Authoring",
-          "Front-End Development"
+          "Front-End Development",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "10.A - Heading Purpose"
@@ -3243,7 +3298,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "Visual Design"
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "4.D - Focus Visible"
@@ -3295,7 +3351,9 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Content Authoring"
+          "Content Authoring",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.4.8.A - User Location Indicator"
@@ -3334,7 +3392,8 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.4.9.A - Standalone Link Purpose"
@@ -3365,7 +3424,9 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design",
+          "Front-End Development"
         ],
         "tt_steps": [
           "2.4.10.A - Section Organization with Headings"
@@ -3403,7 +3464,8 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Front-End Development"
+          "Front-End Development",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.4.11.A - Focus Visibility with Sticky Headers",
@@ -3444,7 +3506,9 @@
       "manual": {
         "roles": [
           "Visual Design",
-          "UX Design"
+          "UX Design",
+          "User Experience (UX) Design",
+          "Front-End Development"
         ],
         "tt_steps": [
           "2.4.12.A - Total Focus Ring Visibility"
@@ -3489,7 +3553,9 @@
       },
       "manual": {
         "roles": [
-          "Visual Design"
+          "Visual Design",
+          "User Experience (UX) Design",
+          "Front-End Development"
         ],
         "tt_steps": [
           "2.4.13.A - Contrast of Focus Indicator",
@@ -3530,7 +3596,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.5.1.A - Single Pointer Alternative for Multipoint Gestures"
@@ -3561,7 +3628,8 @@
       },
       "manual": {
         "roles": [
-          "Front-End Development"
+          "Front-End Development",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.5.2.A - Pointer Event Up-Event Activation"
@@ -3602,7 +3670,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.5.3.A - Visible Label Included in Accessible Name"
@@ -3637,7 +3706,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.5.4.A - Motion Alternative Mechanism"
@@ -3716,7 +3786,8 @@
       },
       "manual": {
         "roles": [
-          "Front-End Development"
+          "Front-End Development",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.5.6.A - Input Method Non-Restriction"
@@ -3750,7 +3821,8 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Front-End Development"
+          "Front-End Development",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "2.5.7.A - Single Pointer Alternative for Dragging"
@@ -3787,7 +3859,9 @@
       },
       "manual": {
         "roles": [
-          "Visual Design"
+          "Visual Design",
+          "User Experience (UX) Design",
+          "Front-End Development"
         ],
         "tt_steps": [
           "2.5.8.A - 24x24 CSS Pixel Verification"
@@ -3970,7 +4044,8 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "3.1.3.A - Definitions for Unusual Words"
@@ -4025,7 +4100,8 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "Front-End Development"
         ],
         "tt_steps": [
           "3.1.4.A - Abbreviation Expansion"
@@ -4064,7 +4140,9 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "3.1.5.A - Lower Secondary Level Supplement"
@@ -4119,7 +4197,9 @@
       },
       "manual": {
         "roles": [
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design",
+          "Front-End Development"
         ],
         "tt_steps": [
           "3.1.6.A - Pronunciation Mechanism"
@@ -4150,7 +4230,8 @@
       },
       "manual": {
         "roles": [
-          "Front-End Development"
+          "Front-End Development",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "4.E - On Focus"
@@ -4195,7 +4276,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "5.D - On Input"
@@ -4263,7 +4345,9 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Front-End Development"
+          "Front-End Development",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "3.2.3.A - Navigation Consistency Across Pages"
@@ -4299,7 +4383,9 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Content Authoring"
+          "Content Authoring",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "9.C - Consistent Identification"
@@ -4373,7 +4459,10 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Front-End Development"
+          "Front-End Development",
+          "Content Authoring",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "3.2.5.A - Context Change on User Request Only"
@@ -4415,7 +4504,9 @@
       "manual": {
         "roles": [
           "Content Authoring",
-          "Business"
+          "Business",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "3.2.6.A - Relative Location of Help Mechanisms"
@@ -4449,7 +4540,9 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "Visual Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "5.F - Error Identification"
@@ -4496,7 +4589,10 @@
       "manual": {
         "roles": [
           "Content Authoring",
-          "UX Design"
+          "UX Design",
+          "Visual Design",
+          "User Experience (UX) Design",
+          "Front-End Development"
         ],
         "tt_steps": [
           "5.A - Label Provided"
@@ -4595,7 +4691,10 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Content Authoring"
+          "Content Authoring",
+          "Visual Design",
+          "User Experience (UX) Design",
+          "Front-End Development"
         ],
         "tt_steps": [
           "5.G - Error Suggestion"
@@ -4648,7 +4747,9 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Business"
+          "Business",
+          "User Experience (UX) Design",
+          "Front-End Development"
         ],
         "tt_steps": [
           "5.H - Error Prevention"
@@ -4696,7 +4797,8 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Content Authoring"
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "3.3.5.A - Context-Sensitive Help Availability"
@@ -4728,7 +4830,8 @@
       "manual": {
         "roles": [
           "UX Design",
-          "Business"
+          "Business",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "3.3.6.A - Reversible or Confirmable All Submissions"
@@ -4932,7 +5035,9 @@
       },
       "manual": {
         "roles": [
-          "Front-End Development"
+          "Front-End Development",
+          "Content Authoring",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "5.E - Change Notify Form"
@@ -4991,7 +5096,8 @@
       "manual": {
         "roles": [
           "Front-End Development",
-          "UX Design"
+          "UX Design",
+          "User Experience (UX) Design"
         ],
         "tt_steps": [
           "4.1.3.A - Status Message Role Assignment",

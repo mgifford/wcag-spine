@@ -1,7 +1,7 @@
 {
   "baseline_level": "AA",
   "counts": {
-    "duplicate_mappings_collapsed": 890,
+    "duplicate_mappings_collapsed": 1032,
     "entities": 1031,
     "entity_types": {
       "act-rule": 88,
@@ -22,15 +22,15 @@
       "upstream-opportunity": 16,
       "verification-method": 49
     },
-    "provenance_records": 732,
-    "relationships": 2985,
+    "provenance_records": 731,
+    "relationships": 3055,
     "verification_status": {
       "authoritative": 56,
       "candidate": 53,
       "deprecated": 2,
       "derived": 127,
       "documented": 2594,
-      "unreviewed": 153
+      "unreviewed": 223
     }
   },
   "dataset": "wcag-spine-relationships",
@@ -162,7 +162,7 @@
       "populated": true
     }
   ],
-  "generated": "2026-12-08",
+  "generated": "2026-12-26",
   "limitations": [
     {
       "code": "repair-catalogue-not-retested",
@@ -625,18 +625,18 @@
   },
   "schema_version": "1.1.0",
   "source_revisions": {
-    "mgifford/ACCESSIBILITY.md": "f2371e5d2d2084dc9c737a59938aa65dd039debb",
-    "mgifford/accessibility-skills": "d7d9b7abcbc264ff795f626e94b12581bec2e15b",
-    "mgifford/wai-yaml-ld": "c265dfa16f36a5d618d1986197bbf41eaa0d3159",
-    "w3c/wcag-act-rules": "72ae72097aefab2842a9a93279656dcb2e1ab312"
+    "mgifford/ACCESSIBILITY.md": "7416c7b361380664097b9a96053169b0be86e684",
+    "mgifford/accessibility-skills": "faf566b8e1a4833631a7414e8fc78731ce8efe56",
+    "mgifford/wai-yaml-ld": "205e43eab0c29b398890470584c3349fdc952bfd",
+    "w3c/wcag-act-rules": "2e1545d70aa5b191a5dc13deb78a1ca153822350"
   },
   "source_snapshots": {
-    "act_rules": "2026-12-08",
-    "axe_rules": "2026-12-08",
-    "guidance": "2026-12-08",
-    "repositories": "2026-12-08",
-    "retrieved_at": "2026-12-08",
-    "skills": "2026-12-08"
+    "act_rules": "2026-12-26",
+    "axe_rules": "2026-12-26",
+    "guidance": "2026-12-26",
+    "repositories": "2026-12-26",
+    "retrieved_at": "2026-12-26",
+    "skills": "2026-12-26"
   },
   "source_validation": {
     "counts": {
@@ -648,16 +648,16 @@
       "trusted_tester_matches": 44
     },
     "errors": [],
-    "generated": "2026-12-08",
+    "generated": "2026-12-26",
     "method": "automated-source-comparison"
   },
   "upstream_refresh": {
     "errors": [],
-    "last_attempt": "2026-12-09T02:11:34+00:00",
+    "last_attempt": "2026-12-26T08:06:54+00:00",
     "ok": true
   },
   "validation": {
-    "checks": 4016,
+    "checks": 4086,
     "errors": [],
     "status": "passed"
   },
