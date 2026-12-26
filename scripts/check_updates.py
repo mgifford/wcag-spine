@@ -13,17 +13,22 @@ Checks performed
 1. axe-core latest version      (npm dist-tags)
 2. Alfa latest version           (npm dist-tags for @siteimprove/alfa-rules)
 3. ACT rules total count         (W3C wcag-mapping.json)
-4. New ACT rule IDs not yet in   the local spine (signals newly published rules)
+4. ACT rule → WCAG mappings      (criterion, rule ID) pairs that W3C maps directly
+                                 but the spine lacks. Only approved rules raise an
+                                 alert; proposed, catalogue-only and local-only
+                                 rules are listed for review.
 5. WCAG document Last-Modified   header (signals any W3C WCAG 2.2 update)
 """
 
 import json
 import os
+import re
 import sys
 import urllib.request
 import urllib.error
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 # ---------------------------------------------------------------------------
 # Paths & shared constants
@@ -45,6 +50,13 @@ ALFA_DIST_TAGS_URL = (
 ACT_RULES_URL = (
     "https://raw.githubusercontent.com/w3c/wcag-act-rules/main/wcag-mapping.json"
 )
+
+# Public page for one ACT rule
+ACT_RULE_PAGE_URL = "https://www.w3.org/WAI/standards-guidelines/act/rules/{}/"
+
+# Direct WCAG requirement keys in the catalogue, e.g. "wcag20:1.3.1".  Technique
+# ("wcag-technique:H69") and ARIA ("aria12:…") keys deliberately do not match.
+WCAG_KEY = re.compile(r"wcag2[012]:(\d+\.\d+\.\d+)")
 
 # W3C WCAG 2.2 document (HEAD request for Last-Modified)
 WCAG22_DOC_URL = "https://www.w3.org/TR/WCAG22/"
@@ -195,8 +207,186 @@ def check_alfa_version(spine_meta: dict) -> dict:
     }
 
 
+def compare_act_mappings(catalogue: dict, spine: dict) -> dict:
+    """Compare direct WCAG mappings in the W3C catalogue with the spine.
+
+    Works on (criterion, rule ID) pairs, so a rule already mapped to one
+    criterion does not hide a missing mapping to another.  Each record keeps the
+    rule's status and source URL.  Technique and ARIA references are never
+    treated as WCAG mappings, and nothing is removed from the spine.
+    """
+    criteria = spine.get("success_criteria", {})
+    local: dict[str, set[str]] = {}
+    for sc, entry in criteria.items():
+        for rule_id in entry.get("automation", {}).get("act", []):
+            if rule_id:
+                local.setdefault(rule_id, set()).add(sc)
+
+    active_ids: set[str] = set()
+    deprecated: dict[str, dict] = {}
+    missing_approved: list[dict] = []
+    missing_proposed: list[dict] = []
+    outside_spine: list[dict] = []
+    catalogue_only: list[dict] = []
+
+    for rule in catalogue["act-rules"]:
+        if not isinstance(rule, dict):
+            continue
+        fm = rule.get("frontmatter") or {}
+        rule_id = fm.get("id") or rule.get("id")
+        if not rule_id:
+            continue
+        proposed = bool(rule.get("proposed"))
+        record = {
+            "rule_id": rule_id,
+            "title": rule.get("title") or fm.get("name") or "",
+            "status": "proposed" if proposed else "approved",
+            "source": ACT_RULE_PAGE_URL.format(quote(rule_id, safe="")),
+            "criteria": [],
+        }
+        if rule.get("deprecated"):
+            deprecated[rule_id] = {**record, "status": "deprecated"}
+            continue
+
+        active_ids.add(rule_id)
+        direct = {
+            match[1]
+            for key in (fm.get("accessibility_requirements") or {})
+            if (match := WCAG_KEY.fullmatch(key))
+        }
+        mapped = local.get(rule_id, set())
+        if not direct and not mapped:
+            catalogue_only.append(record)
+        missing = (direct & criteria.keys()) - mapped
+        if missing:
+            bucket = missing_proposed if proposed else missing_approved
+            bucket.append({**record, "criteria": _sort_criteria(missing)})
+        unknown = direct - criteria.keys()
+        if unknown:
+            outside_spine.append({**record, "criteria": _sort_criteria(unknown)})
+
+    deprecated_local = [
+        {**deprecated[rule_id], "criteria": _sort_criteria(local[rule_id])}
+        for rule_id in local.keys() & (deprecated.keys() - active_ids)
+    ]
+    # The spine does not record where an ID came from, so say only that the
+    # catalogue lacks it; the ACT testcases feed is one possible origin.
+    absent_local = [
+        {
+            "rule_id": rule_id,
+            "title": "",
+            "status": "not in catalogue",
+            "source": "data/master_spine.json",
+            "criteria": _sort_criteria(local[rule_id]),
+        }
+        for rule_id in local.keys() - active_ids - deprecated.keys()
+    ]
+
+    buckets = {
+        "missing_approved_mappings": missing_approved,
+        "missing_proposed_mappings": missing_proposed,
+        "mappings_outside_spine": outside_spine,
+        "catalogue_only": catalogue_only,
+        "deprecated_local_rules": deprecated_local,
+        "local_rules_absent_from_source": absent_local,
+    }
+    return {
+        "changed": bool(missing_approved),
+        **{
+            name: sorted(records, key=lambda r: r["rule_id"])
+            for name, records in buckets.items()
+        },
+    }
+
+
+def _sort_criteria(criteria: set[str]) -> list[str]:
+    """Sort criterion numbers numerically, so 1.4.3 comes before 1.4.10."""
+    return sorted(criteria, key=lambda sc: [int(part) for part in sc.split(".")])
+
+
+# Bucket name, heading and explanation, in report order.
+ACT_REPORT_SECTIONS = [
+    (
+        "missing_approved_mappings",
+        "Missing direct WCAG mappings, approved rules (action needed)",
+        "W3C maps these approved rules directly to the listed criteria, but the "
+        "spine does not.",
+    ),
+    (
+        "missing_proposed_mappings",
+        "Missing direct WCAG mappings, proposed rules (review)",
+        "W3C maps these rules directly to the listed criteria, but the rules are "
+        "still proposed, so they do not raise an alert on their own.",
+    ),
+    (
+        "mappings_outside_spine",
+        "Direct mappings to criteria that are not in the spine (review)",
+        "The spine has no entry for these criteria, for example 4.1.1, which "
+        "WCAG 2.2 removed.",
+    ),
+    (
+        "catalogue_only",
+        "Catalogue-only rules (no action needed)",
+        "W3C lists no direct WCAG success criterion for these rules. Technique "
+        "and ARIA references are not treated as WCAG mappings, and a sync will "
+        "not add these rules.",
+    ),
+    (
+        "deprecated_local_rules",
+        "Rules in the spine that W3C has deprecated (review)",
+        "Kept in the spine. The criteria are the spine's own mappings.",
+    ),
+    (
+        "local_rules_absent_from_source",
+        "Rules in the spine that are not in the W3C catalogue (review)",
+        "Kept in the spine. They may come from the supplementary ACT testcases "
+        "feed; the spine does not record the origin. The criteria are the "
+        "spine's own mappings.",
+    ),
+]
+
+
+def _escape_markdown(text: str) -> str:
+    """Make upstream text safe to place inline in a GitHub issue."""
+    text = " ".join(str(text).split())
+    text = re.sub(r"([\\`*_\[\]<>|#~])", r"\\\1", text)
+    return text.replace("@", "@\u200b")  # do not notify GitHub users
+
+
+def format_act_sections(comparison: dict) -> str:
+    """Return Markdown listing every non-empty bucket of an ACT comparison."""
+    lines: list[str] = []
+    for key, heading, explanation in ACT_REPORT_SECTIONS:
+        records = comparison[key]
+        if not records:
+            continue
+        lines += [f"#### {heading}: {len(records)}", "", explanation, ""]
+        for record in records:
+            rule_id = _escape_markdown(record["rule_id"])
+            if record["source"].startswith("https://"):
+                title = _escape_markdown(record["title"]) or "ACT rule"
+                line = f"- [{title} ({rule_id})]({record['source']})"
+            else:
+                line = f"- {rule_id} (source: `{record['source']}`)"
+            line += f" – {record['status']}"
+            if record["criteria"]:
+                line += f"; criteria: {', '.join(record['criteria'])}"
+            lines.append(line)
+        lines.append("")
+    return "\n".join(lines).rstrip()
+
+
+def _count(items, noun: str) -> str:
+    return f"{len(items)} {noun}{'' if len(items) == 1 else 's'}"
+
+
 def check_act_rules(spine: dict) -> dict:
-    """Check total ACT rule count and discover any rules not yet in the spine."""
+    """Check ACT rules against the spine.
+
+    The current catalogue format carries WCAG requirements, so it is compared by
+    mapping (see :func:`compare_act_mappings`).  The legacy formats are compared
+    by rule ID only.
+    """
     data = fetch_json(ACT_RULES_URL)
     if data is None:
         return {
@@ -236,6 +426,33 @@ def check_act_rules(spine: dict) -> dict:
 
     new_rules = sorted(upstream_ids - spine_act_ids)
     spine_count = len(spine_act_ids)
+
+    if isinstance(data, dict) and isinstance(data.get("act-rules"), list):
+        comparison = compare_act_mappings(data, spine)
+        approved = comparison["missing_approved_mappings"]
+        local_only = (
+            comparison["deprecated_local_rules"]
+            + comparison["local_rules_absent_from_source"]
+        )
+        return {
+            "name": "ACT rules",
+            "status": "changed" if comparison["changed"] else "ok",
+            "upstream_count": upstream_count,
+            "spine_count": spine_count,
+            "new_rules": new_rules,
+            **comparison,
+            "detail": (
+                f"W3C catalogue: {upstream_count} active rules; spine references "
+                f"{_count(spine_act_ids, 'unique rule ID')}. "
+                "Missing direct WCAG mappings: "
+                f"{_count(approved, 'approved rule')}, "
+                f"{_count(comparison['missing_proposed_mappings'], 'proposed rule')}. "
+                f"For review: {_count(comparison['catalogue_only'], 'catalogue-only rule')}, "
+                f"{_count(local_only, 'local-only rule')}."
+            ),
+            "sections": format_act_sections(comparison),
+        }
+
     changed = len(new_rules) > 0
 
     detail_parts = [
@@ -380,6 +597,11 @@ def build_report(results: list[dict], run_date: str) -> str:
         # Collapse detail to single line for table cell
         detail_oneliner = r["detail"].replace("\n", " ").replace("  ", " ")
         lines.append(f"| {r['name']} | {icon} {r['status']} | {detail_oneliner} |")
+
+    # Itemised findings are shown even when nothing needs action.
+    for r in results:
+        if r.get("sections"):
+            lines += ["", f"### {r['name']}: details", "", r["sections"]]
 
     lines += [
         "",
