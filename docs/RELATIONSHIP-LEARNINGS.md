@@ -221,3 +221,43 @@ decisions below. They are review tasks, not hidden implementation work.
 - Should the project add a `pull_request` workflow so these checks run before
   review?
 - Is a manual screen reader pass planned before any public conformance claim?
+
+## 14. An alert must be clearable by the action it recommends
+
+Added 2026-12-26, after issue #71 and PR #74.
+
+The update check compared ACT rule IDs. It reported 13 W3C rules as missing and
+recommended a sync. W3C lists no direct WCAG criterion for those 13 rules, so a
+sync could never add them and the alert would have repeated every week.
+
+- **Compare what the sync writes.** The sync stores (criterion, rule ID) pairs,
+  so the check now compares pairs. Comparing IDs also hid a new criterion on a
+  rule that was already mapped to another one.
+- **Look at the source records before running the recommended fix.** Reading the
+  13 records settled the issue without a sync.
+- **Separate alerts from review lists.** Only missing mappings on approved rules
+  raise an alert. Everything else is listed with its status and source.
+- **Do not guess origins.** The spine does not record which feed an ACT ID came
+  from, so the report says only that the W3C catalogue lacks it.
+
+Observed on 2026-12-26 with the W3C catalogue: no missing direct mappings, 13
+catalogue-only rules, 2 deprecated rules still in the spine, and 11 spine rules
+that are not in the catalogue. These counts will change.
+
+Open items:
+
+- Should a missing direct mapping on a proposed rule raise an alert? It is
+  currently listed for review only.
+- 15 spine mappings on active rules have no direct W3C counterpart, and the
+  report does not list them. They need review, not automatic removal:
+
+  | Criterion | ACT rules |
+  |---|---|
+  | 1.1.1 | `a25f45`, `c3232f`, `de46e4` |
+  | 1.3.1 | `307n5z`, `3e12e1`, `78fd32`, `7d6734`, `b49b2e`, `f51b46` |
+  | 1.4.11 | `4c31df` |
+  | 2.4.13 | `674b10` |
+  | 2.5.8 | `a25f45` |
+  | 4.1.2 | `1a02b0`, `3e12e1`, `eac66b` |
+
+- The updated check had not yet run on GitHub when this was written.
