@@ -14,7 +14,7 @@ This project is specifically focused on making WCAG Success Criteria data more u
 | **Automated Test Pass Rate** | Monitored via GitHub Actions (see `.github/workflows/sync_accessibility.yml`) |
 | **A11y PRs Merged (MTD)** | Tracked in [project insights](https://github.com/mgifford/wcag-spine/pulse) |
 | **Browser Support** | Last 2 major versions of Chrome, Firefox, Safari |
-| **Dashboard Conformance** | WCAG 2.2 AA — keyboard navigable, screen reader compatible |
+| **Dashboard Conformance** | Targets WCAG 2.2 AA. Tested with automated and scripted browser checks; screen reader and native high-contrast testing is still needed, so full conformance is not claimed |
 
 ## 3. Anchor Links Accessibility <a href="#3-anchor-links-accessibility" aria-label="Link to 3. Anchor Links Accessibility section">#</a>
 

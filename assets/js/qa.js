@@ -60,6 +60,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     allSCNums  = sortSCNums(Object.keys(spineData.success_criteria));
     populateSCSelector();
     bindControls();
+    trackControlsHeight();
     showLoading(false);
 
     const sc = parseSCFromHash() || allSCNums[0];
@@ -68,6 +69,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     showError(err.message);
   }
 });
+
+/**
+ * Publish the sticky bar's height so scroll-padding keeps focused controls
+ * visible when the bar wraps onto more rows. CSS has a fallback value.
+ */
+function trackControlsHeight() {
+  const bar = document.getElementById("qa-controls");
+  if (!bar || !("ResizeObserver" in window)) return;
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--qa-controls-height", `${bar.offsetHeight}px`);
+  }).observe(bar);
+}
 
 window.addEventListener("hashchange", () => {
   const sc = parseSCFromHash();

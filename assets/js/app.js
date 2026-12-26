@@ -1218,6 +1218,7 @@ function renderCoverage() {
     <div class="cov-table-pair">
       <div>
         <h3 class="cov-sub-heading">By WCAG Principle</h3>
+        <div class="cov-table-wrap" role="region" aria-label="Automation coverage by WCAG principle, table" tabindex="0">
         <table class="cov-table" aria-label="Automation coverage by WCAG principle">
           <thead>
             <tr>
@@ -1230,9 +1231,11 @@ function renderCoverage() {
           </thead>
           <tbody>${principleRows}</tbody>
         </table>
+        </div>
       </div>
       <div>
         <h3 class="cov-sub-heading">By Conformance Level</h3>
+        <div class="cov-table-wrap" role="region" aria-label="Automation coverage by conformance level, table" tabindex="0">
         <table class="cov-table" aria-label="Automation coverage by conformance level">
           <thead>
             <tr>
@@ -1245,6 +1248,7 @@ function renderCoverage() {
           </thead>
           <tbody>${levelRows}</tbody>
         </table>
+        </div>
       </div>
     </div>`;
   fragment.appendChild(principleSection);
@@ -1282,7 +1286,8 @@ function renderCoverage() {
       Engine gaps may reflect genuine tool limitations, rules in development, or proprietary-only implementations.
       Treat these SCs as requiring both automated scanning and targeted manual review.
     </p>
-    <table class="cov-table cov-partial-table" aria-label="Partially-covered WCAG 2.2 Success Criteria">
+    <div class="cov-table-wrap" role="region" aria-label="Partially-covered WCAG 2.2 Success Criteria, table" tabindex="0">
+        <table class="cov-table cov-partial-table" aria-label="Partially-covered WCAG 2.2 Success Criteria">
       <thead>
         <tr>
           <th scope="col">SC</th>
@@ -1292,7 +1297,8 @@ function renderCoverage() {
         </tr>
       </thead>
       <tbody>${partialRows}</tbody>
-    </table>`;
+    </table>
+        </div>`;
   fragment.appendChild(partialSection);
 
   /* ----- 5. Resource links ------------------------------------------ */
@@ -1809,7 +1815,7 @@ function renderChecklist(scKey, entry) {
       <h2 class="checklist-sc-title">${escapeHTML(entry.title)}</h2>
       <div class="checklist-header-links">
         <a class="checklist-wcag-link" href="${escapeAttr(wcagUrl)}" target="_blank" rel="noopener noreferrer"
-          aria-label="View SC ${escapeHTML(scKey)} Understanding document on W3C (opens in new tab)">
+          aria-label="W3C Understanding document for SC ${escapeHTML(scKey)} (opens in new tab)">
           📖 W3C Understanding
         </a>
         <a class="checklist-permalink" href="#checklist/${escapeAttr(scKey.replace(/\./g, ""))}"
