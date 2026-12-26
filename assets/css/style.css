@@ -7,11 +7,14 @@
   --color-bg: #f8f9fa;
   --color-surface: #ffffff;
   --color-border: #dee2e6;
+  /* Boundaries that identify a control: 3:1 against adjacent colours. */
+  --color-control-border: #6c757d;
   --color-text: #212529;
   --color-muted: #5e666e;
   --color-primary: #01579b;
   --color-primary-light: #e1f5fe;
   --color-on-primary: #ffffff;
+  --color-focus: var(--color-primary);
   --color-header-bg: #01579b;
   --color-A: #1b5e20;
   --color-A-bg: #e8f5e9;
@@ -57,9 +60,23 @@ a {
 }
 
 a:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
   border-radius: 2px;
+}
+
+/* These surfaces are blue, so the default blue focus ring would disappear. */
+body > header,
+.skip-link,
+.qa-sc-header,
+#sc-table thead th {
+  --color-focus: #ffffff;
+}
+
+/* Browser default placeholder colours fall below 4.5:1 on these surfaces. */
+::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
 }
 
 /* ----- Visually hidden (for accessible link text) ---------- */
@@ -164,7 +181,7 @@ header p {
 .control-group select,
 .control-group input[type="search"] {
   padding: 6px 10px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius);
   font-size: 0.9rem;
   min-width: 160px;
@@ -439,7 +456,7 @@ main {
 
 .flow-arrow {
   font-size: 1.5rem;
-  color: var(--color-border);
+  color: var(--color-control-border);
 }
 
 .badge-view { background: #37474f; color: #fff; }
@@ -1146,7 +1163,7 @@ main {
 
 .act-impl-list {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: 4px 10px;
   align-items: start;
   font-size: 0.82rem;
@@ -1167,6 +1184,8 @@ main {
 .act-engine-qw   { color: var(--color-A); }
 
 .act-impl-list dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -1354,7 +1373,7 @@ main {
 
 .cov-method-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 16px;
 }
 
@@ -1429,8 +1448,17 @@ main {
 
 .cov-table-pair {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 24px;
+}
+
+.cov-table-pair > div { min-width: 0; }
+
+.cov-table-wrap { overflow-x: auto; }
+
+.cov-table-wrap:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .cov-table {
@@ -1606,6 +1634,7 @@ footer {
     --color-bg: #1a1a2e;
     --color-surface: #16213e;
     --color-border: #2d3748;
+    --color-control-border: #8492a6;
     --color-text: #e2e8f0;
     --color-muted: #94a3b8;
     --color-primary: #60cdff;
@@ -1677,6 +1706,7 @@ footer {
   :root {
     --color-muted: var(--color-text);
     --color-border: currentColor;
+    --color-control-border: currentColor;
   }
 
   a {
@@ -1702,10 +1732,21 @@ footer {
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
   box-shadow: var(--shadow);
+}
+
+/* Only stick when there is room: at high zoom the bar would cover the page. */
+@media (min-width: 641px) and (min-height: 480px) {
+  #qa-controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  /* Keep focused controls clear of the sticky bar. qa.js sets its height. */
+  html:has(#qa-controls) {
+    scroll-padding-top: calc(var(--qa-controls-height, 8rem) + 12px);
+  }
 }
 
 #qa-sc-nav {
@@ -1721,7 +1762,7 @@ footer {
   min-width: 0;
   max-width: 380px;
   padding: 5px 8px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius);
   font-size: .88rem;
   background: var(--color-surface);
@@ -1771,7 +1812,7 @@ footer {
 
 .qa-action-btn {
   padding: 5px 10px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius);
   background: var(--color-surface);
   color: var(--color-text);
@@ -1989,7 +2030,7 @@ footer {
 .qa-status-btn {
   width: 34px;
   height: 34px;
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--color-control-border);
   border-radius: 50%;
   background: var(--color-surface);
   cursor: pointer;
@@ -2012,22 +2053,20 @@ footer {
 }
 
 .qa-status-btn.active-pass {
-  background: var(--color-A);
   border-color: var(--color-A);
 }
 
 .qa-status-btn.active-fail {
-  background: #c62828;
   border-color: #c62828;
 }
 
 .qa-status-btn.active-skip {
-  background: var(--color-manual);
   border-color: var(--color-manual);
 }
 
-/* The pressed state must not rely on fill colour alone. A double border is
-   visible in normal themes and survives forced-colors mode. */
+/* The pressed state must not rely on colour alone. A double border is visible
+   in normal themes and survives forced-colors mode. The button keeps its neutral
+   background because a red fill hides the red cross emoji. */
 .qa-status-btn[aria-pressed="true"] {
   border-width: 4px;
   border-style: double;
@@ -2101,7 +2140,7 @@ footer {
   min-height: 38px;
   max-height: 120px;
   padding: 5px 8px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius);
   font-size: .83rem;
   font-family: inherit;
@@ -2149,6 +2188,8 @@ footer {
 @media (max-width: 640px) {
   #qa-controls {
     flex-direction: column;
+    /* A wrapping column sizes to its widest unwrapped row and breaks reflow. */
+    flex-wrap: nowrap;
     align-items: stretch;
   }
 
@@ -2157,6 +2198,7 @@ footer {
   }
 
   #qa-sc-select {
+    flex-basis: 100%;
     max-width: 100%;
   }
 
@@ -2183,7 +2225,7 @@ footer {
   #qa-sc-select {
     background: #1a1a2a;
     color: #e0e0e0;
-    border-color: #444;
+    border-color: var(--color-control-border);
   }
 
   .qa-item {
@@ -2208,7 +2250,7 @@ footer {
 
   .qa-status-btn {
     background: #1a1a2a;
-    border-color: #444;
+    border-color: var(--color-control-border);
   }
 
   .qa-status-btn.active-pass {
@@ -2225,7 +2267,7 @@ footer {
 
   .qa-action-btn {
     background: #1a1a2a;
-    border-color: #444;
+    border-color: var(--color-control-border);
     color: #e0e0e0;
   }
 
@@ -2244,7 +2286,7 @@ footer {
 
   .qa-item-notes {
     background: #1a1a2a;
-    border-color: #444;
+    border-color: var(--color-control-border);
     color: #e0e0e0;
   }
 
@@ -2321,7 +2363,7 @@ footer {
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius);
   background: var(--color-surface);
   color: var(--color-primary);
@@ -2500,7 +2542,7 @@ footer {
 
 .checklist-reset-btn {
   padding: 4px 12px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius);
   background: var(--color-surface);
   color: var(--color-muted);
@@ -2661,7 +2703,7 @@ footer {
 
   .checklist-back-btn {
     background: #1a1a2a;
-    border-color: #444;
+    border-color: var(--color-control-border);
     color: #90caf9;
   }
 
@@ -2691,7 +2733,7 @@ footer {
 
   .checklist-reset-btn {
     background: #1a1a2a;
-    border-color: #444;
+    border-color: var(--color-control-border);
     color: #aaa;
   }
 
@@ -2771,12 +2813,13 @@ footer {
 
 .sources-dl dd {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Source cards grid */
 .sources-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(22em, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22em), 1fr));
   gap: 1.25em;
   margin: 1em 0;
 }
@@ -3233,6 +3276,11 @@ footer {
 .explore-search .control-group {
   min-width: 0;
   flex: 1 1 240px;
+}
+
+/* Override the white text that the site banner sets on `header p`. */
+.explore-entity-header .explore-links {
+  color: var(--color-muted);
 }
 
 .explore-count {
