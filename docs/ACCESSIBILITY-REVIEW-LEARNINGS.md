@@ -188,6 +188,15 @@ These are documented limitations, not hidden gaps:
   meets AA, but there is no dedicated custom-palette fallback yet.
 - **Site theme override** — the site follows the operating system; a three-option
   selector remains optional.
+- **Forced colours** — coverage bars lose their fill (the "2/3" text remains), and
+  the selected tab is marked only by bold text.
+- **ARIA and structure** — `aria-label` is used on plain `span` and `div`
+  elements, where support is unreliable; the view tabs are outside any landmark;
+  one heading level is skipped in card details.
+- **Hard-coded colours** — most colours are still literal values repeated across
+  the dark-mode blocks. Move them to tokens before adding a theme selector.
+- **No browser tests on pull requests** — Playwright runs only in the daily sync,
+  so a regression shows up after merging.
 - **Documentation counts** — the live Coverage view is authoritative; the
   `testing-methods.md` snapshot should be refreshed with data updates.
 
@@ -197,6 +206,9 @@ These are documented limitations, not hidden gaps:
 - [ ] Inspect `incomplete` results, not only `violations`.
 - [ ] Focus the skip link and scan again.
 - [ ] Scroll long tables into view before scanning.
+- [ ] Tab forwards and backwards; check the focus ring on every surface and behind
+      sticky bars.
+- [ ] Measure placeholder text and control borders in both themes.
 - [ ] Exercise pressed, selected, error, hover, and focus states.
 - [ ] Compute contrast for known text and UI pairs, including small text.
 - [ ] Test `prefers-color-scheme`, `prefers-contrast`, forced colors, and reduced
@@ -207,3 +219,36 @@ These are documented limitations, not hidden gaps:
 - [ ] Run the full Playwright and Python suites.
 - [ ] Update the AI Disclosure and any duplicated documentation counts.
 - [ ] Check the PR state, delete merged branches, and remove generated artifacts.
+
+## 11. Second review: measure what axe does not
+
+Added 2026-12-26, after PR [#76](https://github.com/mgifford/wcag-spine/pull/76).
+The review compared the site with the
+[light/dark mode guidance](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md).
+It found failures of six WCAG 2.2 AA criteria. Axe reported one of them, 2.5.3
+Label in Name. The others needed scripted measurement:
+
+| Criterion | What was missed |
+|---|---|
+| 1.4.3 | Browser default placeholder text, as low as 3.70:1 |
+| 1.4.10 | Four pages scrolled sideways at 320px; tests covered only Explore |
+| 1.4.11 | Control borders as low as 1.14:1; a red icon on a red pressed button |
+| 2.4.7 | A blue focus ring on a blue surface, 1:1 in light mode |
+| 2.4.11 | Controls hidden behind the sticky bar when tabbing backwards |
+
+**What to do differently**
+
+- Measure the focus ring against each surface it appears on, not only the page
+  background. Light mode failed here, not dark mode.
+- Tab backwards as well as forwards. A sticky header hides focus only when the
+  page scrolls up.
+- Check 320px reflow on every view and page.
+- Check that a test fails before the fix. Of the 28 tests in
+  `tests/wcag-aa.spec.js`, 20 failed first; the other 8 guard cases that already
+  passed.
+- Use separate tokens for decorative borders and control borders. They have
+  different contrast needs.
+- Say "targets AA" until people have tested with assistive technology.
+
+All checks ran in Chromium. No screen reader, Windows High Contrast, Firefox or
+Safari testing was done.
