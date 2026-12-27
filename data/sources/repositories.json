@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "repositories": {
     "mgifford/ACCESSIBILITY.md": {
       "date": "2026-12-25T15:13:51Z",
@@ -17,9 +17,9 @@
       "url": "https://github.com/mgifford/wai-yaml-ld/commit/205e43eab0c29b398890470584c3349fdc952bfd"
     },
     "w3c/wcag-act-rules": {
-      "date": "2026-12-19T06:02:46Z",
-      "sha": "2e1545d70aa5b191a5dc13deb78a1ca153822350",
-      "url": "https://github.com/w3c/wcag-act-rules/commit/2e1545d70aa5b191a5dc13deb78a1ca153822350"
+      "date": "2026-12-27T06:02:52Z",
+      "sha": "82fa81c152bf002403bddfae3ae0d2628e5aef14",
+      "url": "https://github.com/w3c/wcag-act-rules/commit/82fa81c152bf002403bddfae3ae0d2628e5aef14"
     }
   },
   "source_url": "https://api.github.com/repos"
