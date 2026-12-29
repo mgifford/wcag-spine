@@ -162,7 +162,7 @@
       "populated": true
     }
   ],
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "limitations": [
     {
       "code": "repair-catalogue-not-retested",
@@ -631,11 +631,11 @@
     "w3c/wcag-act-rules": "e7ce9f1f7c240de9f359bf220f2ac7d5bf0da020"
   },
   "source_snapshots": {
-    "act_rules": "2026-12-28",
-    "axe_rules": "2026-12-28",
+    "act_rules": "2026-12-29",
+    "axe_rules": "2026-12-29",
     "guidance": "2026-12-28",
-    "repositories": "2026-12-28",
-    "retrieved_at": "2026-12-28",
+    "repositories": "2026-12-29",
+    "retrieved_at": "2026-12-29",
     "skills": "2026-12-28"
   },
   "source_validation": {
@@ -648,13 +648,19 @@
       "trusted_tester_matches": 44
     },
     "errors": [],
-    "generated": "2026-12-28",
+    "generated": "2026-12-29",
     "method": "automated-source-comparison"
   },
   "upstream_refresh": {
-    "errors": [],
-    "last_attempt": "2026-12-28T09:18:27+00:00",
-    "ok": true
+    "errors": [
+      "could not read default branch for mgifford/ACCESSIBILITY.md",
+      "could not read default branch for mgifford/accessibility-skills",
+      "could not read default branch for w3c/wcag-act-rules",
+      "could not read default branch for mgifford/wai-yaml-ld",
+      "could not list accessibility-skills tree"
+    ],
+    "last_attempt": "2026-12-29T09:02:59+00:00",
+    "ok": false
   },
   "validation": {
     "checks": 4086,
