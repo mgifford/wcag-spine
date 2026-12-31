@@ -1,11 +1,15 @@
 {
-  "errors": [],
-  "last_attempt": "2026-12-30T08:57:50+00:00",
-  "ok": true,
+  "errors": [
+    "could not read default branch for mgifford/ACCESSIBILITY.md",
+    "could not read default branch for mgifford/accessibility-skills",
+    "could not read default branch for w3c/wcag-act-rules",
+    "could not read default branch for mgifford/wai-yaml-ld",
+    "could not list accessibility-skills tree"
+  ],
+  "last_attempt": "2026-12-31T08:56:01+00:00",
+  "ok": false,
   "updated": [
     "repositories.json",
-    "skills-catalogue.json",
-    "guidance-catalogue.json",
     "repair-catalogue.json",
     "axe-rules.json",
     "act-rules.json"
