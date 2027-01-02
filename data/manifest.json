@@ -162,7 +162,7 @@
       "populated": true
     }
   ],
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "limitations": [
     {
       "code": "repair-catalogue-not-retested",
@@ -625,18 +625,18 @@
   },
   "schema_version": "1.1.0",
   "source_revisions": {
-    "mgifford/ACCESSIBILITY.md": "0c83ff57227c46b548817f84d3f326f94c032a2e",
+    "mgifford/ACCESSIBILITY.md": "1efdf8764627a6910485394843faff7b41db8441",
     "mgifford/accessibility-skills": "faf566b8e1a4833631a7414e8fc78731ce8efe56",
     "mgifford/wai-yaml-ld": "849e707749d606e254954880621854e3fb6b8f41",
     "w3c/wcag-act-rules": "5b318596ae495282065b9a7e43ee74930ec7b75c"
   },
   "source_snapshots": {
-    "act_rules": "2027-01-01",
-    "axe_rules": "2027-01-01",
-    "guidance": "2027-01-01",
-    "repositories": "2027-01-01",
-    "retrieved_at": "2027-01-01",
-    "skills": "2027-01-01"
+    "act_rules": "2027-01-02",
+    "axe_rules": "2027-01-02",
+    "guidance": "2027-01-02",
+    "repositories": "2027-01-02",
+    "retrieved_at": "2027-01-02",
+    "skills": "2027-01-02"
   },
   "source_validation": {
     "counts": {
@@ -648,12 +648,12 @@
       "trusted_tester_matches": 44
     },
     "errors": [],
-    "generated": "2027-01-01",
+    "generated": "2027-01-02",
     "method": "automated-source-comparison"
   },
   "upstream_refresh": {
     "errors": [],
-    "last_attempt": "2027-01-01T09:16:11+00:00",
+    "last_attempt": "2027-01-02T08:46:40+00:00",
     "ok": true
   },
   "validation": {

@@ -1,5 +1,5 @@
 {
-  "commit": "0c83ff57227c46b548817f84d3f326f94c032a2e",
+  "commit": "1efdf8764627a6910485394843faff7b41db8441",
   "documents": [
     {
       "id": "guidance:accessibility-bug-reporting",
@@ -176,7 +176,7 @@
       "url": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
     }
   ],
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "repository": "mgifford/ACCESSIBILITY.md",
   "schema_version": "1.1.0"
 }

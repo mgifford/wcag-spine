@@ -1,6 +1,6 @@
 {
   "catalogue_version": "1.0",
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "pattern_url_base": "https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/repair-catalogue/patterns",
   "patterns": [
     {
@@ -158,7 +158,7 @@
         },
         {
           "level": "AAA",
-          "recommendation": "Prefer enhanced text contrast for button labels, including secondary and outline variants.\n",
+          "recommendation": "With prefers-contrast: more, use enhanced text contrast for button labels, including secondary and outline variants.\n",
           "status": "opportunity",
           "wcag": "1.4.6"
         }
@@ -459,7 +459,7 @@
       "enhancements": [
         {
           "level": "AAA",
-          "recommendation": "Prefer 7:1 for normal text and 4.5:1 for large text instead of stopping at the AA thresholds, especially for long-form content and secondary text.\n",
+          "recommendation": "With prefers-contrast: more, reach 7:1 for normal text and 4.5:1 for large text. Keep the default presentation at AA, which leaves room for color and gradients.\n",
           "status": "opportunity",
           "wcag": "1.4.6"
         },
@@ -782,7 +782,7 @@
         },
         {
           "level": "AAA",
-          "recommendation": "Prefer enhanced text contrast for dialog content, especially secondary text and placeholder text.\n",
+          "recommendation": "With prefers-contrast: more, use enhanced text contrast for dialog content, including secondary text and placeholder text.\n",
           "status": "opportunity",
           "wcag": "1.4.6"
         }
@@ -1097,7 +1097,7 @@
         },
         {
           "level": "AAA",
-          "recommendation": "Where focus indicator contrast is close to the AA threshold, prefer a stronger contrast so the indicator remains usable for people with low vision.\n",
+          "recommendation": "With prefers-contrast: more, strengthen focus indicators along with the text, so that they stay easy to find for people with low vision.\n",
           "status": "opportunity",
           "wcag": "1.4.6"
         }
@@ -1480,7 +1480,7 @@
         },
         {
           "level": "AAA",
-          "recommendation": "Prefer enhanced text contrast for labels, hints, and error messages.\n",
+          "recommendation": "With prefers-contrast: more, use enhanced text contrast for labels, hints, and error messages.\n",
           "status": "opportunity",
           "wcag": "1.4.6"
         }
@@ -1916,7 +1916,7 @@
         },
         {
           "level": "AAA",
-          "recommendation": "When text appears in an image that cannot be replaced, prefer enhanced contrast for that text.\n",
+          "recommendation": "When text appears in an image that cannot be replaced, offer a version with enhanced contrast for prefers-contrast: more, for example with a picture source.\n",
           "status": "opportunity",
           "wcag": "1.4.6"
         }
@@ -2591,7 +2591,7 @@
         },
         {
           "level": "AAA",
-          "recommendation": "Prefer enhanced text contrast when reflow or zoom changes the effective size and background of text.\n",
+          "recommendation": "With prefers-contrast: more, check that text keeps enhanced contrast when reflow or zoom changes its effective size and background.\n",
           "status": "opportunity",
           "wcag": "1.4.6"
         }
@@ -2869,7 +2869,7 @@
         },
         {
           "level": "AAA",
-          "recommendation": "Prefer enhanced contrast for status text and icons, especially when the message is small or transient.\n",
+          "recommendation": "With prefers-contrast: more, use enhanced contrast for status text and strengthen icons, especially when the message is small or transient.\n",
           "status": "opportunity",
           "wcag": "1.4.6"
         }
